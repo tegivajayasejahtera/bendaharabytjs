@@ -11,7 +11,17 @@ const config = {
     paths: { base, relative: false },
     serviceWorker: { register: false },
     version: { pollInterval: 0 },
-    alias: { $domain: '../server/src/domain' }
+    alias: { $domain: '../server/src/domain' },
+    typescript: {
+      // Type stubs for the shared server domain keep svelte-check strict without putting custom
+      // `paths` in web/tsconfig.json (which would fight SvelteKit's generated tsconfig).
+      config: (config) => {
+        config.compilerOptions ??= {};
+        config.compilerOptions.paths ??= {};
+        config.compilerOptions.paths['$domain/*'] = ['../src/lib/domain-types/*'];
+        return config;
+      }
+    }
   }
 };
 

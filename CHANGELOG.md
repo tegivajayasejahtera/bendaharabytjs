@@ -10,6 +10,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diperbaiki
 
+- **Peringatan tsconfig**: pemetaan tipe `$domain/*` dipindah dari `web/tsconfig.json` ke hook `kit.typescript.config` di `web/svelte.config.js`. `web/tsconfig.json` kini hanya extends config SvelteKit; peringatan baseUrl/paths hilang dari sync, check, build, dan Docker.
 - **Docker build**: tahap build web sekarang menyalin `server/src` sebelum `pnpm -C web build`, karena alias `$domain` web menunjuk ke `../server/src/domain`. Script `web build` menjalankan `svelte-kit sync` lebih dulu agar peringatan tsconfig hilang. CI menambah job `docker` yang membangun image dan smoke-test container.
 
 ## [3.0.0] - 2026-12-19
