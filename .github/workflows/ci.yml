@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -C web check
+      - run: pnpm -C web test
+      - run: pnpm -C server test
+      # The E2E suite serves web/build, so build it with the same BASE_PATH before Playwright.
+      - run: pnpm -C web build
+        env:
+          BASE_PATH: /bendahara-v3
+      - name: Install Playwright browsers and OS dependencies
+        run: pnpm exec playwright install --with-deps chromium webkit
+      # playwright.config.ts starts a throwaway server on 127.0.0.1:18110 with a fresh temp
+      # DATA_DIR per run (tests/e2e/server.mjs); no live database or external service is used.
+      - name: E2E tests (Playwright, fresh temp DB, serial)
+        run: pnpm test:e2e
+        env:
+          CI: "true"
+          E2E_PORT: "18110"
+      - name: Upload Playwright artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-artifacts
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

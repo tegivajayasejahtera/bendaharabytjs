@@ -1,0 +1,110 @@
+/* Reminder center + Web Push settings. Tokens only; light/dark follow tokens.css. */
+
+.rm-page {
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.rm-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.rm-list > li {
+  align-items: flex-start;
+}
+
+.rm-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-text);
+}
+
+.rm-item__icon--bill {
+  background: var(--color-warning-bg);
+  color: var(--color-text);
+}
+
+.rm-item__icon--schedule {
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+}
+
+.rm-item__icon--approval {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.rm-item__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.rm-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.rm-item__date {
+  font-size: var(--text-caption-size);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.rm-push {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rm-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rm-status__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--text-caption-size);
+  font-weight: 500;
+}
+
+.rm-note {
+  margin: 0;
+  font-size: var(--text-caption-size);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.rm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .rm-item__side {
+    align-items: flex-start;
+  }
+}

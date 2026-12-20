@@ -1,0 +1,36 @@
+name: Usulan fitur
+description: Usulkan kemampuan atau perbaikan pengalaman
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah yang ingin diselesaikan
+      description: Ceritakan situasi nyata tanpa data pribadi.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Usulan solusi
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Cakupan
+      options: [Pribadi/Personal, Pasangan/Couple, Bisnis/Business, Aset & investasi, Keamanan/akun, Deploy/dokumentasi, Lainnya]
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatif atau trade-off
+      description: Apa yang sudah dicoba? Apakah perlu data baru, migrasi, atau dependensi?
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Konfirmasi
+      options:
+        - label: Saya sudah mencari issue yang mirip dan tidak menyertakan data pribadi.
+          required: true

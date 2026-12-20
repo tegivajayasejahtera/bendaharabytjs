@@ -1,0 +1,61 @@
+name: Laporan bug
+description: Laporkan masalah yang bisa direproduksi (jangan sertakan data pribadi atau kunci)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Terima kasih. **Jangan** menempelkan data keuangan nyata, kunci API, token, atau informasi pribadi.
+        Untuk celah keamanan, gunakan SECURITY.md (jangan buka issue publik).
+  - type: textarea
+    id: what
+    attributes:
+      label: Apa yang terjadi?
+      description: Jelaskan hasil yang terlihat.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Apa yang diharapkan?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Langkah reproduksi
+      placeholder: |
+        1. Buka ...
+        2. Klik ...
+        3. Lihat ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Ruang
+      options: [Pribadi/Personal, Pasangan/Couple, Bisnis/Business, Lainnya]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versi / commit
+      description: Dari README, /healthz, atau hash commit.
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: Cara menjalankan
+      options: [pnpm langsung, Docker/Compose, lain-lain]
+  - type: input
+    id: environment
+    attributes:
+      label: Lingkungan
+      placeholder: "Contoh: Chrome 131 Android, Node 22.22, BASE_PATH=/bendahara-v3"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privasi
+      options:
+        - label: Saya sudah menghapus data pribadi, kunci API, dan token dari laporan ini.
+          required: true

@@ -1,0 +1,20 @@
+{
+  "name": "bendahara-v3",
+  "private": true,
+  "version": "3.0.0",
+  "description": "Bendahara v3: self-hosted personal, couple and business finance PWA",
+  "scripts": {
+    "build": "pnpm -C web build",
+    "check": "pnpm -C web check",
+    "test": "pnpm -C server test && pnpm -C web test",
+    "test:e2e": "playwright test",
+    "test:e2e:a11y": "playwright test --grep @a11y",
+    "test:e2e:build": "pnpm -C web build && playwright test"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "license": "SEE LICENSE IN LICENSE",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
+}

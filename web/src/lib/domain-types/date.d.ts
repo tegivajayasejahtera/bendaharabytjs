@@ -1,0 +1,10 @@
+export function todayIn(tz?: string, now?: Date): string;
+export function addDays(d: string, n: number): string;
+export function addMonths(d: string, n: number): string;
+export function lastDayOfMonth(y: number, m: number): number;
+export function monthOf(d: string): string;
+export function monthsBetween(a: string, b: string): number;
+export function isoWeekday(d: string): number;
+export function monthRange(m: string): { from: string; to: string };
+export function prevMonth(m: string): string;
+export function nextMonth(m: string): string;

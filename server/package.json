@@ -1,0 +1,22 @@
+{
+  "name": "bendahara-v3-server",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bendahara v3 API server (node:http + node:sqlite)",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file=../.env src/index.js",
+    "test": "node --test --disable-warning=ExperimentalWarning \"test/**/*.test.js\"",
+    "backup": "node --disable-warning=ExperimentalWarning src/cli.js backup",
+    "maintenance": "node --disable-warning=ExperimentalWarning src/cli.js maintenance",
+    "vapid-keys": "node --disable-warning=ExperimentalWarning src/cli.js vapid-keys"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "web-push": "^4.0.0"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

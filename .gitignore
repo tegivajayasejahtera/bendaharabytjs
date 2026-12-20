@@ -1,0 +1,14 @@
+node_modules/
+web/.svelte-kit/
+web/build/
+web/build.prev/
+server/data/
+*.db
+*.db-*
+.env
+test-results/
+.e2e-data/
+playwright-report/
+coverage/
+*.log
+.DS_Store

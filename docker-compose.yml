@@ -1,0 +1,54 @@
+services:
+  bendahara:
+    build:
+      context: .
+      args:
+        BASE_PATH: ${BASE_PATH:-/bendahara-v3}
+    image: bendahara-v3:local
+    container_name: bendahara-v3
+    restart: unless-stopped
+    ports:
+      # Loopback only by default; put a TLS reverse proxy in front (Caddy, Nginx, Tailscale Serve, ...).
+      - "127.0.0.1:8099:8099"
+    environment:
+      HOST: 0.0.0.0
+      ALLOW_REMOTE_BIND: "1"
+      PORT: "8099"
+      BASE_PATH: ${BASE_PATH:-/bendahara-v3}
+      DATA_DIR: /data
+      WEB_BUILD_DIR: /app/web/build
+      # Set to 1 when the public URL is HTTPS.
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      RATES_ENABLED: ${RATES_ENABLED:-1}
+      RATES_PROVIDER: ${RATES_PROVIDER:-bi}
+      RATES_URL: ${RATES_URL:-}
+      RATES_BI_URL: ${RATES_BI_URL:-}
+      RATES_BI_UA: ${RATES_BI_UA:-}
+      TZ: ${TZ:-Asia/Makassar}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      APP_NAME: ${APP_NAME:-Bendahara v3}
+      APP_VERSION: ${APP_VERSION:-3.0.0}
+      # Optional storage overrides (defaults under /data).
+      DB_PATH: ${DB_PATH:-}
+      RECEIPTS_DIR: ${RECEIPTS_DIR:-}
+      BACKUP_DIR: ${BACKUP_DIR:-}
+      # Optional Web Push (VAPID) for /pengingat; leave empty to disable push.
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@example.invalid}
+      # Optional BYOK receipt scan (see README).
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-gpt-4o-mini}
+    volumes:
+      - bendahara-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  bendahara-data:

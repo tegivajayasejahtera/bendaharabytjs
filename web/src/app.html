@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" data-scheme="light" />
+    <meta name="theme-color" content="#1d1d1d" media="(prefers-color-scheme: dark)" data-scheme="dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Bendahara" />
+    <meta name="description" content="Bendahara — catatan keuangan pribadi, pasangan, dan bisnis." />
+    <link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/icons/icon.svg" />
+    <link rel="apple-touch-icon" href="%sveltekit.assets%/icons/icon-180.png" />
+    <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+    <link rel="preload" href="%sveltekit.assets%/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%sveltekit.assets%/fonts/bricolage-grotesque-var.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Font faces are inlined from static/fonts/fonts.css to avoid a render-blocking request. -->
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("%sveltekit.assets%/fonts/inter-var.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url("%sveltekit.assets%/fonts/bricolage-grotesque-var.woff2") format("woff2");
+        font-weight: 400 800;
+        font-style: normal;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        font-display: swap;
+      }
+    </style>
+    <script>
+      // Apply the saved theme before first paint.
+      (function () {
+        try {
+          var t = localStorage.getItem('bd.theme');
+          if (t === 'light' || t === 'dark') {
+            var r = document.documentElement;
+            r.setAttribute('data-theme', t);
+            var c = t === 'dark' ? '#1d1d1d' : '#fafafa';
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+              m.removeAttribute('media');
+              m.setAttribute('content', c);
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+    %sveltekit.head%
+  </head>
+  <body data-sveltekit-preload-data="off">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>
