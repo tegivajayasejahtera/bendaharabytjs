@@ -8,6 +8,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 - **Lisensi**: kode berganti dari MIT ke **MITNC-1.0 (MIT + No Claude)**. Semua pihak tetap mendapat hak MIT-style, kecuali Anthropic, PBC dan afiliasinya. MITNC-1.0 adalah lisensi source-available, bukan open source OSI. Commit dan salinan yang sudah dirilis di bawah MIT tetap tunduk pada MIT; versi setelah perubahan ini memakai MITNC-1.0. Teks lisensi mengikuti [the-shop/mitnc](https://github.com/the-shop/mitnc).
 
+### Diperbaiki
+
+- **Docker build**: tahap build web sekarang menyalin `server/src` sebelum `pnpm -C web build`, karena alias `$domain` web menunjuk ke `../server/src/domain`. Script `web build` menjalankan `svelte-kit sync` lebih dulu agar peringatan tsconfig hilang. CI menambah job `docker` yang membangun image dan smoke-test container.
+
 ## [3.0.0] - 2026-12-19
 
 Rilis 3.0.0 pertama Bendahara v3: aplikasi keuangan self-hosted untuk Pribadi, Pasangan, dan Bisnis.

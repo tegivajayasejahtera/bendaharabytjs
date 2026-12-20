@@ -198,7 +198,9 @@ The workflow runs on push to `main` and on pull requests: install (`pnpm install
 `pnpm -C web check`, `pnpm -C web test`, `pnpm -C server test`, web build with
 `BASE_PATH=/bendahara-v3`, `pnpm exec playwright install --with-deps chromium webkit`, then
 `pnpm test:e2e` with `CI=true` and `E2E_PORT=18110`. On failure it uploads `playwright-report/`
-and `test-results/` as the `playwright-artifacts` artifact.
+and `test-results/` as the `playwright-artifacts` artifact. A second `docker` job builds the
+production image (`docker build`) and smoke-tests `/healthz` and `/bendahara-v3/login` inside the
+running container, so Dockerfile regressions fail CI.
 
 **Status:** the workflow runs the same steps that were verified locally on 2026-12-19. Check the
 repository Actions tab for the latest push/PR run, and treat a red run as blocking.

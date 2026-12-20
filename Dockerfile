@@ -12,6 +12,9 @@ RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
 COPY web web
+# The web app aliases $domain to ../server/src/domain (shared finance domain code),
+# so the server source must be present before Vite builds the static bundle.
+COPY server/src server/src
 ARG BASE_PATH=/bendahara-v3
 ENV BASE_PATH=$BASE_PATH
 RUN pnpm -C web build

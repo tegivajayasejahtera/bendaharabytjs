@@ -44,3 +44,22 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production image
+        run: docker build -t bendahara-v3:ci .
+      - name: Smoke test container
+        run: |
+          docker run -d --name bendahara-ci -p 127.0.0.1:18099:8099 bendahara-v3:ci
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:18099/healthz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:18099/healthz
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Accept: text/html' http://127.0.0.1:18099/bendahara-v3/login)" = "200"
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs bendahara-ci || true
