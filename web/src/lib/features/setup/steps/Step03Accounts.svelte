@@ -44,18 +44,18 @@
     rowErr = {};
     error = '';
     const all = [...existing.map((a) => a.name), ...data!.rows.map((r) => r.name)];
-    if (existing.length + data!.rows.length < 1) return (error = t('Tambahkan minimal satu akun.', 'Add at least one account.'));
+    if (existing.length + data!.rows.length < 1) return (error = t('Tambahkan minimal satu dompet.', 'Add at least one account.'));
     for (const r of data!.rows) {
       const n = r.name.trim();
-      if (!n) rowErr[r.key] = t('Nama akun wajib diisi.', 'Account name is required.');
+      if (!n) rowErr[r.key] = t('Isi nama dompet.', 'Account name is required.');
       else if (n.length > 60) rowErr[r.key] = t('Nama maksimal 60 karakter.', 'Name is at most 60 characters.');
-      else if (all.filter((x) => x.trim().toLowerCase() === n.toLowerCase()).length > 1) rowErr[r.key] = t('Nama akun harus unik.', 'Account names must be unique.');
+      else if (all.filter((x) => x.trim().toLowerCase() === n.toLowerCase()).length > 1) rowErr[r.key] = t('Tiap dompet harus punya nama berbeda.', 'Account names must be unique.');
       else {
         const b = r.balance.trim() ? parseMinorText(r.balance, r.currency) : 0;
-        if (b === null || b < 0) rowErr[r.key] = t('Saldo awal harus berupa angka 0 atau lebih.', 'Opening balance must be a number of 0 or more.');
+        if (b === null || b < 0) rowErr[r.key] = t('Isi saldo awal dengan angka 0 atau lebih.', 'Opening balance must be a number of 0 or more.');
       }
     }
-    return Object.keys(rowErr).length ? t('Periksa akun yang ditandai.', 'Check the highlighted accounts.') : null;
+    return Object.keys(rowErr).length ? t('Periksa dompet yang ditandai.', 'Check the highlighted accounts.') : null;
   }
   export async function commit() {
     let sort = ledger.accounts.reduce((m, a) => Math.max(m, a.sort), 0);
@@ -77,7 +77,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Catat dompet, rekening, dan dompet digital beserta saldonya hari ini.', 'Record wallets, bank accounts, and e-wallets with their balance today.')}</p>
+  <p class="bd-muted">{t('Tambahkan dompet tunai, rekening bank, dan dompet digital. Isi saldo tiap dompet per hari ini.', 'Record wallets, bank accounts, and e-wallets with their balance today.')}</p>
   {#if existing.length}
     <div class="bd-card" data-testid="existing-accounts">
       {#each existing as a (a.id)}
@@ -86,7 +86,7 @@
     </div>
   {/if}
   {#each data.rows as r, i (r.key)}
-    <RowCard title={t('Akun ' + (existing.length + i + 1), 'Account ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
+    <RowCard title={t('Dompet ' + (existing.length + i + 1), 'Account ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
       <Input label={t('Nama', 'Name')} bind:value={r.name} error={rowErr[r.key]} maxlength={60} />
       <div class="bd-grid-2">
         <Select label={t('Jenis', 'Type')} bind:value={r.kind} options={kindOptions} />
@@ -96,5 +96,5 @@
     </RowCard>
   {/each}
   {#if error}<div class="bd-error" role="alert" data-testid="step-error">{error}</div>{/if}
-  <Button variant="secondary" icon="plus" onclick={() => data!.rows.push(blank())}>{t('Tambah akun', 'Add account')}</Button>
+  <Button variant="secondary" icon="plus" onclick={() => data!.rows.push(blank())}>{t('Tambah dompet', 'Add account')}</Button>
 </div>

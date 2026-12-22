@@ -73,7 +73,7 @@
       const raw = data!.items[id]?.amount ?? '';
       if (raw.trim()) {
         const v = parseMinorText(raw, 'IDR');
-        if (v === null || v < 0) return (error = t('Batas ' + nameOf(id) + ' harus angka 0 atau lebih.', 'The cap for ' + nameOf(id) + ' must be 0 or more.'));
+        if (v === null || v < 0) return (error = t('Isi batas untuk ' + nameOf(id) + ' dengan angka 0 atau lebih.', 'The cap for ' + nameOf(id) + ' must be 0 or more.'));
       }
     }
     return null;
@@ -94,7 +94,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Opsional. Tentukan batas belanja per bulan untuk tiap kategori, dan untuk subkategori tertentu jika perlu. Kosongkan jika tidak perlu.', 'Optional. Set a monthly spending cap for each category, and for specific subcategories if needed. Leave empty if not needed.')}</p>
+  <p class="bd-muted">{t('Opsional. Isi batas belanja bulanan untuk tiap kategori. Isi batas subkategori jika perlu. Biarkan kolom kosong jika tidak perlu batas.', 'Optional. Set a monthly spending cap for each category, and for specific subcategories if needed. Leave empty if not needed.')}</p>
   <div class="bd-card bd-card--pad bd-row" style="justify-content:space-between" data-testid="budget-total">
     <span>{t('Total anggaran', 'Total budget')}</span><strong class="bd-display bd-amount">{formatMoney(total, 'IDR')} / {t('bulan', 'month')}</strong>
   </div>
@@ -117,7 +117,7 @@
           <div class="acc__panel">
             <div class="bd-page" style="gap:var(--space-2)">
               <MoneyInput label={t('Batas per bulan (Rp)', 'Monthly cap (Rp)')} bind:value={data.items[g.id].amount} />
-              <Switch bind:checked={data.items[g.id].carry} label={t('Bawa sisa', 'Carry over')} help={t('Sisa bulan ini ditambahkan ke bulan depan.', "This month's leftover is added to next month.")} />
+              <Switch bind:checked={data.items[g.id].carry} label={t('Bawa sisa ke bulan depan', 'Carry over')} help={t('Sisa anggaran bulan ini menambah batas bulan depan.', "This month's leftover is added to next month.")} />
             </div>
             {#if g.children.length}
               <div class="acc__subs" data-testid="budget-subs">

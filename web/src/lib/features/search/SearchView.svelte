@@ -79,8 +79,8 @@
 <div class="bd-page" style="gap:var(--space-4)">
   <form class="sv__box" role="search" onsubmit={(e) => { e.preventDefault(); remember(); }}>
     <Icon name="search" class="sv__ico" />
-    <input bind:this={input} bind:value={q} {oninput} class="bd-input sv__in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder={t('Cari catatan, kategori, akun, tag, nominal', 'Search notes, categories, accounts, tags, amounts')} aria-label={t('Cari transaksi', 'Search transactions')} onblur={remember} />
-    {#if q}<button type="button" class="sv__clear" aria-label={t('Hapus pencarian', 'Clear search')} onclick={clear}><Icon name="close" size="sm" /></button>{/if}
+    <input bind:this={input} bind:value={q} {oninput} class="bd-input sv__in" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder={t('Cari catatan, kategori, dompet, tag, atau nominal', 'Search notes, categories, accounts, tags, amounts')} aria-label={t('Cari transaksi', 'Search transactions')} onblur={remember} />
+    {#if q}<button type="button" class="sv__clear" aria-label={t('Hapus teks pencarian', 'Clear search')} onclick={clear}><Icon name="close" size="sm" /></button>{/if}
   </form>
 
   <div class="bd-chips" role="group" aria-label={t('Periode', 'Period')}>
@@ -92,7 +92,7 @@
   </div>
   {#if showAdv}
     <div class="sv__adv">
-      <Select bind:value={filters.accountId} label={t('Akun', 'Account')} options={[{ value: '', label: t('Semua akun', 'All accounts') }, ...ledger.accounts.map((a) => ({ value: a.id, label: a.name }))]} />
+      <Select bind:value={filters.accountId} label={t('Dompet', 'Account')} options={[{ value: '', label: t('Semua dompet', 'All accounts') }, ...ledger.accounts.map((a) => ({ value: a.id, label: a.name }))]} />
       <Select bind:value={filters.categoryId} label={t('Kategori', 'Category')} options={[{ value: '', label: t('Semua kategori', 'All categories') }, ...ledger.categories.filter((c) => !c.archived).map((c) => ({ value: c.id, label: (c.parent_id ? '\u2003' : '') + c.name }))]} />
       <Select bind:value={filters.tagId} label={t('Tag', 'Tag')} options={[{ value: '', label: t('Semua tag', 'All tags') }, ...ledger.tags.map((tag) => ({ value: tag.id, label: tag.name }))]} />
     </div>
@@ -100,8 +100,8 @@
 
   {#if !active}
     {#if recent.length}
-      <section aria-label={t('Pencarian terakhir', 'Recent searches')}>
-        <h2 class="bd-section-title" style="margin-bottom:var(--space-2)">{t('Pencarian terakhir', 'Recent searches')}</h2>
+      <section aria-label={t('Riwayat pencarian', 'Recent searches')}>
+        <h2 class="bd-section-title" style="margin-bottom:var(--space-2)">{t('Riwayat pencarian', 'Recent searches')}</h2>
         <div class="bd-chips" style="flex-wrap:wrap">
           {#each recent as r (r)}<button type="button" class="bd-chip" onclick={() => usePast(r)}><Icon name="clock" size="sm" />{r}</button>{/each}
         </div>
@@ -109,12 +109,12 @@
     {/if}
     <p class="bd-caption" style="margin:0">{t('Contoh:', 'Examples:')} <code>kopi</code>, <code>32rb</code>, <code>&gt;100000</code>, <code>#liburan</code></p>
   {:else if results.length === 0}
-    <EmptyState icon="search" title={t('Tidak ada yang cocok', 'No matches')} body={t('Coba kata lain atau hapus satu filter.', 'Try another word or clear a filter.')} actionLabel={t('Hapus filter', 'Clear filters')} onaction={() => { reset(); clear(); }} />
+    <EmptyState icon="search" title={t('Tidak ada transaksi yang cocok', 'No matches')} body={t('Coba kata lain atau hapus satu filter.', 'Try another word or clear a filter.')} actionLabel={t('Reset pencarian dan filter', 'Clear filters')} onaction={() => { reset(); clear(); }} />
   {:else}
     <p class="bd-caption bd-num" aria-live="polite" style="margin:0">{t(results.length + ' transaksi ditemukan', results.length + (results.length === 1 ? ' transaction found' : ' transactions found'))}</p>
     {#each groups as g (g.month)}
       <section aria-label={formatMonth(g.month)}>
-        <div class="sv__gh"><h2 class="bd-section-title">{formatMonth(g.month)}</h2><span class="bd-caption bd-num">{g.items.length} · {t('keluar', 'spent')} {formatMoney(g.expense, 'IDR')}</span></div>
+        <div class="sv__gh"><h2 class="bd-section-title">{formatMonth(g.month)}</h2><span class="bd-caption bd-num">{g.items.length} · {t('pengeluaran', 'spent')} {formatMoney(g.expense, 'IDR')}</span></div>
         <div class="bd-card" data-testid="search-results">
           {#each g.items as row (row.id)}<TxRow tx={byId(row.id)} swipe={false} />{/each}
         </div>

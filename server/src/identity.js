@@ -24,7 +24,7 @@ export function createIdentity(app) {
     let row = null;
     if (ledgerHeader) {
       row = rows.find((r) => r.id === ledgerHeader) || null;
-      if (!row) throw new ApiError(403, "not_member", "Ruang ini tidak tersedia untuk akunmu.");
+      if (!row) throw new ApiError(403, "not_member", "Akun ini tidak memiliki akses ke ruang tersebut.");
     } else {
       row = rows.find((r) => r.mode === "single") || rows[0];
     }

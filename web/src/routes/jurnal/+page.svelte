@@ -23,7 +23,7 @@
   import { t } from '$lib/i18n/lang.svelte';
 
   const PROMPTS = $derived([
-    { key: 'syukur', text: t('Hal kecil apa yang bikin kamu bersyukur minggu ini?', 'What small thing made you grateful this week?') },
+    { key: 'syukur', text: t('Hal kecil apa yang membuatmu bersyukur minggu ini?', 'What small thing made you grateful this week?') },
     { key: 'manfaat', text: t('Pengeluaran apa yang paling terasa manfaatnya minggu ini?', 'Which expense felt most worthwhile this week?') },
     { key: 'target', text: t('Apa yang ingin kita capai bulan depan?', 'What do we want to achieve next month?') },
     { key: 'hemat', text: t('Pengeluaran apa yang bisa kita kurangi bulan depan?', 'Which expense can we cut next month?') },
@@ -88,7 +88,7 @@
   let errors = $state<{ title?: string; body?: string }>({});
 
   const visibilityOptions = $derived([
-    { value: 'shared', label: t('Bersama — terlihat pasangan', 'Shared — visible to partner') },
+    { value: 'shared', label: t('Bersama — pasangan bisa melihat', 'Shared — visible to partner') },
     { value: 'private', label: t('Hanya saya — pribadi', 'Only me — private') }
   ]);
 
@@ -209,12 +209,12 @@
       <EmptyState
         icon="book"
         title={t('Jurnal masih kosong', 'Journal is still empty')}
-        body={t('Tulis catatan bersama atau jawab kartu obrolan di atas untuk mulai mengisi jurnal keluarga.', 'Write a shared entry or answer the conversation card above to start filling the family journal.')}
+        body={t('Mulai isi jurnal keluarga dengan catatan bersama atau dengan menjawab pertanyaan di kartu obrolan.', 'Write a shared entry or answer the conversation card above to start filling the family journal.')}
         actionLabel={t('Tulis catatan pertama', 'Write the first entry')}
         onaction={() => openCreate()}
       />
     {:else if filtered.length === 0}
-      <div class="v3-quiet">{t('Belum ada catatan untuk saringan ini.', 'No entries for this filter yet.')}</div>
+      <div class="v3-quiet">{t('Tidak ada catatan yang cocok dengan pilihan ini.', 'No entries for this filter yet.')}</div>
     {:else}
       <div class="v3-grid">
         {#each filtered as it (it.id)}
@@ -249,7 +249,7 @@
         {/each}
       </div>
     {/if}
-    <p class="v3-note">{t('Catatan “Hanya saya” hanya terlihat olehmu. Catatan “Bersama” bisa dibaca pasanganmu.', '“Only me” entries are visible only to you. “Shared” entries can be read by your partner.')}</p>
+    <p class="v3-note">{t('Hanya kamu yang bisa melihat catatan “Hanya saya”. Pasangan bisa membaca catatan “Bersama”.', '“Only me” entries are visible only to you. “Shared” entries can be read by your partner.')}</p>
   {/if}
 </div>
 
@@ -268,9 +268,9 @@
       </div>
     {/if}
     <Input label={t('Judul', 'Title')} bind:value={title} maxlength={120} required error={errors.title} placeholder={t('Judul catatan', 'Entry title')} autofocus />
-    <Textarea label={t('Isi catatan', 'Entry body')} bind:value={body} rows={7} maxlength={5000} error={errors.body} placeholder={t('Tulis cerita, rencana, atau jawabanmu di sini…', 'Write your story, plan, or answer here…')} />
-    <Select label={t('Visibilitas', 'Visibility')} bind:value={visibility} options={visibilityOptions} />
-    <p class="v3-note">{t('Catatan pribadi tidak akan muncul di perangkat pasanganmu, sedangkan catatan bersama bisa dibaca berdua.', 'Private entries will not appear on your partner\'s device, while shared entries can be read by both of you.')}</p>  </form>
+    <Textarea label={t('Isi catatan', 'Entry body')} bind:value={body} rows={7} maxlength={5000} error={errors.body} placeholder={t('Tulis cerita, rencana, atau jawaban…', 'Write your story, plan, or answer here…')} />
+    <Select label={t('Siapa yang bisa melihat', 'Visibility')} bind:value={visibility} options={visibilityOptions} />
+    <p class="v3-note">{t('Catatan pribadi tidak muncul di perangkat pasangan. Kamu dan pasangan bisa membaca catatan bersama.', 'Private entries will not appear on your partner\'s device, while shared entries can be read by both of you.')}</p>  </form>
 
     {#snippet footer()}
       <Button variant="ghost" onclick={() => (sheetOpen = false)} disabled={saving}>{t('Batal', 'Cancel')}</Button>
@@ -282,8 +282,8 @@
 <ConfirmDialog
   bind:open={confirmOpen}
   title={t('Hapus catatan jurnal?', 'Delete journal entry?')}
-  message={deleting ? t('Catatan "' + deleting.title + '" akan dihapus dan tidak bisa dikembalikan.', 'The entry "' + deleting.title + '" will be deleted and cannot be recovered.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  message={deleting ? t('Catatan "' + deleting.title + '" akan dihapus. Catatan ini tidak bisa dipulihkan.', 'The entry "' + deleting.title + '" will be deleted and cannot be recovered.') : ''}
+  confirmLabel={t('Hapus catatan', 'Delete')}
   danger
   onconfirm={doDelete}
   oncancel={() => (deleting = null)}

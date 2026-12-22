@@ -43,14 +43,14 @@ export function parseIntField(text: string | number | null | undefined): number 
 export function errorText(e: unknown, fallback = t('Terjadi kesalahan. Coba lagi.', 'Something went wrong. Try again.')): string {
   if (e instanceof ApiError) {
     if (e.status === 423) {
-      if (e.code === 'pin_locked') return t('Aplikasi sedang terkunci. Masukkan PIN aplikasi untuk membuka.', 'The app is locked. Enter the app PIN to unlock.');
+      if (e.code === 'pin_locked') return t('Aplikasi terkunci. Masukkan PIN aplikasi untuk membukanya.', 'The app is locked. Enter the app PIN to unlock.');
       if (e.code === 'org_pin_required') return t('Ruang bisnis terkunci. Masukkan PIN organisasi untuk membuka.', 'The business space is locked. Enter the organization PIN to unlock.');
-      return t('Ruang sedang terkunci. Buka kunci terlebih dahulu.', 'The space is locked. Unlock it first.');
+      return t('Ruang terkunci. Buka kunci ruang untuk melanjutkan.', 'The space is locked. Unlock it first.');
     }
-    if (e.code === 'offline_only') return t('Fitur ini membutuhkan koneksi internet. Coba lagi saat online.', 'This feature needs an internet connection. Try again when online.');
-    if (e.code === 'offline_no_cache') return t('Kamu sedang offline dan data ini belum pernah dimuat di perangkat ini.', 'You are offline and this data has not been loaded on this device yet.');
-    if (e.status === 0) return t('Tidak ada koneksi ke server. Periksa jaringan lalu coba lagi.', 'No connection to the server. Check your network and try again.');
-    if (e.status === 401) return e.message || t('Sesi berakhir. Silakan masuk lagi.', 'Session expired. Please sign in again.');
+    if (e.code === 'offline_only') return t('Fitur ini memerlukan koneksi internet. Coba lagi saat perangkat tersambung.', 'This feature needs an internet connection. Try again when online.');
+    if (e.code === 'offline_no_cache') return t('Tidak ada koneksi. Data ini belum pernah dimuat di perangkat ini.', 'You are offline and this data has not been loaded on this device yet.');
+    if (e.status === 0) return t('Tidak ada koneksi ke server. Periksa jaringan. Lalu coba lagi.', 'No connection to the server. Check your network and try again.');
+    if (e.status === 401) return e.message || t('Sesi berakhir. Masuk lagi.', 'Session expired. Please sign in again.');
     if (e.message) return e.message;
     return fallback;
   }
@@ -220,7 +220,7 @@ function loadImage(src: string): Promise<HTMLImageElement> {
  * Resizes to a square-ish thumbnail and falls back from WebP to JPEG/PNG.
  */
 export async function fileToLogoDataUrl(file: File, maxBytes = 118000): Promise<string> {
-  if (!file || !file.type.startsWith('image/')) throw new Error(t('File harus berupa gambar (PNG, JPG, atau WebP).', 'The file must be an image (PNG, JPG, or WebP).'));
+  if (!file || !file.type.startsWith('image/')) throw new Error(t('Pilih berkas gambar PNG, JPG, atau WebP.', 'The file must be an image (PNG, JPG, or WebP).'));
   if (file.size > 8 * 1024 * 1024) throw new Error(t('Ukuran gambar maksimal 8 MB.', 'Image size is at most 8 MB.'));
   const url = URL.createObjectURL(file);
   try {
@@ -244,7 +244,7 @@ export async function fileToLogoDataUrl(file: File, maxBytes = 118000): Promise<
       }
       dim = Math.round(dim * 0.65);
     }
-    throw new Error(t('Logo terlalu besar setelah dikompres. Coba gambar lain.', 'The logo is still too large after compressing. Try another image.'));
+    throw new Error(t('Ukuran berkas logo masih terlalu besar setelah dikompres. Pilih gambar lain.', 'The logo is still too large after compressing. Try another image.'));
   } finally {
     URL.revokeObjectURL(url);
   }

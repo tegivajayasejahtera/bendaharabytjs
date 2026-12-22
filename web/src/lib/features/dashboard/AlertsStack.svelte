@@ -33,7 +33,7 @@
   const over = $derived(budgetSummary(session.currentMonth).items.filter((i) => i.status === 'over').slice(0, 2));
   const staleDays = $derived(syncStatus.lastOkAt ? Math.floor((Date.now() - new Date(syncStatus.lastOkAt).getTime()) / 86400000) : 0);
   const other = $derived(ledger.members.find((m) => m.id !== session.memberId)?.display_name ?? t('pasangan', 'partner'));
-  const me = $derived(ledger.members.find((m) => m.id === session.memberId)?.display_name ?? t('Anda', 'You'));
+  const me = $derived(ledger.members.find((m) => m.id === session.memberId)?.display_name ?? t('kamu', 'You'));
 </script>
 
 <div class="as" aria-label={t('Pemberitahuan', 'Notifications')}>
@@ -51,15 +51,15 @@
   {#if syncStatus.conflicts > 0 && !hidden(CONFLICTS_KEY)}
     <div data-testid="alert-{CONFLICTS_KEY}">
       <Alert tone="warning" onclose={() => hide(CONFLICTS_KEY)}>
-        {syncStatus.conflicts} {syncStatus.conflicts === 1 ? t('konflik perlu dicek', 'conflict needs review') : t('konflik perlu dicek', 'conflicts need review')}
-        {#snippet action()}<Button size="sm" href="{base}/konflik">{t('Lihat', 'View')}</Button>{/snippet}
+        {t(`Periksa ${syncStatus.conflicts} konflik`, `${syncStatus.conflicts} ${syncStatus.conflicts === 1 ? 'conflict needs review' : 'conflicts need review'}`)}
+        {#snippet action()}<Button size="sm" href="{base}/konflik">{t('Lihat konflik', 'View')}</Button>{/snippet}
       </Alert>
     </div>
   {/if}
   {#if staleDays >= 7 && !hidden(STALE_KEY)}
     <div data-testid="alert-{STALE_KEY}">
       <Alert tone={staleDays >= 30 ? 'error' : 'warning'} onclose={() => hide(STALE_KEY)}>
-        {t('Belum sinkron', 'Not synced for')} {staleDays} {t('hari.', 'days.')} {t('Nyalakan Tailscale agar catatan', 'Turn on Tailscale so records from')} {other}/{me} {t('ikut masuk.', 'are included.')}
+        {t(`Bendahara belum disinkronkan selama ${staleDays} hari. Sambungkan ke server agar catatan ${other} dan ${me} ikut tersinkron. Aktifkan Tailscale jika diperlukan.`, `Not synced for ${staleDays} days. Connect to the server to sync records from ${other}/${me}. Turn on Tailscale if required.`)}
       </Alert>
     </div>
   {/if}

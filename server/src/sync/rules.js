@@ -213,12 +213,12 @@ function preTransaction(sx, vals) {
 }
 
 function checkAccount(sx, id, vals, existing) {
-  if (vals.owner_member_id && !refOk(sx, "members", vals.owner_member_id, existing, "owner_member_id")) return rej("validation", "Pemilik akun tidak valid.", "owner_member_id");
+  if (vals.owner_member_id && !refOk(sx, "members", vals.owner_member_id, existing, "owner_member_id")) return rej("validation", "Pemilik dompet tidak valid.", "owner_member_id");
   if (vals.kind === "credit_card" && !(vals.credit_limit > 0)) return rej("validation", "Limit kartu kredit harus diisi.", "credit_limit");
   if (existing && (existing.kind !== vals.kind || existing.currency !== vals.currency)) {
     const used = sx.db.prepare("SELECT 1 FROM transactions WHERE ledger_id = ? AND (account_id = ? OR to_account_id = ?) LIMIT 1").get(sx.ledgerId, id, id);
-    if (used && existing.kind !== vals.kind) return rej("kind_locked", "Jenis akun tidak bisa diubah setelah dipakai transaksi.", "kind");
-    if (used && existing.currency !== vals.currency) return rej("currency_locked", "Mata uang akun tidak bisa diubah setelah dipakai transaksi.", "currency");
+    if (used && existing.kind !== vals.kind) return rej("kind_locked", "Jenis dompet tidak bisa diubah setelah dompet dipakai untuk transaksi.", "kind");
+    if (used && existing.currency !== vals.currency) return rej("currency_locked", "Mata uang dompet tidak bisa diubah setelah dompet dipakai untuk transaksi.", "currency");
   }
   return { ok: true };
 }
@@ -234,12 +234,12 @@ function checkCategory(sx, vals, existing) {
 
 function checkTransaction(sx, vals, existing) {
   const acc = rowOf(sx, "accounts", vals.account_id);
-  if (!acc || (!isLive(acc) && !(existing && existing.account_id === vals.account_id))) return rej("validation", "Akun tidak ditemukan.", "account_id");
+  if (!acc || (!isLive(acc) && !(existing && existing.account_id === vals.account_id))) return rej("validation", "Dompet tidak ditemukan.", "account_id");
   if (vals.currency == null) vals.currency = acc.currency;
-  if (vals.currency !== acc.currency) return rej("validation", "Mata uang harus sama dengan akun.", "currency");
+  if (vals.currency !== acc.currency) return rej("validation", "Gunakan mata uang yang sama dengan mata uang dompet.", "currency");
   if (vals.kind === "transfer") {
     const to = rowOf(sx, "accounts", vals.to_account_id);
-    if (!to || (!isLive(to) && !(existing && existing.to_account_id === vals.to_account_id))) return rej("validation", "Akun tujuan tidak ditemukan.", "to_account_id");
+    if (!to || (!isLive(to) && !(existing && existing.to_account_id === vals.to_account_id))) return rej("validation", "Dompet tujuan tidak ditemukan.", "to_account_id");
     if (to.currency === acc.currency) vals.to_amount = vals.amount;
   } else {
     vals.to_amount = null;
@@ -280,7 +280,7 @@ function checkBudget(sx, vals, existing) {
     const parent = rowOf(sx, "categories", cat.parent_id);
     if (!isLive(parent) || parent.parent_id || parent.kind !== "expense") return rej("validation", "Anggaran hanya untuk kategori pengeluaran utama atau subkategorinya.", "category_id");
   }
-  if (vals.month === "*" && !vals.start_month) return rej("validation", "Bulan mulai harus diisi untuk templat.", "start_month");
+  if (vals.month === "*" && !vals.start_month) return rej("validation", "Pilih bulan mulai untuk anggaran rutin.", "start_month");
   if (vals.month !== "*" && vals.start_month != null) return rej("validation", "Bulan mulai hanya untuk templat.", "start_month");
   return { ok: true };
 }
@@ -292,7 +292,7 @@ function checkRecurring(sx, vals, existing) {
   if (vals.kind !== "transfer" && vals.to_account_id != null) return rej("validation", "Hanya transfer yang punya akun tujuan.", "to_account_id");
   if (vals.category_id && !refOk(sx, "categories", vals.category_id, existing, "category_id")) return rej("validation", "Kategori tidak ditemukan.", "category_id");
   if (vals.member_id && !refOk(sx, "members", vals.member_id, existing, "member_id")) return rej("validation", "Anggota tidak valid.", "member_id");
-  if (!Array.isArray(vals.skipped_dates) || vals.skipped_dates.some((/** @type {any} */ d) => !/^\d{4}-\d{2}-\d{2}$/.test(d))) return rej("validation", "Tanggal lewati tidak valid.", "skipped_dates");
+  if (!Array.isArray(vals.skipped_dates) || vals.skipped_dates.some((/** @type {any} */ d) => !/^\d{4}-\d{2}-\d{2}$/.test(d))) return rej("validation", "Tanggal yang dilewati tidak valid.", "skipped_dates");
   if (vals.skipped_dates.length > 24) vals.skipped_dates = vals.skipped_dates.slice(-24);
   return { ok: true };
 }
@@ -301,24 +301,24 @@ function checkGoal(sx, vals, existing) {
   if (vals.account_id) {
     const a = rowOf(sx, "accounts", vals.account_id);
     if (!a || (!isLive(a) && !(existing && existing.account_id === vals.account_id))) return rej("validation", "Akun tidak ditemukan.", "account_id");
-    if (!["cash", "bank", "ewallet"].includes(a.kind)) return rej("validation", "Akun tujuan harus tunai, bank, atau dompet digital.", "account_id");
+    if (!["cash", "bank", "ewallet"].includes(a.kind)) return rej("validation", "Pilih dompet tunai, rekening bank, atau dompet digital sebagai tujuan.", "account_id");
   }
   return { ok: true };
 }
 
 function checkLoan(sx, vals, existing) {
   const a = rowOf(sx, "accounts", vals.account_id);
-  if (!a || (!isLive(a) && !(existing && existing.account_id === vals.account_id))) return rej("validation", "Akun pinjaman tidak ditemukan.", "account_id");
+  if (!a || (!isLive(a) && !(existing && existing.account_id === vals.account_id))) return rej("validation", "Dompet pinjaman tidak ditemukan.", "account_id");
   const want = vals.direction === "payable" ? "loan_payable" : "loan_receivable";
-  if (a.kind !== want) return rej("validation", "Arah pinjaman tidak cocok dengan jenis akun.", "direction");
-  if (vals.pay_account_id && !refOk(sx, "accounts", vals.pay_account_id, existing, "pay_account_id")) return rej("validation", "Akun pembayaran tidak ditemukan.", "pay_account_id");
+  if (a.kind !== want) return rej("validation", "Jenis pinjaman tidak cocok dengan jenis dompet.", "direction");
+  if (vals.pay_account_id && !refOk(sx, "accounts", vals.pay_account_id, existing, "pay_account_id")) return rej("validation", "Dompet pembayaran tidak ditemukan.", "pay_account_id");
   return { ok: true };
 }
 
 function checkCardStatement(sx, id, vals) {
   const a = rowOf(sx, "accounts", vals.account_id);
   if (!isLive(a)) return rej("validation", "Akun tidak ditemukan.", "account_id");
-  if (a && a.kind !== "credit_card") return rej("validation", "Akun harus kartu kredit.", "account_id");
+  if (a && a.kind !== "credit_card") return rej("validation", "Pilih dompet kartu kredit.", "account_id");
   if (id !== "cs:" + vals.account_id + ":" + vals.period_end) return rej("validation", "ID tagihan tidak valid.", "id");
   return { ok: true };
 }

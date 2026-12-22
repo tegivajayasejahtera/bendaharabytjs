@@ -95,7 +95,7 @@
   let errors = $state<{ title?: string; date?: string; time?: string; amount?: string }>({});
 
   const memberOptions = $derived([
-    { value: '', label: members.length ? t('— Tanpa PJ —', '— No PIC —') : t('— Belum ada anggota —', '— No members yet —') },
+    { value: '', label: members.length ? t('— Tanpa penanggung jawab —', '— No PIC —') : t('— Belum ada anggota —', '— No members yet —') },
     ...members.map((m) => ({ value: m.id, label: m.display_name + (m.is_self ? t(' (kamu)', ' (you)') : '') }))
   ]);
 
@@ -133,11 +133,11 @@
     if (!titleClean) errs.title = t('Judul wajib diisi.', 'Title is required.');
     else if (titleClean.length > 120) errs.title = t('Judul maksimal 120 karakter.', 'Title is at most 120 characters.');
     if (!date) errs.date = t('Tanggal wajib diisi.', 'Date is required.');
-    if (startTime && endTime && endTime < startTime) errs.time = t('Jam selesai tidak boleh sebelum jam mulai.', 'End time cannot be earlier than start time.');
+    if (startTime && endTime && endTime < startTime) errs.time = t('Jam selesai harus sama dengan atau setelah jam mulai.', 'End time cannot be earlier than start time.');
     let amount = 0;
     if (amountText.trim()) {
       const parsed = parseMoneyField(amountText, cur);
-      if (parsed === null || !Number.isInteger(parsed) || parsed < 0) errs.amount = t('Nominal tidak valid.', 'Invalid amount.');
+      if (parsed === null || !Number.isInteger(parsed) || parsed < 0) errs.amount = t('Masukkan jumlah bulat 0 atau lebih.', 'Invalid amount.');
       else amount = parsed;
     }
     errors = errs;
@@ -204,7 +204,7 @@
 
 <div class="bd-page v3-page">
   <div class="v3-spread">
-    <p class="v3-hint">{t('Catat agenda bersama, siapa yang menangani, dan perkiraan biayanya.', 'Record shared plans, who handles them, and estimated costs.')}</p>
+    <p class="v3-hint">{t('Catat agenda bersama, penanggung jawab, dan perkiraan biaya.', 'Record shared plans, who handles them, and estimated costs.')}</p>
     <Button variant="primary" icon="plus" onclick={openCreate}>{t('Tambah jadwal', 'Add schedule')}</Button>
   </div>
 
@@ -215,7 +215,7 @@
       <EmptyState
         icon="calendar"
         title={t('Belum ada jadwal', 'No schedule yet')}
-        body={t('Mulai catat agenda bersama supaya pembagian tugas dan biaya lebih jelas.', 'Start recording shared plans so tasks and costs are clearer.')}
+        body={t('Catat agenda bersama agar tugas dan biaya lebih jelas.', 'Start recording shared plans so tasks and costs are clearer.')}
         actionLabel={t('Tambah jadwal', 'Add schedule')}
         onaction={openCreate}
       />
@@ -250,8 +250,8 @@
                   {#if it.note}<span class="v3-li__note">{it.note}</span>{/if}
                 </div>
                 <div class="v3-li__side">
-                  <Button variant="ghost" size="sm" icon="edit" class="v3-icon-btn" aria-label={t('Ubah ' + it.title, 'Edit ' + it.title)} onclick={() => openEdit(it)} />
-                  <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Hapus ' + it.title, 'Delete ' + it.title)} onclick={() => askDelete(it)} />
+                  <Button variant="ghost" size="sm" icon="edit" class="v3-icon-btn" aria-label={t('Ubah jadwal ' + it.title, 'Edit ' + it.title)} onclick={() => openEdit(it)} />
+                  <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Hapus jadwal ' + it.title, 'Delete ' + it.title)} onclick={() => askDelete(it)} />
                 </div>
               </li>
             {/each}
@@ -286,8 +286,8 @@
                   {#if it.note}<span class="v3-li__note">{it.note}</span>{/if}
                 </div>
                 <div class="v3-li__side">
-                  <Button variant="ghost" size="sm" icon="edit" class="v3-icon-btn" aria-label={t('Ubah ' + it.title, 'Edit ' + it.title)} onclick={() => openEdit(it)} />
-                  <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Hapus ' + it.title, 'Delete ' + it.title)} onclick={() => askDelete(it)} />
+                  <Button variant="ghost" size="sm" icon="edit" class="v3-icon-btn" aria-label={t('Ubah jadwal ' + it.title, 'Edit ' + it.title)} onclick={() => openEdit(it)} />
+                  <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Hapus jadwal ' + it.title, 'Delete ' + it.title)} onclick={() => askDelete(it)} />
                 </div>
               </li>
             {/each}
@@ -326,8 +326,8 @@
 <ConfirmDialog
   bind:open={confirmOpen}
   title={t('Hapus jadwal?', 'Delete schedule?')}
-  message={deleting ? t('Jadwal "' + deleting.title + '" akan dihapus dari jadwal bersama.', 'The schedule "' + deleting.title + '" will be deleted from the shared schedule.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  message={deleting ? t('Agenda "' + deleting.title + '" akan dihapus dari jadwal bersama.', 'The schedule "' + deleting.title + '" will be deleted from the shared schedule.') : ''}
+  confirmLabel={t('Hapus jadwal', 'Delete')}
   danger
   onconfirm={doDelete}
   oncancel={() => (deleting = null)}

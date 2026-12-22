@@ -43,13 +43,13 @@
     if (history.length > 1 && ui.navCount > 1) history.back();
     else void goto(base + '/riwayat');
   }
-  const link = $derived(tx?.loan_id ? { href: '/pinjaman/' + tx.loan_id, label: t('Cicilan pinjaman #', 'Loan instalment #') + tx.instalment_no } : tx?.goal_id ? { href: '/tujuan/' + tx.goal_id, label: t('Setoran tujuan tabungan', 'Savings goal deposit') } : tx?.recurring_id ? { href: '/tagihan', label: t('Tagihan rutin ', 'Recurring bill ') + formatDate(tx.occurrence_date ?? tx.date) } : null);
+  const link = $derived(tx?.loan_id ? { href: '/pinjaman/' + tx.loan_id, label: t('Cicilan pinjaman ke-', 'Loan instalment #') + tx.instalment_no } : tx?.goal_id ? { href: '/tujuan/' + tx.goal_id, label: t('Setoran target tabungan', 'Savings goal deposit') } : tx?.recurring_id ? { href: '/tagihan', label: t('Tagihan rutin ', 'Recurring bill ') + formatDate(tx.occurrence_date ?? tx.date) } : null);
 </script>
 
 <BackHeader title={t('Detail transaksi', 'Transaction details')} back="/riwayat" />
 
 {#if !tx}
-  <EmptyState icon="receipt" title={t('Transaksi tidak ditemukan', 'Transaction not found')} body={t('Mungkin sudah dihapus di perangkat lain.', 'It may have been deleted on another device.')} actionLabel={t('Ke Riwayat', 'Go to History')} href={base + '/riwayat'} />
+  <EmptyState icon="receipt" title={t('Transaksi tidak ditemukan', 'Transaction not found')} body={t('Transaksi ini mungkin sudah dihapus di perangkat lain.', 'It may have been deleted on another device.')} actionLabel={t('Ke Riwayat', 'Go to History')} href={base + '/riwayat'} />
 {:else}
   <div class="bd-page">
     <div class="hero">
@@ -66,8 +66,8 @@
     <div class="bd-card">
       <dl class="facts">
         <dt>{t('Tanggal', 'Date')}</dt><dd>{formatDate(tx.date, { weekday: true })} <span class="bd-muted">({formatDateRel(tx.date, session.today)})</span></dd>
-        <dt>{tx.kind === 'transfer' ? t('Dari akun', 'From account') : t('Akun', 'Account')}</dt><dd>{accountName(tx.account_id)}</dd>
-        {#if tx.to_account_id}<dt>{t('Ke akun', 'To account')}</dt><dd>{accountName(tx.to_account_id)}{#if tx.to_amount && tx.to_amount !== tx.amount}<span class="bd-muted"> · {formatMoney(tx.to_amount, ledger.account(tx.to_account_id)?.currency ?? 'IDR')}</span>{/if}</dd>{/if}
+        <dt>{tx.kind === 'transfer' ? t('Dompet sumber', 'From account') : t('Dompet', 'Account')}</dt><dd>{accountName(tx.account_id)}</dd>
+        {#if tx.to_account_id}<dt>{t('Dompet tujuan', 'To account')}</dt><dd>{accountName(tx.to_account_id)}{#if tx.to_amount && tx.to_amount !== tx.amount}<span class="bd-muted"> · {formatMoney(tx.to_amount, ledger.account(tx.to_account_id)?.currency ?? 'IDR')}</span>{/if}</dd>{/if}
         {#if tx.category_id}<dt>{t('Kategori', 'Category')}</dt><dd>{categoryPath(tx.category_id)}</dd>{/if}
         <dt>{t('Oleh', 'By')}</dt><dd>{memberName(tx.member_id)}</dd>
         <dt>{t('Dicatat oleh', 'Recorded by')}</dt><dd>{memberName(tx.created_by)} · {stamp}</dd>
@@ -92,12 +92,12 @@
     <div class="bd-grid-3" style="grid-template-columns:1fr 1fr 1fr">
       {#if tx.kind !== 'adjustment'}
         <Button variant="secondary" icon="edit" onclick={() => ui.openAdd({ mode: 'edit', txId: tx.id })}>{t('Ubah', 'Edit')}</Button>
-        <Button variant="secondary" icon="repeat" onclick={() => duplicateTx(tx.id)}>{t('Ulangi', 'Repeat')}</Button>
+        <Button variant="secondary" icon="repeat" onclick={() => duplicateTx(tx.id)}>{t('Salin transaksi ke hari ini', 'Repeat')}</Button>
       {/if}
       <Button variant="ghost" icon="trash" class="danger-text" onclick={() => (confirm = true)}>{t('Hapus', 'Delete')}</Button>
     </div>
   </div>
-  <ConfirmDialog bind:open={confirm} title={t('Hapus transaksi?', 'Delete transaction?')} message={t('Transaksi ini dihapus dari semua perangkat. Kamu masih bisa mengurungkan selama 5 detik.', 'This transaction will be deleted on all devices. You can still undo it for 5 seconds.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+  <ConfirmDialog bind:open={confirm} title={t('Hapus transaksi?', 'Delete transaction?')} message={t('Transaksi ini akan dihapus dari semua perangkat. Kamu punya 5 detik untuk mengurungkan penghapusan.', 'This transaction will be deleted on all devices. You can still undo it for 5 seconds.')} confirmLabel={t('Hapus transaksi', 'Delete')} danger onconfirm={del} />
 {/if}
 
 <style>

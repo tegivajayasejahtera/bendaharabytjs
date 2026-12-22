@@ -69,9 +69,9 @@
 {#if show}
   <Alert tone="info" title={t('Pasang di layar utama', 'Install to home screen')} onclose={dismiss}>
     {#if ios}
-      {t('Ketuk ikon Bagikan', 'Tap the Share icon')} <Icon name="share" size="sm" />, {t('lalu Tambah ke Layar Utama. Tailscale harus menyala saat dibuka.', 'then Add to Home Screen. Tailscale must be on when you open it.')}
+      {t('Ketuk Bagikan', 'Tap the Share icon')} <Icon name="share" size="sm" />, {t('lalu pilih “Tambah ke Layar Utama”. Jika Bendahara memerlukan Tailscale, aktifkan Tailscale sebelum membuka aplikasi.', 'then Add to Home Screen. If Bendahara requires Tailscale, turn it on before opening the app.')}
     {:else}
-      {t('Buka Bendahara langsung dari layar utama, tanpa membuka peramban.', 'Open Bendahara straight from your home screen, without opening a browser.')}
+      {t('Buka Bendahara dari layar utama tanpa membuka peramban.', 'Open Bendahara straight from your home screen, without opening a browser.')}
     {/if}
     {#snippet action()}{#if prompt}<Button size="sm" onclick={install}>{t('Pasang aplikasi', 'Install app')}</Button>{/if}{/snippet}
   </Alert>

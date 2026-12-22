@@ -161,7 +161,7 @@ test.describe('Accessibility (WCAG 2.2 AA, axe-core)', () => {
       return { cls: el?.className ?? '', text: (el?.textContent ?? '').trim() };
     });
     expect(first.cls).toContain('bd-skip-link');
-    expect(first.text).toBe('Lewati ke konten');
+    expect(first.text).toBe('Ke konten utama');
     const skipBox = await page.locator('.bd-skip-link').boundingBox();
     expect(skipBox).not.toBeNull();
     expect(skipBox!.y).toBeGreaterThanOrEqual(0);

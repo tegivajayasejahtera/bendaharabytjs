@@ -106,11 +106,11 @@
 
   <section aria-label={t('Daftar ruang', 'Space list')}>
     <div class="v3-sechead" style="margin-bottom:var(--space-3)">
-      <h2 class="v3-sectitle">{t('Ruang kamu', 'Your spaces')}</h2>
+      <h2 class="v3-sectitle">{t('Daftar ruang', 'Your spaces')}</h2>
       <Badge tone="neutral">{t(spaces.length + ' ruang', spaces.length + ' spaces')}</Badge>
     </div>
     {#if spaces.length === 0}
-      <div class="v3-quiet">{t('Belum ada ruang. Buat ruang pasangan atau bisnis di bawah.', 'No spaces yet. Create a couple or business space below.')}</div>
+      <div class="v3-quiet">{t('Belum ada ruang. Buat ruang Pasangan atau Bisnis.', 'No spaces yet. Create a couple or business space below.')}</div>
     {:else}
       <div class="v3-grid--2">
         {#each spaces as sp (sp.id)}
@@ -151,8 +151,8 @@
         <Icon name="lock" />
         <div class="v3-li__body">
           <h2 class="v3-sectitle">{t('Ruang Pribadi', 'Personal Space')}</h2>
-          <p class="v3-hint">{t('Ruang Pribadi hanya untukmu dan pengaturannya tidak diubah dari halaman ini. Fitur pasangan dan bisnis ada di ruang Pasangan atau Bisnis — buat salah satunya di atas lalu buka ruangnya.', 'Personal Space is only for you and its settings cannot be changed from this page. Couple and business features live in a Couple or Business space — create one above and open it.')}</p>
-          <p class="v3-hint">{t('Dompet di ruang Pribadi juga dipakai sebagai sumber dompet untuk fitur Prive di ruang Bisnis.', 'Wallets in Personal Space are also used as the wallet source for the Prive feature in Business spaces.')}</p>
+          <p class="v3-hint">{t('Ruang Pribadi hanya bisa kamu akses. Pengaturannya tidak bisa diubah di halaman ini. Untuk memakai fitur Pasangan atau Bisnis, buat ruang tersebut. Lalu buka ruang yang dibuat.', 'Personal Space is only for you and its settings cannot be changed from this page. Couple and business features live in a Couple or Business space — create one above and open it.')}</p>
+          <p class="v3-hint">{t('Dompet untuk fitur Prive di ruang Bisnis berasal dari ruang Pribadi.', 'Wallets in Personal Space are also used as the wallet source for the Prive feature in Business spaces.')}</p>
         </div>
       </div>
     </section>
@@ -192,7 +192,7 @@
                 <span class="v3-avatar" aria-hidden="true"><Icon name="users" /></span>
                 <span class="v3-li__body">
                   <span class="v3-li__title">{t('Tim & peran', 'Team & roles')}</span>
-                  <span class="v3-li__sub">{owner ? t('Atur peran Manager/Admin, keluarkan anggota, dan buat kode undangan.', 'Set Manager/Admin roles, remove members, and create invite codes.') : t('Lihat anggota dan penjelasan peran.', 'View members and role descriptions.')}</span>
+                  <span class="v3-li__sub">{owner ? t('Atur peran Manager atau Admin, keluarkan anggota, dan buat kode undangan.', 'Set Manager/Admin roles, remove members, and create invite codes.') : t('Lihat anggota dan penjelasan peran.', 'View members and role descriptions.')}</span>
                 </span>
               </span>
             </a>
@@ -224,7 +224,7 @@
                 <span class="v3-avatar" aria-hidden="true"><Icon name="check" /></span>
                 <span class="v3-li__body">
                   <span class="v3-li__title">{t('Konfirmasi transaksi besar', 'Large transaction confirmation')}</span>
-                  <span class="v3-li__sub">{t('Transaksi pasanganmu di atas ambang muncul di sini untuk dikonfirmasi.', 'Your partner\'s transactions above the threshold appear here for confirmation.')}</span>
+                  <span class="v3-li__sub">{t('Transaksi pasangan di atas batas nominal muncul di halaman Konfirmasi.', 'Your partner\'s transactions above the threshold appear here for confirmation.')}</span>
                 </span>
               </span>
             </a>

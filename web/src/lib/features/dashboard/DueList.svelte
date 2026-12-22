@@ -108,7 +108,7 @@
 </script>
 
 {#if items.length}
-  <div class="bd-card" role="list" aria-label={t('Tagihan yang perlu dibayar', 'Bills to pay')}>
+  <div class="bd-card" role="list" aria-label={t('Tagihan, cicilan, dan pemasukan menurut tanggal jatuh tempo', 'Bills to pay')}>
     {#each items as i, n (key(i))}
       <div class="due" class:due--full={full} role="listitem" in:flyIn={{ y: 8, delay: stagger(n) }}>
         {#if full && i.type === 'recurring'}

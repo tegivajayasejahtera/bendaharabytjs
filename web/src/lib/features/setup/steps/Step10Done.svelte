@@ -13,12 +13,12 @@
   export async function commit() {}
 
   const stats = $derived([
-    [t('Akun', 'Accounts'), ledger.accounts.filter((a) => ['cash', 'bank', 'ewallet'].includes(a.kind) && !a.archived).length],
+    [t('Dompet', 'Accounts'), ledger.accounts.filter((a) => ['cash', 'bank', 'ewallet'].includes(a.kind) && !a.archived).length],
     [t('Kartu kredit', 'Credit cards'), ledger.accounts.filter((a) => a.kind === 'credit_card').length],
-    [t('Hutang & piutang', 'Loans & receivables'), ledger.loans.length],
+    [t('Utang dan piutang', 'Loans & receivables'), ledger.loans.length],
     [t('Anggaran', 'Budgets'), ledger.budgets.filter((b) => b.month === '*').length],
     [t('Tagihan rutin', 'Recurring bills'), ledger.recurring.length],
-    [t('Tujuan', 'Goals'), ledger.goals.length]
+    [t('Target', 'Goals'), ledger.goals.length]
   ] as [string, number][]);
 </script>
 
@@ -33,5 +33,5 @@
     {/each}
   </div>
   <InstallHint />
-  <p class="bd-muted">{t('Semua ini bisa diubah kapan saja lewat Lainnya, atau Pengaturan > Ulangi panduan.', 'Everything can be changed any time via More, or Settings > Rerun setup.')}</p>
+  <p class="bd-muted">{t('Ubah data ini kapan saja lewat Lainnya atau Pengaturan > Ulangi panduan.', 'Everything can be changed any time via More, or Settings > Rerun setup.')}</p>
 </div>

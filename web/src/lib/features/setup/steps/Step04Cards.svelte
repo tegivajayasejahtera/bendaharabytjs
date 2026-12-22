@@ -57,11 +57,11 @@
       const sd = Number(r.stmt);
       const dd = Number(r.due);
       const bill = r.bill.trim() ? parseMinorText(r.bill, 'IDR') : 0;
-      if (!r.name.trim()) rowErr[r.key] = t('Nama kartu wajib diisi.', 'Card name is required.');
-      else if (names.includes(r.name.trim().toLowerCase()) || data!.rows.filter((x) => x.name.trim().toLowerCase() === r.name.trim().toLowerCase()).length > 1) rowErr[r.key] = t('Nama akun harus unik.', 'Account names must be unique.');
+      if (!r.name.trim()) rowErr[r.key] = t('Isi nama kartu.', 'Card name is required.');
+      else if (names.includes(r.name.trim().toLowerCase()) || data!.rows.filter((x) => x.name.trim().toLowerCase() === r.name.trim().toLowerCase()).length > 1) rowErr[r.key] = t('Tiap dompet harus punya nama berbeda.', 'Account names must be unique.');
       else if (!lim || lim <= 0) rowErr[r.key] = inGroup ? t('Limit bersama harus lebih dari 0.', 'The shared limit must be greater than 0.') : t('Limit harus lebih dari 0.', 'The limit must be greater than 0.');
-      else if (!(sd >= 1 && sd <= 31) || !(dd >= 1 && dd <= 31)) rowErr[r.key] = t('Tanggal cetak dan jatuh tempo harus 1–31.', 'Statement and due dates must be 1–31.');
-      else if (bill === null || bill < 0) rowErr[r.key] = t('Tagihan berjalan harus 0 atau lebih.', 'Current bill must be 0 or more.');
+      else if (!(sd >= 1 && sd <= 31) || !(dd >= 1 && dd <= 31)) rowErr[r.key] = t('Isi tanggal cetak tagihan dan tanggal jatuh tempo dengan angka 1–31.', 'Statement and due dates must be 1–31.');
+      else if (bill === null || bill < 0) rowErr[r.key] = t('Isi tagihan saat ini dengan angka 0 atau lebih.', 'Current bill must be 0 or more.');
     }
     if (sharedLimitErr) return t('Periksa limit bersama.', 'Check the shared limit.');
     return Object.keys(rowErr).length ? t('Periksa kartu yang ditandai.', 'Check the highlighted cards.') : null;
@@ -89,7 +89,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Opsional. Catat kartu kredit supaya tagihan dan jatuh tempo muncul otomatis. Beberapa kartu bisa memakai satu limit bersama (mis. Mastercard + UnionPay + KKI BCA).', 'Optional. Record credit cards so bills and due dates appear automatically. Several cards can share one limit (e.g. Mastercard + UnionPay + KKI BCA).')}</p>
+  <p class="bd-muted">{t('Opsional. Tambahkan kartu kredit agar Bendahara menampilkan tagihan dan jatuh tempo secara otomatis. Beberapa kartu bisa memakai satu limit bersama (mis. Mastercard + UnionPay + KKI BCA).', 'Optional. Record credit cards so bills and due dates appear automatically. Several cards can share one limit (e.g. Mastercard + UnionPay + KKI BCA).')}</p>
   {#if existing.length}
     <div class="bd-card">
       {#each existing as a (a.id)}
@@ -101,22 +101,22 @@
     <RowCard title={t('Kartu ' + (existing.length + i + 1), 'Card ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
       <Input label={t('Nama kartu', 'Card name')} bind:value={r.name} error={rowErr[r.key]} placeholder={t('Contoh: BCA Card', 'Example: BCA Card')} />
       {#if groupMode && r.shared}
-        <p class="bd-muted" style="margin:0;font-size:var(--text-sm-size)">{t('Limit mengikuti grup bersama di bawah.', 'The limit follows the shared group below.')}</p>
+        <p class="bd-muted" style="margin:0;font-size:var(--text-sm-size)">{t('Kartu ini memakai limit bersama.', 'The limit follows the shared group below.')}</p>
       {:else}
         <MoneyInput label={t('Limit', 'Limit')} bind:value={r.limit} placeholder="20.000.000" />
       {/if}
       <div class="bd-grid-2">
-        <Input label={t('Tanggal cetak', 'Statement date')} bind:value={r.stmt} inputmode="numeric" />
+        <Input label={t('Tanggal cetak tagihan', 'Statement date')} bind:value={r.stmt} inputmode="numeric" />
         <Input label={t('Jatuh tempo', 'Due date')} bind:value={r.due} inputmode="numeric" />
       </div>
-      <MoneyInput label={t('Tagihan berjalan saat ini', 'Current bill')} bind:value={r.bill} />
-      <Switch bind:checked={r.shared} label={t('Ikut limit bersama', 'Join shared limit')} help={t('Beberapa kartu memakai satu limit dan satu tagihan gabungan.', 'Several cards share one limit and one combined bill.')} />
+      <MoneyInput label={t('Tagihan saat ini', 'Current bill')} bind:value={r.bill} />
+      <Switch bind:checked={r.shared} label={t('Pakai limit bersama', 'Join shared limit')} help={t('Beberapa kartu memakai satu limit dan satu tagihan gabungan.', 'Several cards share one limit and one combined bill.')} />
     </RowCard>
   {/each}
   {#if groupMode}
     <div class="bd-card bd-card--pad" data-testid="shared-limit">
-      <MoneyInput label={t('Limit bersama', 'Shared limit')} bind:value={data.sharedLimit} placeholder="5.000.000" error={sharedLimitErr} help={t('Satu limit untuk ' + sharedRows.length + ' kartu di atas.', 'One limit for the ' + sharedRows.length + ' cards above.')} />
-      <p class="bd-muted" style="margin:var(--space-2) 0 0;font-size:var(--text-sm-size)">{t('Satu tagihan gabungan, dibayar dengan satu pembayaran (dicatat per kartu).', 'One combined bill, paid with one payment (recorded per card).')}</p>
+      <MoneyInput label={t('Limit bersama', 'Shared limit')} bind:value={data.sharedLimit} placeholder="5.000.000" error={sharedLimitErr} help={t('Satu limit bersama untuk ' + sharedRows.length + ' kartu.', 'One limit for the ' + sharedRows.length + ' cards above.')} />
+      <p class="bd-muted" style="margin:var(--space-2) 0 0;font-size:var(--text-sm-size)">{t('Bayar tagihan gabungan dengan sekali bayar. Bendahara mencatat pembayaran per kartu.', 'One combined bill, paid with one payment (recorded per card).')}</p>
     </div>
   {/if}
   {#if error}<div class="bd-error" role="alert">{error}</div>{/if}

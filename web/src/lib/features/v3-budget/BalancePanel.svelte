@@ -46,11 +46,11 @@
   );
   const manualCount = $derived(preview.manualOverrides.length);
   const statusText = $derived.by(() => {
-    if (budgetMethod !== 'balanced') return t('Mode kustom: batas kategori diatur manual. Tombol terapkan mengubah ke Seimbang 50/30/20 untuk periode ini.', 'Custom mode: category caps are manual. Apply switches to Balanced 50/30/20 for this period.');
-    if (income <= 0) return t('Mode otomatis 50/30/20 aktif. Catat pemasukan periode ini supaya target terisi otomatis.', '50/30/20 auto mode is active. Record income this period so targets fill automatically.');
-    if (preview.skipReason === 'no-categories') return t('Mode otomatis 50/30/20 aktif, tetapi belum ada kategori pengeluaran berkelompok.', '50/30/20 auto mode is active, but there are no grouped expense categories yet.');
-    if (manualCount > 0) return t('Otomatis 50/30/20 aktif. ' + manualCount + ' batas manual tidak ditimpa.', '50/30/20 auto is active. ' + manualCount + ' manual caps are kept.');
-    return t('Otomatis 50/30/20 aktif untuk periode ini.', '50/30/20 auto is active for this period.');
+    if (budgetMethod !== 'balanced') return t('Dalam mode Kustom, batas tiap kategori diatur manual. Pilih Terapkan 50/30/20 untuk beralih ke mode Seimbang pada periode ini.', 'Custom mode: category caps are manual. Apply switches to Balanced 50/30/20 for this period.');
+    if (income <= 0) return t('Mode otomatis 50/30/20 aktif. Catat pemasukan pada periode ini agar Bendahara mengisi target secara otomatis.', '50/30/20 auto mode is active. Record income this period so targets fill automatically.');
+    if (preview.skipReason === 'no-categories') return t('Mode otomatis 50/30/20 aktif. Belum ada kategori pengeluaran yang masuk kelompok anggaran.', '50/30/20 auto mode is active, but there are no grouped expense categories yet.');
+    if (manualCount > 0) return t('Mode otomatis 50/30/20 aktif. Bendahara tidak mengubah ' + manualCount + ' batas yang diatur manual.', '50/30/20 auto is active. ' + manualCount + ' manual caps are kept.');
+    return t('Mode otomatis 50/30/20 aktif untuk periode ini.', '50/30/20 auto is active for this period.');
   });
 
   function targetOf(key: 'need' | 'want' | 'saving') { return key === 'need' ? split.need : key === 'want' ? split.want : split.saving; }
@@ -63,7 +63,7 @@
       if (!res.ok) {
         toast(res.error ?? t('Gagal menerapkan anggaran.', 'Failed to apply the budget.'), { tone: 'error' });
       } else if (res.skipped === 'readonly' || res.skipped === 'not-ready') {
-        toast(t('Preferensi keuangan hanya dapat diubah oleh Owner ruang ini.', 'Financial preferences can only be changed by the space Owner.'), { tone: 'warning' });
+        toast(t('Hanya Owner ruang ini yang bisa mengubah preferensi keuangan.', 'Financial preferences can only be changed by the space Owner.'), { tone: 'warning' });
       } else {
         toast(t('Anggaran 50/30/20 diterapkan untuk periode ini.', '50/30/20 budget applied for this period.'), { tone: 'success' });
       }
@@ -87,7 +87,7 @@
     </Button>
   </div>
   {#if income <= 0}
-    <p class="bal__empty"><Icon name="info" size="sm" /> {t('Catat pemasukan dulu di periode ini supaya target bisa dihitung.', 'Record income in this period first so the targets can be calculated.')}</p>
+    <p class="bal__empty"><Icon name="info" size="sm" /> {t('Catat pemasukan pada periode ini agar Bendahara bisa menghitung target.', 'Record income in this period first so the targets can be calculated.')}</p>
   {/if}
   <div class="bal__grid">
     {#each GROUPS as g (g.key)}
@@ -99,7 +99,7 @@
           <span class="bal__label">{g.label} <span class="bal__pct">{g.pct}%</span></span>
           <strong class="bd-num">{formatMoney(target, baseCur)}</strong>
         </div>
-        <Meter value={grp.spent} max={Math.max(1, cap)} status={warnOn ? (grp.spent > cap ? 'over' : cap > 0 && grp.spent / cap >= 0.8 ? 'warn' : 'ok') : 'accent'} label={t('Terpakai ', 'Used ') + g.label} />
+        <Meter value={grp.spent} max={Math.max(1, cap)} status={warnOn ? (grp.spent > cap ? 'over' : cap > 0 && grp.spent / cap >= 0.8 ? 'warn' : 'ok') : 'accent'} label={t('Pengeluaran untuk ', 'Used ') + g.label} />
         <div class="bal__meta">
           <span class="bd-num">{t('Terpakai ', 'Used ')}{formatMoney(grp.spent, baseCur)}</span>
           <span class="bd-num">{grp.budget > 0 ? t('Batas ', 'Limit ') + formatMoney(grp.budget, baseCur) : t('Belum ada batas', 'No limit yet')}</span>

@@ -52,7 +52,7 @@
       busy = false;
     }
   }
-  const title = $derived(k == null ? t('Bayar di luar jadwal', 'Pay outside the schedule') : (payable ? t('Bayar cicilan #', 'Pay instalment #') : t('Terima cicilan #', 'Receive instalment #')) + k);
+  const title = $derived(k == null ? t('Catat pembayaran di luar jadwal', 'Pay outside the schedule') : (payable ? t('Bayar cicilan ke-', 'Pay instalment #') : t('Terima cicilan ke-', 'Receive instalment #')) + k);
 </script>
 
 <Sheet bind:open {title}>
@@ -63,9 +63,9 @@
       <p class="bd-caption bd-num">{t('Pokok', 'Principal')} {formatMoney(split.principal, 'IDR')} · {t('Bunga', 'Interest')} {formatMoney(split.interest, 'IDR')}</p>
     {/if}
     {#if accounts.length}
-      <Select bind:value={from} label={payable ? t('Dari akun', 'From account') : t('Masuk ke akun', 'Into account')} options={accounts.map((a) => ({ value: a.id, label: a.name }))} />
+      <Select bind:value={from} label={payable ? t('Dompet sumber pembayaran', 'From account') : t('Dompet penerima cicilan', 'Into account')} options={accounts.map((a) => ({ value: a.id, label: a.name }))} />
     {:else}
-      <p class="bd-muted">{t('Belum ada akun kas atau bank dalam rupiah.', 'No cash or bank account in rupiah yet.')}</p>
+      <p class="bd-muted">{t('Belum ada dompet tunai, rekening bank, atau dompet digital dalam rupiah.', 'No cash or bank account in rupiah yet.')}</p>
     {/if}
     <Input type="date" bind:value={date} label={t('Tanggal', 'Date')} max={session.today} />
   </div>

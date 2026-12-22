@@ -118,7 +118,7 @@ export function registerRates(router, app) {
   // #18 fetch now (1 per 10 min); always available, even when the scheduler is disabled
   router.add("POST", "/api/rates/refresh", (/** @type {any} */ c) => {
     if (!resolveRatesProvider(cfg, db).auto) {
-      throw new ApiError(409, "manual_provider", "Sumber kurs disetel manual: tidak ada pengambilan otomatis.");
+      throw new ApiError(409, "manual_provider", "Sumber kurs diatur ke Manual. Bendahara tidak mengambil kurs secara otomatis.");
     }
     app.limiter.hit("rates-refresh", 10 * 60 * 1000);
     app.ratesRefresh = fetchRates(app).catch(() => null);

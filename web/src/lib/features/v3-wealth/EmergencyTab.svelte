@@ -67,7 +67,7 @@
     savingMonths = m;
     try {
       await repo.save('settings', { id: 'L:emergency_months', member_id: null, key: 'emergency_months', value: m });
-      toast(t('Target dana darurat diubah ke ' + m + ' bulan.', 'Emergency fund target changed to ' + m + ' months.'), { tone: 'success' });
+      toast(t('Target dana darurat sekarang ' + m + ' bulan.', 'Emergency fund target changed to ' + m + ' months.'), { tone: 'success' });
     } catch (e) {
       toast(errorText(e, t('Target dana darurat gagal disimpan.', 'Emergency fund target could not be saved.')), { tone: 'error' });
     } finally {
@@ -91,12 +91,12 @@
     <section class="v3-hero" aria-label={t('Ringkasan dana darurat', 'Emergency fund summary')}>
       <span class="v3-hero__eyebrow">{t('Dana darurat', 'Emergency fund')}</span>
       <span class="v3-hero__num">{money(liquid)}</span>
-      <p class="v3-hero__sub">{t('Saldo positif akun tunai, bank, dan e-wallet.', 'Positive balances of cash, bank, and e-wallet accounts.')}</p>
+      <p class="v3-hero__sub">{t('Jumlah saldo positif dari dompet tunai, bank, dan e-wallet.', 'Positive balances of cash, bank, and e-wallet accounts.')}</p>
       <div class="v3-hero__chips">
         <span class="v3-hero__chip"><Icon name="target" size="sm" /> {t('Target ' + months + ' bulan', 'Target ' + months + ' months')}</span>
         <span class="v3-hero__chip"><Icon name="wallet" size="sm" /> {t('Target dana ', 'Fund target ')}{money(target)}</span>
         {#if monthsCovered !== null}
-          <span class="v3-hero__chip"><Icon name="clock" size="sm" /> {t('Tercakup ', 'Covers ')}{monthsCovered.toLocaleString('id-ID', { maximumFractionDigits: 1 })} {t('bulan', 'months')}</span>
+          <span class="v3-hero__chip"><Icon name="clock" size="sm" /> {t('Cukup untuk ', 'Covers ')}{monthsCovered.toLocaleString('id-ID', { maximumFractionDigits: 1 })} {t('bulan', 'months')}</span>
         {/if}
       </div>
     </section>
@@ -106,7 +106,7 @@
         <h2 class="v3-sectitle">{t('Target ' + months + ' bulan pengeluaran', 'Target of ' + months + ' months of expenses')}</h2>
         <span class="v3-note">{pctText()} {t('tercapai', 'reached')}</span>
       </div>
-      <Meter value={pctClamped} max={100} status={status} label={t('Dana darurat terpenuhi ' + pctText(), 'Emergency fund coverage ' + pctText())} />
+      <Meter value={pctClamped} max={100} status={status} label={t('Pencapaian target dana darurat: ' + pctText(), 'Emergency fund coverage ' + pctText())} />
       <div class="vw-totalline">
         <span>{t('Terkumpul ', 'Collected ')}{money(liquid)}{t(' dari target ', ' of the ')}{money(target)}</span>
         <span>
@@ -121,10 +121,10 @@
       </div>
       <div class="vw-settingrow" style="border-top:0;padding-top:0">
         <div class="vw-settingrow__body">
-          <span class="vw-settingrow__title">{t('Target bulan', 'Target months')}</span>
-          <span class="v3-hint">{t('Pilih berapa bulan pengeluaran yang ingin dicadangkan. Dana siap pakai dihitung dari saldo positif dompet tunai, bank, dan e-wallet.', 'Choose how many months of expenses to reserve. Available funds are calculated from positive balances of cash, bank, and e-wallet wallets.')}</span>
+          <span class="vw-settingrow__title">{t('Jumlah bulan untuk target', 'Target months')}</span>
+          <span class="v3-hint">{t('Pilih jumlah bulan pengeluaran untuk target. Bendahara menghitung dana siap pakai dari saldo positif dompet tunai, bank, dan e-wallet.', 'Choose how many months of expenses to reserve. Available funds are calculated from positive balances of cash, bank, and e-wallet wallets.')}</span>
         </div>
-        <div class="vw-monthpick" role="group" aria-label={t('Target bulan dana darurat', 'Emergency fund target months')}>
+        <div class="vw-monthpick" role="group" aria-label={t('Jumlah bulan untuk target dana darurat', 'Emergency fund target months')}>
           {#each MONTH_OPTIONS as m (m)}
             <button type="button" class="vw-monthpick__btn" aria-pressed={months === m} disabled={savingMonths !== null || !canEdit} onclick={() => setMonths(m)}>
               {savingMonths === m ? '…' : t(m + ' bln', m + ' mo')}
@@ -136,7 +136,7 @@
         <p class="v3-note">{t('Hanya Owner ruang yang dapat mengubah target dana darurat.', 'Only the space Owner can change the emergency fund target.')}</p>
       {/if}
       {#if avgExpense === 0}
-        <Alert tone="info" title={t('Belum ada pengeluaran tercatat', 'No expenses recorded yet')}>{t('Rata-rata pengeluaran 3 periode terakhir masih Rp 0, jadi target dihitung Rp 0. Catat pengeluaran agar target lebih akurat.', 'The average expense over the last 3 periods is still Rp 0, so the target is calculated as Rp 0. Record expenses to make the target more accurate.')}</Alert>
+        <Alert tone="info" title={t('Belum ada pengeluaran tercatat', 'No expenses recorded yet')}>{t('Rata-rata pengeluaran dalam 3 periode terakhir masih Rp 0. Karena itu, targetnya Rp 0. Catat pengeluaran agar target lebih akurat.', 'The average expense over the last 3 periods is still Rp 0, so the target is calculated as Rp 0. Record expenses to make the target more accurate.')}</Alert>
       {/if}
     </section>
 
@@ -156,13 +156,13 @@
         {/each}
       </section>
 
-      <section class="v3-card v3-card--pad vw-section" aria-label={t('Saldo likuid', 'Liquid balances')}>
+      <section class="v3-card v3-card--pad vw-section" aria-label={t('Saldo siap pakai', 'Liquid balances')}>
         <div class="vw-sechead">
-          <h2 class="v3-sectitle v3-sectitle--sm">{t('Saldo likuid', 'Liquid balances')}</h2>
+          <h2 class="v3-sectitle v3-sectitle--sm">{t('Saldo siap pakai', 'Liquid balances')}</h2>
           <a class="bd-link" href={base + '/akun'}>{t('Kelola dompet', 'Manage wallets')}</a>
         </div>
         {#if liquidAccounts.length === 0}
-          <p class="v3-quiet">{t('Belum ada saldo positif di akun tunai, bank, atau e-wallet.', 'No positive balance in cash, bank, or e-wallet accounts yet.')}</p>
+          <p class="v3-quiet">{t('Belum ada saldo positif di dompet tunai, bank, atau e-wallet.', 'No positive balance in cash, bank, or e-wallet accounts yet.')}</p>
         {:else}
           {#each liquidAccounts as a (a.id)}
             <div class="vw-periodrow">

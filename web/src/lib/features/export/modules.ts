@@ -10,7 +10,7 @@ export type ExportModuleId = (typeof EXPORT_MODULES)[number];
 
 export const MODULE_LABELS: Record<ExportModuleId, { id: string; en: string }> = {
   transactions: { id: 'Transaksi', en: 'Transactions' },
-  accounts: { id: 'Akun & dompet', en: 'Accounts & wallets' },
+  accounts: { id: 'Dompet', en: 'Accounts & wallets' },
   categories: { id: 'Kategori', en: 'Categories' },
   budgets: { id: 'Anggaran', en: 'Budgets' },
   tags: { id: 'Tag', en: 'Tags' },

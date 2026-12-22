@@ -20,10 +20,10 @@
   }
 
   function errorText(err: ApiError): string {
-    if (err.status === 0) return t('Tidak dapat terhubung ke server. Coba lagi.', 'Cannot connect to the server. Try again.');
+    if (err.status === 0) return t('Aplikasi tidak bisa terhubung ke server. Coba lagi.', 'Cannot connect to the server. Try again.');
     if (err.status === 401) return mode === 'login' ? t('Email atau kata sandi salah.', 'Incorrect email or password.') : err.message;
     if (err.status === 409) return t('Email sudah terdaftar. Coba masuk.', 'Email is already registered. Try signing in.');
-    if (err.status === 429) return t('Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.', 'Too many attempts. Wait a moment and try again.');
+    if (err.status === 429) return t('Terlalu banyak percobaan. Tunggu sebentar. Lalu coba lagi.', 'Too many attempts. Wait a moment and try again.');
     if (err.status === 423) return t('Akun sedang terkunci. Coba lagi nanti.', 'Account is locked. Try again later.');
     return err.message || t('Terjadi kesalahan. Coba lagi.', 'Something went wrong. Try again.');
   }
@@ -38,16 +38,16 @@
       return;
     }
     if (!password) {
-      error = t('Kata sandi wajib diisi.', 'Password is required.');
+      error = t('Masukkan kata sandi.', 'Password is required.');
       return;
     }
     if (mode === 'register') {
       if (!name.trim()) {
-        error = t('Nama wajib diisi.', 'Name is required.');
+        error = t('Masukkan nama.', 'Name is required.');
         return;
       }
       if (password.length < 8) {
-        error = t('Kata sandi minimal 8 karakter.', 'Password must be at least 8 characters.');
+        error = t('Gunakan kata sandi minimal 8 karakter.', 'Password must be at least 8 characters.');
         return;
       }
     }
@@ -61,7 +61,7 @@
       // Full reload so boot starts cleanly with the new session cookie.
       location.assign(base + '/');
     } catch (err) {
-      error = err instanceof ApiError ? errorText(err) : t('Tidak dapat terhubung ke server. Coba lagi.', 'Cannot connect to the server. Try again.');
+      error = err instanceof ApiError ? errorText(err) : t('Aplikasi tidak bisa terhubung ke server. Coba lagi.', 'Cannot connect to the server. Try again.');
       busy = false;
     }
   }
@@ -80,7 +80,7 @@
       <span class="auth__eyebrow">{t('Pribadi · Pasangan · Bisnis', 'Personal · Couple · Business')}</span>
       <h1 class="auth__headline">{t('Catatan keuangan yang rapi, di satu tempat.', 'Tidy financial records, all in one place.')}</h1>
       <p class="auth__lead">
-        {t('Catat pengeluaran harian, atur anggaran, pantau tujuan, dan kelola ruang bersama pasangan atau tim bisnis.', 'Record daily spending, set budgets, track goals, and manage shared spaces with your partner or business team.')}
+        {t('Catat pengeluaran harian. Atur anggaran. Pantau target. Kelola ruang bersama pasangan atau tim bisnis.', 'Record daily spending, set budgets, track goals, and manage shared spaces with your partner or business team.')}
       </p>
       <ul class="auth__points">
         <li>
@@ -89,7 +89,7 @@
         </li>
         <li>
           <span class="auth__pico" aria-hidden="true"><Icon name="target" size="sm" /></span>
-          <span><strong>{t('Anggaran & tujuan', 'Budgets & goals')}</strong><small>{t('Lihat sisa anggaran dan kemajuan tabungan tiap bulan.', 'See remaining budget and savings progress each month.')}</small></span>
+          <span><strong>{t('Anggaran & target', 'Budgets & goals')}</strong><small>{t('Lihat sisa anggaran dan kemajuan tabungan tiap bulan.', 'See remaining budget and savings progress each month.')}</small></span>
         </li>
         <li>
           <span class="auth__pico" aria-hidden="true"><Icon name="users" size="sm" /></span>
@@ -98,7 +98,7 @@
       </ul>
     </div>
 
-    <p class="auth__foot">{t('Pratinjau privat · Data tersimpan di server kamu sendiri.', 'Private preview · Data stays on your own server.')}</p>
+    <p class="auth__foot">{t('Data tersimpan di server yang menjalankan Bendahara.', 'Data is stored on the server running Bendahara.')}</p>
   </aside>
 
   <main id="main" tabindex="-1" class="auth__panel">
@@ -124,7 +124,7 @@
       <p class="auth__sub">
         {mode === 'login'
           ? t('Masuk dengan email dan kata sandi untuk membuka ruang keuanganmu.', 'Sign in with your email and password to open your financial space.')
-          : t('Daftar untuk mulai mencatat. Kamu bisa membuat atau bergabung ke ruang lain setelah masuk.', 'Sign up to start recording. You can create or join other spaces after signing in.')}
+          : t('Daftar untuk mulai mencatat. Setelah masuk, kamu bisa membuat ruang baru atau bergabung ke ruang lain.', 'Sign up to start recording. You can create or join other spaces after signing in.')}
       </p>
 
       <form class="auth__form" onsubmit={submit} novalidate>
@@ -194,14 +194,14 @@
 
       <p class="auth__switch">
         {#if mode === 'login'}
-          {t('Belum punya akun?', "Don't have an account?")} <button type="button" class="auth__link" onclick={() => setMode('register')}>{t('Daftar di sini', 'Sign up here')}</button>
+          {t('Belum punya akun?', "Don't have an account?")} <button type="button" class="auth__link" onclick={() => setMode('register')}>{t('Daftar', 'Sign up here')}</button>
         {:else}
-          {t('Sudah punya akun?', 'Already have an account?')} <button type="button" class="auth__link" onclick={() => setMode('login')}>{t('Masuk di sini', 'Sign in here')}</button>
+          {t('Sudah punya akun?', 'Already have an account?')} <button type="button" class="auth__link" onclick={() => setMode('login')}>{t('Masuk', 'Sign in here')}</button>
         {/if}
       </p>
 
       <p class="auth__note">
-        {t('Pratinjau privat. Akun hanya untuk pemakaian pribadi dan tim yang diundang. Jangan gunakan kata sandi yang sama dengan akun lain.', 'Private preview. Accounts are for personal use and invited teams only. Do not reuse a password from another account.')}
+        {t('Jangan gunakan kembali kata sandi dari akun lain.', 'Do not reuse a password from another account.')}
       </p>
     </div>
   </main>

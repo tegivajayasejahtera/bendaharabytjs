@@ -5,7 +5,7 @@
   import { t } from '$lib/i18n/lang.svelte';
 </script>
 
-<svelte:head><title>{pageTitle(t('Tujuan tabungan', 'Savings goals'))}</title></svelte:head>
+<svelte:head><title>{pageTitle(t('Target tabungan', 'Savings goals'))}</title></svelte:head>
 
-<BackHeader title={t('Tujuan tabungan', 'Savings goals')} back="/lainnya" />
+<BackHeader title={t('Target tabungan', 'Savings goals')} back="/lainnya" />
 <GoalList />

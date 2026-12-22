@@ -116,7 +116,7 @@ export async function payInstalment(i: PayInput): Promise<string[]> {
   const ids = [tid];
   if (split.interest > 0) {
     const cat = systemCategoryId(payable ? 'fee' : 'other_income');
-    if (!cat) throw new Error('Kategori Biaya Admin & Bunga tidak ditemukan.');
+    if (!cat) throw new Error('Kategori untuk biaya administrasi dan bunga tidak ditemukan.');
     const cid = uuidv7();
     ids.push(cid);
     ops.push({

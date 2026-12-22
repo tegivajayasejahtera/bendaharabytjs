@@ -93,7 +93,7 @@
   async function disconnect() {
     try {
       await setPriveAccount(spaceId, null);
-      toast(t('Dompet Prive diputus.', 'Prive wallet unlinked.'), { tone: 'success' });
+      toast(t('Tautan dompet Prive diputus.', 'Prive wallet unlinked.'), { tone: 'success' });
       await load(true);
     } catch (e) {
       toast(errorText(e, t('Dompet Prive tidak dapat diputus.', 'Prive wallet could not be unlinked.')), { tone: 'error' });
@@ -116,7 +116,7 @@
   async function submitTransfer() {
     if (saving) return;
     if (!data?.enabled) {
-      formError = t('Hubungkan dompet Prive terlebih dahulu.', 'Link a Prive wallet first.');
+      formError = t('Hubungkan dompet Prive sebelum mencatat transfer.', 'Link a Prive wallet first.');
       return;
     }
     const errs: typeof errors = {};
@@ -136,7 +136,7 @@
     formError = '';
     try {
       await priveTransfer(spaceId, { direction, account_id: accountId, amount, note: note.trim(), date });
-      toast(direction === 'deposit' ? t('Setor ke Prive tercatat di kedua ruang.', 'Deposit to Prive recorded in both spaces.') : t('Tarik dari Prive tercatat di kedua ruang.', 'Withdrawal from Prive recorded in both spaces.'), { tone: 'success' });
+      toast(direction === 'deposit' ? t('Setoran ke Prive tercatat di kedua ruang.', 'Deposit to Prive recorded in both spaces.') : t('Penarikan dari Prive tercatat di kedua ruang.', 'Withdrawal from Prive recorded in both spaces.'), { tone: 'success' });
       amountText = '';
       note = '';
       await load(true);
@@ -157,11 +157,11 @@
 <div class="bd-page v3-page">
   {#if !owner}
     <Alert tone="info" title={t('Hanya Owner yang dapat memakai Prive', 'Only the Owner can use Prive')}>
-      {t('Prive mencatat uang yang diambil Owner dari usaha atau disetor Owner ke usaha. Hanya Owner yang bisa menghubungkan dompet Prive dan mencatat transfernya.', 'Prive records money the Owner takes from the business or deposits into it. Only the Owner can link the Prive wallet and record its transfers.')}
+      {t('Prive mencatat penarikan uang dari usaha dan setoran ke usaha oleh Owner. Hanya Owner yang bisa menghubungkan dompet Prive dan mencatat transfer.', 'Prive records money the Owner takes from the business or deposits into it. Only the Owner can link the Prive wallet and record its transfers.')}
     </Alert>
     <div class="v3-card">
       <h2 class="v3-sectitle">{t('Cara kerja Prive', 'How Prive works')}</h2>
-      <p class="v3-hint">{t('Setor ke Prive mengurangi saldo usaha dan menambah dompet pribadi. Tarik dari Prive sebaliknya, menambah saldo usaha dan mengurangi dompet pribadi. Setiap transfer tercatat di kedua ruang: Bisnis dan Pribadi.', 'Depositing to Prive reduces the business balance and adds to the personal wallet. Withdrawing from Prive does the opposite: it adds to the business balance and reduces the personal wallet. Each transfer is recorded in both spaces: Business and Personal.')}</p>
+      <p class="v3-hint">{t('Setoran ke Prive mengurangi saldo usaha dan menambah saldo dompet pribadi. Penarikan dari Prive menambah saldo usaha dan mengurangi saldo dompet pribadi. Setiap transfer tercatat di ruang Bisnis dan Pribadi.', 'Depositing to Prive reduces the business balance and adds to the personal wallet. Withdrawing from Prive does the opposite: it adds to the business balance and reduces the personal wallet. Each transfer is recorded in both spaces: Business and Personal.')}</p>
       <div class="v3-actions"><Button variant="secondary" href={base + '/ruang'} icon="settings">{t('Ruang & anggota', 'Space & members')}</Button></div>
     </div>
   {:else}
@@ -174,7 +174,7 @@
           <Icon name="arrow-right-left" />
           <div class="v3-li__body">
             <span class="v3-li__title">{t('Uang Owner di usaha', 'Owner money in the business')}</span>
-            <p class="v3-hint">{t('Setor ke Prive mengurangi saldo usaha dan menambah dompet pribadi. Tarik dari Prive sebaliknya. Tercatat di kedua ruang.', 'Depositing to Prive reduces the business balance and adds to the personal wallet. Withdrawing from Prive does the opposite. Recorded in both spaces.')}</p>
+            <p class="v3-hint">{t('Setoran ke Prive mengurangi saldo usaha dan menambah saldo dompet pribadi. Penarikan dari Prive berdampak sebaliknya. Transfer tercatat di kedua ruang.', 'Depositing to Prive reduces the business balance and adds to the personal wallet. Withdrawing from Prive does the opposite. Recorded in both spaces.')}</p>
           </div>
         </div>
       </section>
@@ -185,12 +185,12 @@
             <Icon name="lock" />
             <div class="v3-li__body">
               <h2 class="v3-sectitle">{t('Hubungkan dompet Prive', 'Link Prive wallet')}</h2>
-              <p class="v3-hint">{t('Pilih satu dompet di ruang Pribadimu (tunai, bank, atau e-wallet IDR) yang akan menerima uang Prive.', 'Choose one wallet in your Personal space (IDR cash, bank, or e-wallet) that will receive Prive money.')}</p>
+              <p class="v3-hint">{t('Pilih satu dompet IDR jenis tunai, bank, atau dompet digital di ruang Pribadi untuk menerima uang Prive.', 'Choose one wallet in your Personal space (IDR cash, bank, or e-wallet) that will receive Prive money.')}</p>
             </div>
           </div>
           {#if personalOptions.length === 0}
             <Alert tone="warning" title={t('Belum ada dompet pribadi IDR', 'No IDR personal wallet yet')}>
-              {t('Buat dompet tunai, bank, atau e-wallet IDR di ruang Pribadi terlebih dahulu, lalu kembali ke sini.', 'Create an IDR cash, bank, or e-wallet in Personal space first, then come back here.')}
+              {t('Buat dompet IDR di ruang Pribadi dengan jenis tunai, bank, atau dompet digital. Lalu kembali ke halaman ini.', 'Create an IDR cash, bank, or e-wallet in Personal space first, then come back here.')}
             </Alert>
             <div class="v3-actions">
               {#if personalSpace}
@@ -225,7 +225,7 @@
                 <span class="v3-li__sub">{kindLabel(data.account?.kind)}{data.account?.currency ? ' · ' + data.account.currency : ''} · {t('di ruang Pribadi', 'in Personal space')}</span>
               </div>
             </div>
-            <Button variant="ghost" size="sm" icon="close" onclick={() => (confirmOpen = true)}>{t('Putuskan', 'Unlink')}</Button>
+            <Button variant="ghost" size="sm" icon="close" onclick={() => (confirmOpen = true)}>{t('Putus tautan dompet Prive', 'Unlink')}</Button>
           </div>
         </section>
 
@@ -253,7 +253,7 @@
             <form class="v3-fields" onsubmit={(e) => { e.preventDefault(); void submitTransfer(); }}>
               {#if accountOptions.length === 0}
                 <Alert tone="warning" title={t('Belum ada dompet usaha IDR', 'No IDR business wallet yet')}>
-                  {t('Tambahkan dompet tunai, bank, atau e-wallet IDR di menu Dompet terlebih dahulu.', 'Add an IDR cash, bank, or e-wallet in the Wallets menu first.')}
+                  {t('Buka menu Dompet. Tambah dompet IDR dengan jenis tunai, bank, atau dompet digital.', 'Add an IDR cash, bank, or e-wallet in the Wallets menu first.')}
                 </Alert>
                 <div class="v3-actions"><Button variant="secondary" href={base + '/akun'} icon="wallet">{t('Buka Dompet', 'Open Wallets')}</Button></div>
               {:else}
@@ -264,7 +264,7 @@
                 <Input label={t('Tanggal', 'Date')} type="date" bind:value={date} error={errors.date} max={today} required />
                 <Input label={t('Catatan (opsional)', 'Note (optional)')} bind:value={note} maxlength={200} error={errors.note} placeholder={t('Contoh: kebutuhan pribadi', 'Example: personal expenses')} />
               </div>
-              <p class="v3-note">{t('Saldo usaha dan dompet pribadi diperbarui setelah data tersinkron.', 'The business balance and personal wallet update after the data syncs.')}</p>
+              <p class="v3-note">{t('Saldo usaha dan saldo dompet pribadi diperbarui setelah data disinkronkan.', 'The business balance and personal wallet update after the data syncs.')}</p>
               <div class="v3-actions">
                 <Button variant="primary" loading={saving} disabled={saving || accountOptions.length === 0} onclick={submitTransfer}>
                   {saving ? t('Menyimpan…', 'Saving…') : dirTitle}
@@ -311,9 +311,9 @@
 
 <ConfirmDialog
   bind:open={confirmOpen}
-  title={t('Putuskan dompet Prive?', 'Unlink Prive wallet?')}
-  message={t('Transfer Prive baru tidak bisa dicatat sampai dompet pribadi dihubungkan lagi. Riwayat tetap tersimpan.', 'New Prive transfers cannot be recorded until a personal wallet is linked again. History stays saved.')}
-  confirmLabel={t('Putuskan', 'Unlink')}
+  title={t('Putus tautan dompet Prive?', 'Unlink Prive wallet?')}
+  message={t('Untuk mencatat transfer Prive baru, hubungkan kembali dompet pribadi. Riwayat tetap tersimpan.', 'New Prive transfers cannot be recorded until a personal wallet is linked again. History stays saved.')}
+  confirmLabel={t('Putus tautan dompet Prive', 'Unlink')}
   danger
   onconfirm={disconnect}
 />

@@ -230,7 +230,7 @@ export function registerCaptureFeatures(router, app) {
       try { await wb.xlsx.load(file.data); }
       catch { throw badRequest("Berkas XLSX tidak bisa dibaca.", "file"); }
       const ws = wb.worksheets[0];
-      if (!ws) throw badRequest("Berkas XLSX tidak memiliki lembar kerja.", "file");
+      if (!ws) throw badRequest("Tidak ada lembar kerja dalam berkas XLSX.", "file");
       ws.eachRow({ includeEmpty: false }, (row, rowNumber) => {
         const vals = [];
         const count = row.cellCount || 0;
@@ -253,7 +253,7 @@ export function registerCaptureFeatures(router, app) {
     const col = {};
     for (const name of IMPORT_HEADERS) col[name] = headerVals.indexOf(name);
     const missing = ["date", "kind", "amount"].filter((k) => col[k] < 0);
-    if (missing.length) throw badRequest("Kolom wajib tidak ditemukan: " + missing.join(", ") + ".", "file");
+    if (missing.length) throw badRequest("Kolom wajib yang belum ada: " + missing.join(", ") + ".", "file");
     const dataRows = grid.slice(1).filter((r) => r.vals.some((x) => String(x ?? "").trim() !== ""));
     if (dataRows.length > MAX_IMPORT_ROWS) throw badRequest("Maksimal " + MAX_IMPORT_ROWS + " baris dalam satu impor.", "file");
 
@@ -282,15 +282,15 @@ export function registerCaptureFeatures(router, app) {
       /** @type {string[]} */
       const errors = [];
       let date = null;
-      if (!isValidDate(rawDate)) errors.push("Tanggal harus YYYY-MM-DD yang valid.");
+      if (!isValidDate(rawDate)) errors.push("Gunakan tanggal yang valid dengan format YYYY-MM-DD.");
       else date = rawDate;
       let kind = null;
-      if (rawKind !== "expense" && rawKind !== "income") errors.push("Jenis harus expense atau income.");
+      if (rawKind !== "expense" && rawKind !== "income") errors.push("Isi kolom jenis dengan expense (pengeluaran) atau income (pemasukan).");
       else kind = rawKind;
       const amountRaw = get("amount");
       // XLSX numeric cells arrive as plain number strings; reuse the same strict integer parser.
       const amount = parseAmount(rawAmount === "" ? amountRaw : rawAmount);
-      if (amount === null) errors.push("Nominal harus bilangan bulat lebih dari 0 (tanpa desimal).");
+      if (amount === null) errors.push("Isi nominal dengan bilangan bulat lebih dari 0.");
       const note = String(rawNote ?? "").trim();
       if (note.length > 500) errors.push("Catatan maksimal 500 karakter.");
       const tagList = parseTags(rawTags);
@@ -299,7 +299,7 @@ export function registerCaptureFeatures(router, app) {
       let accountName = null;
       if (!rawAccount) {
         if (defaultAccount) { accountId = defaultAccount.id; accountName = defaultAccount.name; }
-        else errors.push("Dompet default tidak ditemukan.");
+        else errors.push("Dompet bawaan tidak ditemukan.");
       } else {
         const exact = activeAccounts.find((a) => a.name.toLowerCase() === rawAccount.toLowerCase());
         if (!exact) {
@@ -325,7 +325,7 @@ export function registerCaptureFeatures(router, app) {
           const archived = categories.find((x) => x.archived && x.name.toLowerCase() === rawCategory.toLowerCase());
           const anyKind = categories.find((x) => x.name.toLowerCase() === rawCategory.toLowerCase());
           if (archived) errors.push("Kategori '" + rawCategory + "' diarsipkan.");
-          else if (anyKind && kind) errors.push("Kategori '" + rawCategory + "' tidak cocok untuk jenis " + (kind === "expense" ? "pengeluaran" : "pemasukan") + ".");
+          else if (anyKind && kind) errors.push("Kategori “" + rawCategory + "” tidak cocok untuk " + (kind === "expense" ? "pengeluaran" : "pemasukan") + ".");
           else errors.push("Kategori '" + rawCategory + "' tidak ditemukan.");
         }
       }
@@ -393,14 +393,14 @@ export function registerCaptureFeatures(router, app) {
       if (!res.ok) throw new Error("upstream status " + res.status);
       upstream = await res.json();
     } catch {
-      throw new ApiError(502, "scan_failed", "Gagal membaca struk. Coba lagi.");
+      throw new ApiError(502, "scan_failed", "Struk tidak terbaca. Coba pindai ulang.");
     }
     let content = upstream && upstream.choices && upstream.choices[0] && upstream.choices[0].message ? upstream.choices[0].message.content : null;
     if (Array.isArray(content)) content = content.map((/** @type {any} */ x) => (x && typeof x.text === "string" ? x.text : "")).join("");
-    if (typeof content !== "string" || !content.trim()) throw new ApiError(502, "scan_failed", "Gagal membaca struk. Coba lagi.");
+    if (typeof content !== "string" || !content.trim()) throw new ApiError(502, "scan_failed", "Struk tidak terbaca. Coba pindai ulang.");
     const parsed = extractModelJson(content);
     const total = parsed && typeof parsed === "object" ? toRupiah(parsed.total) : null;
-    if (!parsed || typeof parsed !== "object" || total === null || total <= 0) throw new ApiError(502, "scan_failed", "Gagal membaca struk. Coba lagi.");
+    if (!parsed || typeof parsed !== "object" || total === null || total <= 0) throw new ApiError(502, "scan_failed", "Struk tidak terbaca. Coba pindai ulang.");
     const merchant = String(parsed.merchant ?? "").trim().slice(0, 120);
     const rawDate = typeof parsed.date === "string" ? parsed.date.trim() : "";
     const date = isValidDate(rawDate) ? rawDate : null;

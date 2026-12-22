@@ -10,6 +10,7 @@ test.describe('Auth and account lifecycle', () => {
   test('first registered user becomes instance admin (UI sign-up)', async ({ page }) => {
     const guard = guardPage(page);
     await open(page, '/login');
+    await expect(page.getByText('Pratinjau privat', { exact: false })).toHaveCount(0);
     await page.getByRole('tab', { name: 'Daftar' }).click();
     await page.getByLabel('Nama').fill(ADMIN.name);
     await page.getByLabel('Email').fill(ADMIN.email);
@@ -26,7 +27,7 @@ test.describe('Auth and account lifecycle', () => {
     await open(page, '/cadangan');
     await expect(page.locator('[data-testid="backup-admin"]')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('[data-testid="backup-admin-only"]')).toHaveCount(0);
-    await expect(page.getByText('Admin instance').first()).toBeVisible();
+    await expect(page.getByText('Admin server').first()).toBeVisible();
     guard.assertClean();
   });
 
@@ -155,7 +156,7 @@ test.describe('Auth and account lifecycle', () => {
     await open(page, '/keamanan');
     await page.getByLabel('Kata sandi akun').fill(owner.creds.password);
     await page.getByLabel('Ketik DELETE untuk konfirmasi').fill('DELETE');
-    await page.getByRole('button', { name: 'Hapus akun permanen' }).click();
+    await page.getByRole('button', { name: 'Hapus akun secara permanen' }).click();
     await page.waitForURL((url) => url.pathname === '/bendahara-v3/login', { timeout: 20_000 });
 
     // Account and credentials are gone; the partner now owns the shared space.
@@ -201,11 +202,11 @@ test.describe('Auth and account lifecycle', () => {
       await expect(pageB.locator('aside.bd-sidebar')).toHaveCount(0);
 
       await pageB.locator('#lock-pin').fill('0000');
-      await pageB.getByRole('button', { name: 'Buka' }).click();
+      await pageB.getByRole('button', { name: 'Buka kunci', exact: true }).click();
       await expect(pageB.getByRole('alert')).toContainText('PIN salah. Coba lagi.');
 
       await pageB.locator('#lock-pin').fill('2468');
-      await pageB.getByRole('button', { name: 'Buka' }).click();
+      await pageB.getByRole('button', { name: 'Buka kunci', exact: true }).click();
       await waitForShell(pageB);
       await expect(pageB.locator('aside.bd-sidebar')).toBeVisible();
 

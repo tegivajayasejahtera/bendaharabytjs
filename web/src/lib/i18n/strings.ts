@@ -13,11 +13,11 @@ export const TX_KIND_LABEL: Record<TxKind, string> = {
 };
 
 export const ACCOUNT_KIND_LABEL: Record<AccountKind, string> = {
-  cash: 'Tunai', bank: 'Bank', ewallet: 'Dompet digital', credit_card: 'Kartu kredit', loan_payable: 'Hutang', loan_receivable: 'Piutang'
+  cash: 'Tunai', bank: 'Bank', ewallet: 'Dompet digital', credit_card: 'Kartu kredit', loan_payable: 'Utang', loan_receivable: 'Piutang'
 };
 
 export const ACCOUNT_GROUP_LABEL = {
-  cashbank: 'Kas & bank', card: 'Kartu kredit', payable: 'Hutang', receivable: 'Piutang', archived: 'Diarsipkan'
+  cashbank: 'Kas dan bank', card: 'Kartu kredit', payable: 'Utang', receivable: 'Piutang', archived: 'Diarsipkan'
 } as const;
 
 export const FREQ_LABEL: Record<RecurringFreq, string> = {

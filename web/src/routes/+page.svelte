@@ -90,7 +90,7 @@
   const nwValues = $derived(nw.map((p) => p.net));
   const nwEstimated = $derived(nw.some((p) => p.estimated));
   const nwPrevEstimated = $derived(nw.length > 1 ? nw[nw.length - 2].estimated : false);
-  const nwDeltaText = $derived(nwDelta === 0 ? t('Tetap dibanding bulan lalu', 'Unchanged from last month') : (nwDelta > 0 ? '+' : '') + formatMoney(nwDelta, baseCur) + ' ' + t('dari bulan lalu', 'from last month') + (nwPrevEstimated ? ' (' + t('perkiraan', 'estimate') + ')' : ''));
+  const nwDeltaText = $derived(nwDelta === 0 ? t('Sama seperti bulan lalu', 'Unchanged from last month') : (nwDelta > 0 ? '+' : '') + formatMoney(nwDelta, baseCur) + ' ' + t('dari bulan lalu', 'from last month') + (nwPrevEstimated ? ' (' + t('perkiraan', 'estimate') + ')' : ''));
   const wealthPending = $derived(!wealth.loaded);
   const wealthPartial = $derived(wealth.loaded && (!wealth.fixedAvailable || !wealth.investmentAvailable));
 
@@ -129,7 +129,7 @@
 {:else}
   <div class="bd-page dash">
     <div class="dash__top">
-      <section class="dash-hero" aria-label={t('Saldo tercatat periode ', 'Recorded balance for ') + periodLabel}>
+      <section class="dash-hero" aria-label={t('Saldo tercatat untuk periode ', 'Recorded balance for ') + periodLabel}>
         <div class="dash-hero__head">
           <span class="dash-hero__eyebrow">{t('Saldo tercatat', 'Recorded balance')}</span>
           <MonthSwitcher variant="caption" value={month} onchange={(m) => ui.setMonth(m)} />
@@ -162,14 +162,14 @@
           {#if nwDelta !== 0}<Icon name={nwDelta > 0 ? 'trending-up' : 'trending-down'} size="sm" />{/if}
           <span>{nwDeltaText}</span>
           {#if nwValues.length > 1}
-            <span class="dash-net__spark"><Sparkline values={nwValues} width={92} height={28} ariaLabel={t('Tren kekayaan bersih 12 bulan', 'Net worth trend over 12 months')} /></span>
+            <span class="dash-net__spark"><Sparkline values={nwValues} width={92} height={28} ariaLabel={t('Perubahan kekayaan bersih dalam 12 bulan', 'Net worth trend over 12 months')} /></span>
           {/if}
         </div>
         {#if wealthPending || wealthPartial || nwEstimated}
           <p class="dash-net__note" role="status">
             {#if wealthPending}{t('Memuat aset tetap & investasi…', 'Loading fixed assets & investments…')}
-            {:else if wealthPartial}{t('Sebagian aset tetap/investasi belum termuat; angka belum lengkap.', 'Some fixed assets/investments could not load; totals are incomplete.')}
-            {:else}{t('Tren memakai perkiraan penyusutan aset tetap dan nilai investasi saat ini.', 'Trend estimates fixed-asset depreciation and uses current investment value.')}{/if}
+            {:else if wealthPartial}{t('Sebagian aset tetap atau investasi belum dimuat. Angka belum lengkap.', 'Some fixed assets/investments could not load; totals are incomplete.')}
+            {:else}{t('Grafik memakai perkiraan penyusutan aset tetap dan nilai investasi saat ini.', 'Trend estimates fixed-asset depreciation and uses current investment value.')}{/if}
           </p>
         {/if}
         <div class="dash-net__rows">
@@ -182,7 +182,7 @@
             <strong class="bd-num">{health} / 100</strong>
           </div>
           <Meter value={health} max={100} status={healthStatus} label={t('Skor kesehatan keuangan', 'Financial health score')} />
-          <span class="dash-health__hint">{healthLabel}{healthHasData ? t(' · dihitung dari arus kas, utang, dana darurat, anggaran & kekayaan', ' · calculated from cash flow, debt, emergency fund, budgets & wealth') : t(' · catat transaksi atau anggaran untuk melihat skor', ' · record transactions or a budget to see your score')}</span>
+          <span class="dash-health__hint">{healthLabel}{healthHasData ? t(' · dari arus kas, utang, dana darurat, anggaran, dan kekayaan', ' · calculated from cash flow, debt, emergency fund, budgets & wealth') : t(' · catat transaksi atau buat anggaran untuk melihat skor', ' · record transactions or a budget to see your score')}</span>
         </div>
       </section>
     </div>
@@ -214,11 +214,11 @@
         </div>
         <div class="dash-safe__side">
           <div><span class="dash-panel__label">{t('Proyeksi pengeluaran', 'Projected spending')}</span><strong class="bd-num">{formatMoney(safeNow.projectedExpense, baseCur)}</strong></div>
-          <div><span class="dash-panel__label">{t('Proyeksi sisa', 'Projected remaining')}</span><strong class="bd-num" class:is-neg={safeNow.projectedRemaining < 0}>{formatMoney(safeNow.projectedRemaining, baseCur)}</strong></div>
+          <div><span class="dash-panel__label">{t('Perkiraan sisa', 'Projected remaining')}</span><strong class="bd-num" class:is-neg={safeNow.projectedRemaining < 0}>{formatMoney(safeNow.projectedRemaining, baseCur)}</strong></div>
           {#if warnOn && safeNow.budget.overBudget}
-            <p class="dash-safe__warn"><Icon name="warning" size="sm" /> {t('Pengeluaran periode ini sudah lewat anggaran', 'This period’s spending is over budget by')} {formatMoney(safeNow.budget.overspend || 0, baseCur)}.</p>
+            <p class="dash-safe__warn"><Icon name="warning" size="sm" /> {t('Pengeluaran periode ini melebihi anggaran sebesar', 'This period’s spending is over budget by')} {formatMoney(safeNow.budget.overspend || 0, baseCur)}.</p>
           {:else if warnOn && safeNow.status === 'warn'}
-            <p class="dash-safe__warn"><Icon name="warning" size="sm" /> {t('Sudah lebih dari', 'More than')} {Math.round(safeNow.budget.percentUsed * 100)}% {t('anggaran terpakai.', 'of the budget is used.')}</p>
+            <p class="dash-safe__warn"><Icon name="warning" size="sm" /> {t('Pengeluaran sudah melebihi', 'More than')} {Math.round(safeNow.budget.percentUsed * 100)}% {t('dari anggaran.', 'of the budget is used.')}</p>
           {/if}
         </div>
       </section>
@@ -248,7 +248,7 @@
               <strong class="bd-num" class:is-neg={warnOn && budgetSecondaryNeg}>{formatMoney(budgetSecondaryValue, baseCur)}</strong>
             </div>
             <div>
-              <span class="dash-panel__label">{t('Bisa dipakai / hari', 'Available / day')}</span>
+              <span class="dash-panel__label">{t('Tersedia per hari', 'Available / day')}</span>
               <strong class="bd-num">{perDay !== null ? formatCompact(perDay) : '—'}</strong>
             </div>
             <div>
@@ -270,7 +270,7 @@
             </div>
           {/if}
         {:else}
-          <p class="dash-quiet">{t('Belum ada anggaran untuk', 'No budget yet for')} {periodLabel}. {t('Tetapkan batas per kategori supaya pengeluaran lebih terkendali.', 'Set a limit per category to keep spending under control.')}</p>
+          <p class="dash-quiet">{t('Belum ada anggaran untuk', 'No budget yet for')} {periodLabel}. {t('Tetapkan batas pengeluaran per kategori.', 'Set a limit per category to keep spending under control.')}</p>
           <Button variant="secondary" href="{base}/anggaran" icon="plus">{t('Buat anggaran', 'Create a budget')}</Button>
         {/if}
       </section>
@@ -294,7 +294,7 @@
             {/each}
           </div>
         {:else}
-          <p class="dash-quiet">{t('Belum ada dompet. Tambahkan akun pertama untuk mulai mencatat saldo.', 'No wallets yet. Add your first account to start tracking balances.')}</p>
+          <p class="dash-quiet">{t('Belum ada dompet. Tambah dompet pertama untuk mulai mencatat saldo.', 'No wallets yet. Add your first account to start tracking balances.')}</p>
           <Button variant="secondary" href="{base}/akun" icon="plus">{t('Tambah dompet', 'Add a wallet')}</Button>
         {/if}
       </section>
@@ -304,7 +304,7 @@
       <EmptyState
         icon="receipt"
         title={t('Belum ada catatan', 'No records yet')}
-        body={t('Catat pengeluaran atau pemasukan pertama supaya anggaran dan laporan mulai terisi.', 'Record your first expense or income to start filling in budgets and reports.')}
+        body={t('Catat pengeluaran atau pemasukan pertama untuk mulai mengisi anggaran dan laporan.', 'Record your first expense or income to start filling in budgets and reports.')}
         actionLabel={t('Catat transaksi', 'Record a transaction')}
         onaction={() => ui.openAdd()}
       />

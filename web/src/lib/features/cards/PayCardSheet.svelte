@@ -73,25 +73,25 @@
 <Sheet bind:open {title}>
   <div class="pc">
     <div class="pc__chips" role="group" aria-label={t('Jumlah pembayaran', 'Payment amount')}>
-      <button type="button" class="bd-chip" aria-pressed={mode === 'full'} disabled={outstanding <= 0} onclick={() => (mode = 'full')}>{t('Tagihan penuh', 'Full bill')}</button>
-      <button type="button" class="bd-chip" aria-pressed={mode === 'min'} disabled={outstanding <= 0 || minPay <= 0} onclick={() => (mode = 'min')}>{t('Minimum', 'Minimum')}</button>
-      <button type="button" class="bd-chip" aria-pressed={mode === 'other'} onclick={() => (mode = 'other')}>{t('Lainnya', 'Other')}</button>
+      <button type="button" class="bd-chip" aria-pressed={mode === 'full'} disabled={outstanding <= 0} onclick={() => (mode = 'full')}>{t('Seluruh sisa tagihan', 'Full bill')}</button>
+      <button type="button" class="bd-chip" aria-pressed={mode === 'min'} disabled={outstanding <= 0 || minPay <= 0} onclick={() => (mode = 'min')}>{t('Pembayaran minimum', 'Minimum')}</button>
+      <button type="button" class="bd-chip" aria-pressed={mode === 'other'} onclick={() => (mode = 'other')}>{t('Nominal lain', 'Other')}</button>
     </div>
     {#if mode === 'other'}
-      <AmountField bind:value={custom} label={t('Nominal', 'Amount')} currency={cur} autofocus help={custom > outstanding && outstanding > 0 ? t('Lebih dari tagihan, sisanya jadi saldo kartu.', 'More than the bill; the rest becomes a card credit balance.') : undefined} />
+      <AmountField bind:value={custom} label={t('Nominal', 'Amount')} currency={cur} autofocus help={custom > outstanding && outstanding > 0 ? t('Kelebihan pembayaran menjadi saldo kredit pada kartu.', 'More than the bill; the rest becomes a card credit balance.') : undefined} />
     {:else}
       <p class="pc__amt bd-display bd-num">{formatMoney(amount, cur)}</p>
-      <p class="bd-caption">{mode === 'full' ? t('Sisa tagihan saat ini', 'Current outstanding bill') : t('Pembayaran minimum', 'Minimum payment')}</p>
+      <p class="bd-caption">{mode === 'full' ? t('Sisa tagihan', 'Current outstanding bill') : t('Pembayaran minimum', 'Minimum payment')}</p>
     {/if}
     {#if grouped}
       <p class="bd-muted" style="margin:0;font-size:var(--text-sm-size)">
-        {t('Dibayar ke kartu yang masih punya sisa tagihan. Satu pembayaran, dicatat per kartu.', 'Paid to the cards that still have an outstanding bill. One payment, recorded per card.')}
+        {t('Pembayaran masuk ke kartu yang masih punya sisa tagihan. Bendahara mencatatnya per kartu.', 'Paid to the cards that still have an outstanding bill. One payment, recorded per card.')}
       </p>
     {/if}
     {#if sources.length}
-      <Select bind:value={from} label={t('Dari akun', 'From account')} options={sources.map((a) => ({ value: a.id, label: a.name }))} />
+      <Select bind:value={from} label={t('Dompet sumber pembayaran', 'From account')} options={sources.map((a) => ({ value: a.id, label: a.name }))} />
     {:else}
-      <p class="bd-muted">{t('Belum ada akun kas atau bank dengan mata uang ' + cur + '.', 'No cash or bank account in ' + cur + ' yet.')}</p>
+      <p class="bd-muted">{t('Belum ada dompet tunai, rekening bank, atau dompet digital dalam ' + cur + '.', 'No cash or bank account in ' + cur + ' yet.')}</p>
     {/if}
   </div>
   {#snippet footer()}

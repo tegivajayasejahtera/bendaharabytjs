@@ -84,7 +84,7 @@ export function startFeatureWatchers(): () => void {
       const last = ledger.setting<string | null>('last_budget_celebrated');
       monthChecked = prev;
       if (sum.totals.available > 0 && sum.totals.spent <= sum.totals.available && (!last || last < prev)) {
-        toast(monthName(prev) + ' ' + t('selesai di bawah anggaran. Hemat ', 'ended under budget. Saved ') + formatCompact(sum.totals.remaining) + '.', { tone: 'success', duration: 6000 });
+        toast(t('Pengeluaran ', '') + monthName(prev) + ' ' + t('di bawah anggaran. Sisa anggaran: ', 'ended under budget. Saved ') + formatCompact(sum.totals.remaining) + '.', { tone: 'success', duration: 6000 });
         void celebrate();
         void setLastBudgetCelebrated(prev);
       }

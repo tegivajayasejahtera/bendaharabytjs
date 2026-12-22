@@ -18,7 +18,7 @@
   let { data = $bindable() }: { data?: { rows: Row[] } } = $props();
   if (!data) data = { rows: [] };
   const existing = $derived(ledger.goals);
-  const accountOptions = $derived([{ value: '', label: t('Tanpa akun khusus', 'No dedicated account') }, ...ledger.accounts.filter((a) => ['cash', 'bank', 'ewallet'].includes(a.kind) && !a.archived).map((a) => ({ value: a.id, label: a.name }))]);
+  const accountOptions = $derived([{ value: '', label: t('Tanpa dompet khusus', 'No dedicated account') }, ...ledger.accounts.filter((a) => ['cash', 'bank', 'ewallet'].includes(a.kind) && !a.archived).map((a) => ({ value: a.id, label: a.name }))]);
   const blank = (): Row => ({ key: uuidv7(), name: '', target: '', date: '', account: '', initial: '', icon: 'target' });
   let error = $state('');
   let rowErr = $state<Record<string, string>>({});
@@ -29,12 +29,12 @@
     for (const r of data!.rows) {
       const target = parseMinorText(r.target, 'IDR');
       const ini = r.initial.trim() ? parseMinorText(r.initial, 'IDR') : 0;
-      if (!r.name.trim()) rowErr[r.key] = t('Nama tujuan wajib diisi.', 'Goal name is required.');
+      if (!r.name.trim()) rowErr[r.key] = t('Isi nama target.', 'Goal name is required.');
       else if (!target || target <= 0) rowErr[r.key] = t('Target harus lebih dari 0.', 'The target must be greater than 0.');
-      else if (r.date && r.date < session.today) rowErr[r.key] = t('Tanggal target tidak boleh lewat.', 'The target date cannot be in the past.');
+      else if (r.date && r.date < session.today) rowErr[r.key] = t('Pilih hari ini atau tanggal setelahnya.', 'The target date cannot be in the past.');
       else if (ini === null || ini < 0) rowErr[r.key] = t('Jumlah terkumpul harus 0 atau lebih.', 'The saved amount must be 0 or more.');
     }
-    return Object.keys(rowErr).length ? t('Periksa tujuan yang ditandai.', 'Check the highlighted goals.') : null;
+    return Object.keys(rowErr).length ? t('Periksa target yang ditandai.', 'Check the highlighted goals.') : null;
   }
   export async function commit() {
     let sort = ledger.goals.reduce((m, g) => Math.max(m, g.sort), 0);
@@ -53,7 +53,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Opsional. Beri nama, ikon, dan target; Bendahara menghitung berapa yang perlu ditabung tiap bulan.', 'Optional. Give it a name, icon, and target; Bendahara calculates how much to save each month.')}</p>
+  <p class="bd-muted">{t('Opsional. Isi nama dan nominal target. Pilih ikon. Bendahara menghitung berapa yang perlu ditabung tiap bulan.', 'Optional. Give it a name, icon, and target; Bendahara calculates how much to save each month.')}</p>
   {#if existing.length}
     <div class="bd-card">
       {#each existing as g (g.id)}
@@ -62,18 +62,18 @@
     </div>
   {/if}
   {#each data.rows as r, i (r.key)}
-    <RowCard title={t('Tujuan ' + (existing.length + i + 1), 'Goal ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
+    <RowCard title={t('Target ' + (existing.length + i + 1), 'Goal ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
       <Input label={t('Nama', 'Name')} bind:value={r.name} error={rowErr[r.key]} placeholder={t('Contoh: Liburan Jepang', 'Example: Japan trip')} />
       <div class="bd-field">
         <span class="bd-label">{t('Ikon', 'Icon')}</span>
-        <IconPicker bind:value={r.icon} icons={GOAL_ICONS} colour="cat-2" ariaLabel={t('Ikon tujuan ' + (r.name || existing.length + i + 1), 'Goal icon ' + (r.name || existing.length + i + 1))} />
+        <IconPicker bind:value={r.icon} icons={GOAL_ICONS} colour="cat-2" ariaLabel={t('Ikon target ' + (r.name || existing.length + i + 1), 'Goal icon ' + (r.name || existing.length + i + 1))} />
       </div>
       <MoneyInput label={t('Target', 'Target')} bind:value={r.target} />
       <Input label={t('Tanggal target (opsional)', 'Target date (optional)')} type="date" bind:value={r.date} min={session.today} />
-      <Select label={t('Akun tabungan (opsional)', 'Savings account (optional)')} bind:value={r.account} options={accountOptions} help={t('Jika dipilih, progres mengikuti saldo akun ini.', 'If chosen, progress follows this account balance.')} />
+      <Select label={t('Dompet tabungan (opsional)', 'Savings account (optional)')} bind:value={r.account} options={accountOptions} help={t('Jika memilih dompet, jumlah terkumpul mengikuti saldo dompet itu.', 'If chosen, progress follows this account balance.')} />
       <MoneyInput label={t('Sudah terkumpul', 'Saved so far')} bind:value={r.initial} placeholder="0" />
     </RowCard>
   {/each}
   {#if error}<div class="bd-error" role="alert">{error}</div>{/if}
-  <Button variant="secondary" icon="plus" onclick={() => data!.rows.push(blank())}>{t('Tambah tujuan', 'Add goal')}</Button>
+  <Button variant="secondary" icon="plus" onclick={() => data!.rows.push(blank())}>{t('Tambah target', 'Add goal')}</Button>
 </div>

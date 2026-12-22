@@ -22,27 +22,27 @@
   );
   const label = $derived(
     tot.remaining < 0
-      ? t('Lewat Rp ', 'Over Rp ') + formatCompact(-tot.remaining).replace('Rp ', '')
+      ? t('Melebihi batas sebesar Rp ', 'Over Rp ') + formatCompact(-tot.remaining).replace('Rp ', '')
       : t('Sisa ', 'Left ') + formatCompact(tot.remaining) + (daysLeft > 0 ? ' · ' + formatCompact(Math.floor(tot.remaining / daysLeft)) + t('/hari', '/day') : '')
   );
   const name = (id: string) => ledger.category(id)?.name ?? t('Kategori', 'Category');
 </script>
 
 {#if budgeted.length}
-  <a class="bd-card bd-card--pad br" href="{base}/anggaran" aria-label={t('Anggaran, buka halaman anggaran', 'Budgets, open budgets page')}>
+  <a class="bd-card bd-card--pad br" href="{base}/anggaran" aria-label={t('Buka halaman Anggaran', 'Budgets, open budgets page')}>
     <div class="br__head">
       <h2 class="bd-section-title">{t('Anggaran', 'Budgets')}</h2>
       <Icon name="chevron-right" size="sm" class="bd-item__chev" />
     </div>
     <div class="br__body">
-      <Ring value={pct} size={104} stroke={11} status={st(pct)} ariaLabel={t('Anggaran terpakai ', 'Budget used: ') + Math.round(pct * 100) + t(' persen', '%')}>
+      <Ring value={pct} size={104} stroke={11} status={st(pct)} ariaLabel={t('', 'Budget used: ') + Math.round(pct * 100) + t(' persen dari anggaran terpakai', '%')}>
         <span class="bd-display bd-num" style="font-size:var(--text-h5-size)">{Math.round(pct * 100)}%</span>
         <span class="bd-caption">{t('terpakai', 'used')}</span>
       </Ring>
       <div class="br__small">
         {#each top as it (it.category_id)}
           <div class="br__s">
-            <Ring value={it.pct} size={52} stroke={6} status={it.status === 'none' ? 'accent' : it.status} ariaLabel={name(it.category_id) + ' ' + Math.round(it.pct * 100) + t(' persen', '%')}>
+            <Ring value={it.pct} size={52} stroke={6} status={it.status === 'none' ? 'accent' : it.status} ariaLabel={t('Anggaran untuk ', '') + name(it.category_id) + t(': ', ' ') + Math.round(it.pct * 100) + t(' persen terpakai', '%')}>
               <span class="bd-num" style="font-size:11px;font-weight:600">{Math.round(it.pct * 100)}</span>
             </Ring>
             <span class="br__n">{name(it.category_id)}</span>

@@ -22,7 +22,7 @@ async function sha256Hex(blob: Blob): Promise<string> {
 }
 
 export async function addReceipt(txId: string, file: Blob): Promise<Receipt> {
-  if (receiptsOf(txId).length >= MAX_RECEIPTS_PER_TX) throw new ReceiptError('Maksimal 3 foto struk per transaksi.');
+  if (receiptsOf(txId).length >= MAX_RECEIPTS_PER_TX) throw new ReceiptError('Tambahkan paling banyak 3 foto struk per transaksi.');
   let c;
   try {
     c = await compressReceipt(file);

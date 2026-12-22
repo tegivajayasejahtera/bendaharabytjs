@@ -154,7 +154,7 @@ export function dueLabel(date: string, today: string): string {
   const en = currentLang() === 'en';
   if (diff < 0) {
     const n = -diff;
-    return en ? 'Overdue by ' + n + (n === 1 ? ' day' : ' days') : 'Telat ' + n + ' hari';
+    return en ? 'Overdue by ' + n + (n === 1 ? ' day' : ' days') : 'Terlambat ' + n + ' hari';
   }
   if (diff === 0) return en ? 'Today' : 'Hari ini';
   if (diff === 1) return en ? 'Tomorrow' : 'Besok';

@@ -39,7 +39,7 @@
   {/each}
 </div>
 {#if rows.length > 12}
-  <div style="margin-top:var(--space-2)"><Button size="sm" variant="ghost" onclick={() => (all = !all)}>{all ? t('Ringkas jadwal', 'Collapse schedule') : t('Tampilkan semua (', 'Show all (') + rows.length + ')'}</Button></div>
+  <div style="margin-top:var(--space-2)"><Button size="sm" variant="ghost" onclick={() => (all = !all)}>{all ? t('Tampilkan jadwal ringkas', 'Collapse schedule') : t('Tampilkan semua (', 'Show all (') + rows.length + ')'}</Button></div>
 {/if}
 
 <style>

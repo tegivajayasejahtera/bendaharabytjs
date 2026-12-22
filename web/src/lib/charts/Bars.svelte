@@ -98,7 +98,7 @@
   bind:this={root}
   use:inview={draw}
   role="group"
-  aria-label={(ariaLabel || t('Diagram batang', 'Bar chart')) + t(' Gunakan panah kiri dan kanan untuk memilih bulan.', ' Use the left and right arrow keys to select a month.')}
+  aria-label={(ariaLabel || t('Diagram batang', 'Bar chart')) + t(' Tekan tombol panah kiri atau kanan untuk memilih bulan.', ' Use the left and right arrow keys to select a month.')}
   tabindex="0"
   onkeydown={key}
   class="bars"

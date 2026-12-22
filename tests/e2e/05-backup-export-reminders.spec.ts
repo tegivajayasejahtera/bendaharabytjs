@@ -68,7 +68,7 @@ test.describe('Backup, export, import, and reminders', () => {
     await expect(page.locator('main')).toContainText('node server/src/import/v2-cli.js');
 
     const csv = await downloadWith(page, async () => {
-      await page.getByRole('link', { name: 'Template CSV' }).click();
+      await page.getByRole('link', { name: 'Templat CSV' }).click();
     });
     expect(csv.name).toBe('bendahara-import-template.csv');
     const text = csv.buffer.toString('utf8');
@@ -105,7 +105,7 @@ test.describe('Backup, export, import, and reminders', () => {
     await expect(page.locator('main')).toContainText('Pengingat');
 
     // Web Push is disabled gracefully (no VAPID keys): status + info alert, no enable button, no JS errors.
-    await expect(page.getByText('Push nonaktif di server', { exact: true })).toBeVisible();
+    await expect(page.getByText('Notifikasi push nonaktif di server', { exact: true })).toBeVisible();
     await expect(page.getByText('Notifikasi push belum diatur', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Aktifkan notifikasi di perangkat ini' })).toHaveCount(0);
     const cfg = await (await user.api.get('/api/notifications/config', couple.id)).json();

@@ -19,9 +19,9 @@
 </script>
 
 {#if rows.length}
-  <section aria-label={t('Tujuan tabungan', 'Savings goals')} class="gp">
+  <section aria-label={t('Target tabungan', 'Savings goals')} class="gp">
     <div class="gp__head">
-      <h2 class="bd-section-title">{t('Tujuan', 'Goals')}</h2>
+      <h2 class="bd-section-title">{t('Target', 'Goals')}</h2>
       <a class="gp__all" href="{base}/tujuan">{t('Lihat semua', 'View all')}</a>
     </div>
     <div class="bd-card">
@@ -32,7 +32,7 @@
             <span class="bd-item__title">{r.g.name}</span>
             <Meter value={r.p.current} max={r.g.target_amount} status={r.p.onTrack ? 'ok' : 'warn'} label={t('Kemajuan ', 'Progress: ') + r.g.name} />
             <span class="bd-item__sub bd-num">
-              {formatCompact(r.p.current)} {t('dari', 'of')} {formatCompact(r.g.target_amount)}{r.p.neededPerMonth != null && !r.p.onTrack ? ' · ' + t('perlu ', 'need ') + formatCompact(r.p.neededPerMonth) + t('/bln', '/mo') : ''}
+              {formatCompact(r.p.current)} {t('dari', 'of')} {formatCompact(r.g.target_amount)}{r.p.neededPerMonth != null && !r.p.onTrack ? ' · ' + t('perlu ', 'need ') + formatCompact(r.p.neededPerMonth) + t(' per bulan', '/mo') : ''}
             </span>
           </span>
           <Icon name="chevron-right" size="sm" class="bd-item__chev" />

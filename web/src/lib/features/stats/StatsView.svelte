@@ -49,7 +49,7 @@
     <MonthSwitcher value={month} onchange={(m) => ui.setMonth(m)} />
   </div>
   {#if count < 5}
-    <EmptyState icon="chart-bar" title={t('Statistik muncul setelah ada catatan', 'Statistics appear once there are entries')} body={t('Butuh minimal 5 transaksi di periode ini.', 'At least 5 transactions are needed in this period.')} actionLabel={t('Catat transaksi', 'Record transaction')} onaction={() => ui.openAdd()} />
+    <EmptyState icon="chart-bar" title={t('Statistik belum tersedia', 'Statistics appear once there are entries')} body={t('Statistik muncul setelah ada minimal 5 transaksi pada periode ini.', 'At least 5 transactions are needed in this period.')} actionLabel={t('Catat transaksi', 'Record transaction')} onaction={() => ui.openAdd()} />
   {:else}
     <p class="bd-display sv__sentence">{sentence}</p>
     <CategoryDonut {month} />

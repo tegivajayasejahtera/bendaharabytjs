@@ -42,15 +42,15 @@
     void goto(base + '/riwayat?tab=harian&m=' + d.slice(0, 7) + '&d=' + d);
   }
   const aria = $derived(
-    t('Pengeluaran harian ', 'Daily spending ') +
-      formatDate(period.start, { short: true }) + ' – ' + formatDate(period.end) +
-      (max > 0 ? t(', tertinggi ', ', highest ') + formatDate(maxDate, { short: true }) + t(' sebesar ', ' at ') + formatCompact(max) : '')
+    t('Pengeluaran harian dari ', 'Daily spending ') +
+      formatDate(period.start, { short: true }) + t(' sampai ', ' – ') + formatDate(period.end) + t('.', '') +
+      (max > 0 ? t(' Pengeluaran tertinggi pada ', ', highest ') + formatDate(maxDate, { short: true }) + t(': ', ' at ') + formatCompact(max) + t('.', '') : '')
   );
 </script>
 
-<section class="bd-card bd-card--pad" aria-label={t('Peta pengeluaran periode', 'Period spending heatmap')}>
+<section class="bd-card bd-card--pad" aria-label={t('Peta pengeluaran harian', 'Period spending heatmap')}>
   <div class="ch__head">
-    <h2 class="bd-section-title">{t('Peta pengeluaran', 'Spending heatmap')}</h2>
+    <h2 class="bd-section-title">{t('Peta pengeluaran harian', 'Spending heatmap')}</h2>
     <span class="bd-caption bd-num">{formatDate(period.start, { short: true })} – {formatDate(period.end)}</span>
   </div>
   <div class="ch__hm" role="group" aria-label={aria}>
@@ -80,7 +80,7 @@
   </div>
   <p class="bd-caption" style="margin:var(--space-2) 0 0">
     {max > 0
-      ? t('Pengeluaran tertinggi: ' + formatDate(maxDate, { short: true }) + ', ' + formatCompact(max) + '.', 'Highest spending: ' + formatDate(maxDate, { short: true }) + ', ' + formatCompact(max) + '.')
+      ? t('Pengeluaran harian tertinggi: ' + formatCompact(max) + ' pada ' + formatDate(maxDate, { short: true }) + '.', 'Highest spending: ' + formatDate(maxDate, { short: true }) + ', ' + formatCompact(max) + '.')
       : t('Belum ada pengeluaran di periode ini.', 'No spending in this period yet.')}
   </p>
 </section>

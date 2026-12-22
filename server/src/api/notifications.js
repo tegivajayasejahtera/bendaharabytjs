@@ -106,12 +106,12 @@ export function registerNotifications(router, app) {
   router.add("POST", "/api/notifications/test", async (/** @type {any} */ c) => {
     const push = app.push;
     if (!pushConfigured(app)) {
-      throw new ApiError(503, "push_not_configured", "Notifikasi push belum dikonfigurasi di server.");
+      throw new ApiError(503, "push_not_configured", "Notifikasi push belum diatur di server.");
     }
     const subs = /** @type {any[]} */ (db.prepare(
       "SELECT * FROM push_subscriptions WHERE user_id = ? AND (ledger_id = ? OR ledger_id IS NULL) ORDER BY created_at, id",
     ).all(c.ident.user.id, c.ident.ledgerId));
-    if (!subs.length) throw new ApiError(400, "no_subscriptions", "Belum ada perangkat yang berlangganan notifikasi di ruang ini.");
+    if (!subs.length) throw new ApiError(400, "no_subscriptions", "Tidak ada perangkat yang berlangganan notifikasi untuk ruang ini.");
     app.limiter.hit("push_test:" + c.ident.user.id, 60_000);
     const payload = buildTestPushPayload(ledgerLang(db, c.ident.ledgerId));
     let sent = 0;

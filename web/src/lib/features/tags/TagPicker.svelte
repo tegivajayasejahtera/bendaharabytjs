@@ -61,10 +61,10 @@
   <span class="bd-label">{t('Tag', 'Tags')}</span>
   <div class="tp__sel">
     {#each selected as tag (tag!.id)}
-      <button type="button" class="bd-chip" aria-pressed="true" aria-label={t('Hapus tag ' + tag!.name, 'Remove tag ' + tag!.name)} onclick={() => remove(tag!.id)}>#{tag!.name}<Icon name="close" size="sm" /></button>
+      <button type="button" class="bd-chip" aria-pressed="true" aria-label={t('Lepas tag ' + tag!.name + ' dari transaksi', 'Remove tag ' + tag!.name)} onclick={() => remove(tag!.id)}>#{tag!.name}<Icon name="close" size="sm" /></button>
     {/each}
   </div>
-  <input class="bd-input" bind:value={text} onkeydown={onkey} maxlength={TAG_MAX_LEN} placeholder={t('Ketik tag, lalu Enter', 'Type a tag, then Enter')} aria-label={t('Tambah tag', 'Add tag')} autocomplete="off" enterkeyhint="done" />
+  <input class="bd-input" bind:value={text} onkeydown={onkey} maxlength={TAG_MAX_LEN} placeholder={t('Ketik tag, lalu tekan Enter', 'Type a tag, then Enter')} aria-label={t('Tambah tag', 'Add tag')} autocomplete="off" enterkeyhint="done" />
   {#if error}<span class="bd-error" role="alert">{error}</span>{/if}
   <div class="tp__sug">
     {#each suggestions as t (t.id)}<button type="button" class="bd-chip" onclick={() => add(t.id)}>#{t.name}</button>{/each}

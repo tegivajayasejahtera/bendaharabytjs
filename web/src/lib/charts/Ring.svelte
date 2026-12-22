@@ -31,7 +31,7 @@
 </script>
 
 <div class="ring" style="width:{size}px;height:{size}px" use:inview={draw}>
-  <svg class="bd-chart" viewBox="0 0 {size} {size}" width={size} height={size} role="img" aria-label={ariaLabel || t('Cincin kemajuan', 'Progress ring')}>
+  <svg class="bd-chart" viewBox="0 0 {size} {size}" width={size} height={size} role="img" aria-label={ariaLabel || t('Diagram kemajuan', 'Progress ring')}>
     <circle cx={g.cx} cy={g.cy} r={g.r} fill="none" style="stroke:var(--color-surface-sunken)" stroke-width={stroke} />
     <circle
       cx={g.cx} cy={g.cy} r={g.r} fill="none" style="stroke:{colour}" stroke-width={stroke} stroke-linecap="round"

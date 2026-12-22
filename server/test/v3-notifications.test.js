@@ -823,7 +823,7 @@ test("push job: pending approvals notify the approving owner once, not managers"
     const p = push.sent[0].payload;
     assert.equal(p.url, "/persetujuan");
     assert.equal(p.tag, "bd-approval:tx:" + tx.id);
-    assert.equal(p.title, "Menunggu persetujuan");
+    assert.equal(p.title, "Transaksi menunggu persetujuan");
     assert.ok(p.body.includes("Beli cat") && p.body.includes("275.000") && p.body.includes("menunggu persetujuan"));
 
     push.sent.length = 0;
@@ -875,7 +875,7 @@ test("payload builder: pure shapes for all kinds", () => {
     id: "approval:tx:xyz", kind: "approval", subtype: "transaction", title: "", detail: "", days_left: -5,
     link: "/persetujuan", amount: 5000, currency: "IDR",
   }, "id");
-  assert.equal(approval.title, "Menunggu persetujuan");
+  assert.equal(approval.title, "Transaksi menunggu persetujuan");
   assert.ok(approval.body.includes("Transaksi") && approval.body.includes("Rp"));
   assert.equal(approval.url, "/persetujuan");
 

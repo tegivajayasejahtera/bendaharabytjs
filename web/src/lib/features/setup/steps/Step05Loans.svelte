@@ -44,13 +44,13 @@
       const rate = Number(r.rate.replace(',', '.') || 0);
       const due = Number(r.due);
       if (!r.who.trim()) rowErr[r.key] = t('Isi nama pihak (bank atau orang).', 'Enter the counterparty name (bank or person).');
-      else if (names.includes(r.who.trim().toLowerCase()) || data!.rows.filter((x) => x.who.trim().toLowerCase() === r.who.trim().toLowerCase()).length > 1) rowErr[r.key] = t('Nama pihak sudah dipakai akun lain.', 'That counterparty name is already used by another account.');
+      else if (names.includes(r.who.trim().toLowerCase()) || data!.rows.filter((x) => x.who.trim().toLowerCase() === r.who.trim().toLowerCase()).length > 1) rowErr[r.key] = t('Nama pihak sudah dipakai dompet lain.', 'That counterparty name is already used by another account.');
       else if (!p || p <= 0) rowErr[r.key] = t('Pokok awal harus lebih dari 0.', 'The opening principal must be greater than 0.');
-      else if (rem === null || rem < 0 || rem > p) rowErr[r.key] = t('Sisa sekarang harus antara 0 dan pokok awal.', 'The remaining balance must be between 0 and the opening principal.');
+      else if (rem === null || rem < 0 || rem > p) rowErr[r.key] = t('Isi sisa pokok antara 0 dan jumlah pokok awal.', 'The remaining balance must be between 0 and the opening principal.');
       else if (!(rate >= 0 && rate <= 100)) rowErr[r.key] = t('Bunga harus 0–100%.', 'Interest must be 0–100%.');
-      else if (term === null && !inst) rowErr[r.key] = t('Isi tenor (bulan) atau cicilan per bulan.', 'Enter the term (months) or the monthly instalment.');
-      else if (term !== null && !(term >= 1 && term <= 600)) rowErr[r.key] = t('Tenor 1–600 bulan.', 'Term must be 1–600 months.');
-      else if (!(due >= 1 && due <= 31)) rowErr[r.key] = t('Tanggal jatuh tempo 1–31.', 'Due date must be 1–31.');
+      else if (term === null && !inst) rowErr[r.key] = t('Isi jangka waktu (bulan) atau cicilan per bulan.', 'Enter the term (months) or the monthly instalment.');
+      else if (term !== null && !(term >= 1 && term <= 600)) rowErr[r.key] = t('Isi jangka waktu antara 1 dan 600 bulan.', 'Term must be 1–600 months.');
+      else if (!(due >= 1 && due <= 31)) rowErr[r.key] = t('Isi tanggal jatuh tempo dengan angka 1–31.', 'Due date must be 1–31.');
       else if (!r.start) rowErr[r.key] = t('Isi tanggal mulai.', 'Enter the start date.');
     }
     return Object.keys(rowErr).length ? t('Periksa pinjaman yang ditandai.', 'Check the highlighted loans.') : null;
@@ -84,35 +84,35 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Opsional. Catat hutang (kita berutang) dan piutang (orang berutang ke kita) beserta cicilannya.', 'Optional. Record payables (we owe) and receivables (others owe us) with their instalments.')}</p>
+  <p class="bd-muted">{t('Opsional. Catat utang (kita berutang) dan piutang (orang lain berutang kepada kita). Isi juga cicilannya.', 'Optional. Record payables (we owe) and receivables (others owe us) with their instalments.')}</p>
   {#if existing.length}
     <div class="bd-card">
       {#each existing as l (l.id)}
-        <div class="bd-item" style="cursor:default"><span class="bd-item__body"><span class="bd-item__title">{l.counterparty}</span><span class="bd-item__sub">{l.direction === 'payable' ? t('Hutang', 'Payable') : t('Piutang', 'Receivable')} · {t('pokok ', 'principal ')}{formatMoney(l.principal, 'IDR')}</span></span></div>
+        <div class="bd-item" style="cursor:default"><span class="bd-item__body"><span class="bd-item__title">{l.counterparty}</span><span class="bd-item__sub">{l.direction === 'payable' ? t('Utang', 'Payable') : t('Piutang', 'Receivable')} · {t('pokok ', 'principal ')}{formatMoney(l.principal, 'IDR')}</span></span></div>
       {/each}
     </div>
   {/if}
   {#each data.rows as r, i (r.key)}
     <RowCard title={t('Pinjaman ' + (existing.length + i + 1), 'Loan ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
-      <Select label={t('Arah', 'Direction')} bind:value={r.direction} options={[{ value: 'payable', label: t('Hutang (kita berutang)', 'Payable (we owe)') }, { value: 'receivable', label: t('Piutang (orang berutang ke kita)', 'Receivable (others owe us)') }]} />
+      <Select label={t('Jenis pinjaman', 'Direction')} bind:value={r.direction} options={[{ value: 'payable', label: t('Utang (kita berutang)', 'Payable (we owe)') }, { value: 'receivable', label: t('Piutang (orang lain berutang kepada kita)', 'Receivable (others owe us)') }]} />
       <Input label={t('Pihak', 'Counterparty')} bind:value={r.who} error={rowErr[r.key]} placeholder={t('Contoh: Bank BRI atau Mas Andi', 'Example: Bank BRI or Mas Andi')} />
       <div class="bd-grid-2">
         <MoneyInput label={t('Pokok awal', 'Opening principal')} bind:value={r.principal} />
-        <MoneyInput label={t('Sisa sekarang', 'Remaining balance')} bind:value={r.remaining} />
+        <MoneyInput label={t('Sisa pokok saat ini', 'Remaining balance')} bind:value={r.remaining} />
       </div>
       <div class="bd-grid-2">
-        <Input label={t('Bunga (%/tahun)', 'Interest (%/year)')} bind:value={r.rate} inputmode="decimal" />
+        <Input label={t('Bunga per tahun (%)', 'Interest (%/year)')} bind:value={r.rate} inputmode="decimal" />
         <Select label={t('Metode', 'Method')} bind:value={r.method} options={(['annuity', 'flat', 'none'] as LoanMethod[]).map((m) => ({ value: m, label: t(LOAN_METHOD_LABEL[m], METHOD_EN[m] ?? LOAN_METHOD_LABEL[m]) }))} />
       </div>
       <div class="bd-grid-2">
-        <Input label={t('Tenor (bulan)', 'Term (months)')} bind:value={r.term} inputmode="numeric" />
+        <Input label={t('Jangka waktu (bulan)', 'Term (months)')} bind:value={r.term} inputmode="numeric" />
         <MoneyInput label={t('Cicilan per bulan', 'Monthly instalment')} bind:value={r.instalment} />
       </div>
       <div class="bd-grid-2">
-        <Input label={t('Jatuh tempo (tanggal)', 'Due day (date)')} bind:value={r.due} inputmode="numeric" />
+        <Input label={t('Tanggal jatuh tempo', 'Due day (date)')} bind:value={r.due} inputmode="numeric" />
         <Input label={t('Tanggal mulai', 'Start date')} type="date" bind:value={r.start} />
       </div>
-      <Select label={r.direction === 'payable' ? t('Bayar dari akun', 'Pay from account') : t('Terima ke akun', 'Receive into account')} bind:value={r.pay} options={payOptions} />
+      <Select label={r.direction === 'payable' ? t('Bayar dari dompet', 'Pay from account') : t('Dompet penerima cicilan', 'Receive into account')} bind:value={r.pay} options={payOptions} />
     </RowCard>
   {/each}
   {#if error}<div class="bd-error" role="alert">{error}</div>{/if}

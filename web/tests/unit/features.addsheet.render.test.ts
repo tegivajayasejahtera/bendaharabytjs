@@ -14,8 +14,8 @@ describe('add sheet markup', () => {
     const { body } = render(CategoryGrid, { props: { tiles, onpick: noop, onmore: noop } });
     expect(body.match(/data-testid="cat-tile"/g)).toHaveLength(3);
     expect(body.match(/data-testid="cat-more"/g)).toHaveLength(1);
-    // the "Paling sering kamu pakai" hint stays above the row
-    expect(body).toContain('Paling sering kamu pakai');
+    // the "Paling sering dipakai" hint stays above the row
+    expect(body).toContain('Paling sering dipakai');
   });
 
   it('keeps the picked category visible by replacing the third tile', () => {
@@ -27,11 +27,11 @@ describe('add sheet markup', () => {
   });
 
   // Ani, 2026-12-12: a category that does not exist yet can be created from the add sheet, so the
-  // row carries a quiet "Kategori baru" action next to the hint and the tiles stay one row of four.
-  it('offers "Kategori baru" next to the hint when oncreate is given', () => {
+  // row carries a quiet "Tambah kategori" action next to the hint and the tiles stay one row of four.
+  it('offers "Tambah kategori" next to the hint when oncreate is given', () => {
     const { body } = render(CategoryGrid, { props: { tiles, onpick: noop, onmore: noop, oncreate: noop } });
     expect(body).toContain('data-testid="cat-new"');
-    expect(body).toContain('Kategori baru');
+    expect(body).toContain('Tambah kategori');
     expect(body.match(/data-testid="cat-tile"/g)).toHaveLength(3);
     expect(body.match(/data-testid="cat-more"/g)).toHaveLength(1);
   });
@@ -44,7 +44,7 @@ describe('add sheet markup', () => {
   it('renders both receipt actions inside one row', () => {
     const { body } = render(ReceiptStrip, { props: { txId: 'tx-404', editable: true } });
     expect(body).toContain('rs__add');
-    expect(body).toContain('Tambah foto');
+    expect(body).toContain('Ambil foto struk');
     expect(body).toContain('Pilih dari galeri');
   });
 });

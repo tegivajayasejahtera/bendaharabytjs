@@ -12,6 +12,6 @@
   });
 </script>
 
-<svelte:head><title>{pageTitle(t('Akun', 'Accounts'))}</title></svelte:head>
+<svelte:head><title>{pageTitle(t('Dompet', 'Accounts'))}</title></svelte:head>
 
 <PullToRefresh onrefresh={() => sync.runNow()}><AccountList {autoNew} /></PullToRefresh>

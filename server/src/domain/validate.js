@@ -52,20 +52,20 @@ export function validateRow(entity, row, ctx) {
 }
 
 function validateAccount(row, ctx) {
-  if (!isStr(row.name) || row.name.length === 0) return ERR("validation", "Nama harus diisi.", "name");
+  if (!isStr(row.name) || row.name.length === 0) return ERR("validation", "Isi nama.", "name");
   let e = checkLen(row.name, NAME_MAX, "name", "Nama"); if (e) return e;
   const kinds = ["cash", "bank", "ewallet", "credit_card", "loan_payable", "loan_receivable"];
-  if (!kinds.includes(row.kind)) return ERR("validation", "Jenis akun tidak valid.", "kind");
+  if (!kinds.includes(row.kind)) return ERR("validation", "Jenis dompet tidak valid.", "kind");
   if (!isStr(row.currency) || row.currency.length !== 3) return ERR("validation", "Mata uang tidak valid.", "currency");
-  if (!isInt(row.opening_balance)) return ERR("validation", "Saldo awal harus angka.", "opening_balance");
+  if (!isInt(row.opening_balance)) return ERR("validation", "Saldo awal harus berupa angka.", "opening_balance");
   if (!isDate(row.opening_date)) return ERR("validation", "Tanggal tidak valid.", "opening_date");
   if (row.kind === "credit_card") {
-    if (!(row.credit_limit > 0)) return ERR("validation", "Limit kartu kredit harus diisi.", "credit_limit");
+    if (!(row.credit_limit > 0)) return ERR("validation", "Isi batas kredit.", "credit_limit");
     if (!(row.statement_day >= 1 && row.statement_day <= 31)) return ERR("validation", "Tanggal cetak tagihan tidak valid.", "statement_day");
     if (!(row.due_day >= 1 && row.due_day <= 31)) return ERR("validation", "Tanggal jatuh tempo tidak valid.", "due_day");
   }
   if (row.limit_group != null) {
-    if (!isStr(row.limit_group)) return ERR("validation", "Grup limit harus berupa teks.", "limit_group");
+    if (!isStr(row.limit_group)) return ERR("validation", "Nama grup batas kredit harus berupa teks.", "limit_group");
     const g = row.limit_group.trim();
     if (g.length < 1 || g.length > LIMIT_GROUP_MAX) return ERR("validation", "Grup limit harus 1–" + LIMIT_GROUP_MAX + " karakter.", "limit_group");
   }
@@ -87,10 +87,10 @@ function validateCategory(row, ctx) {
   }
   if (row.parent_id != null) {
     const parent = ctx.level1 ? ctx.level1(row.parent_id) : null;
-    if (!parent) return ERR("validation", "Induk kategori tidak valid.", "parent_id");
+    if (!parent) return ERR("validation", "Kategori induk tidak valid.", "parent_id");
     if (parent.kind !== row.kind) return ERR("validation", "Induk kategori berbeda jenis.", "parent_id");
-    if (parent.parent_id) return ERR("validation", "Induk harus kategori level 1.", "parent_id");
-    if (ctx.categoryHasChildren && ctx.categoryHasChildren(row.id)) return ERR("validation", "Kategori dengan subkategori tidak bisa punya induk.", "parent_id");
+    if (parent.parent_id) return ERR("validation", "Pilih kategori utama sebagai induk.", "parent_id");
+    if (ctx.categoryHasChildren && ctx.categoryHasChildren(row.id)) return ERR("validation", "Kategori yang memiliki subkategori tidak bisa dijadikan subkategori.", "parent_id");
   }
   return { ok: true };
 }
@@ -111,15 +111,15 @@ function validateTx(row, ctx) {
   const e = checkLen(row.note || "", NOTE_MAX, "note", "Catatan"); if (e) return e;
 
   if (row.kind === "expense" || row.kind === "income") {
-    if (!row.category_id) return ERR("validation", "Kategori harus diisi.", "category_id");
-    if (row.to_account_id != null) return ERR("validation", "Transaksi ini tidak boleh punya akun tujuan.", "to_account_id");
+    if (!row.category_id) return ERR("validation", "Pilih kategori.", "category_id");
+    if (row.to_account_id != null) return ERR("validation", "Transaksi ini tidak boleh memiliki dompet tujuan.", "to_account_id");
   } else if (row.kind === "transfer") {
-    if (!row.to_account_id) return ERR("validation", "Akun tujuan harus diisi.", "to_account_id");
-    if (row.to_account_id === row.account_id) return ERR("validation", "Akun tujuan harus berbeda.", "to_account_id");
+    if (!row.to_account_id) return ERR("validation", "Pilih dompet tujuan.", "to_account_id");
+    if (row.to_account_id === row.account_id) return ERR("validation", "Dompet tujuan harus berbeda dari dompet asal.", "to_account_id");
     if (!(row.to_amount > 0)) return ERR("validation", "Nominal tujuan harus lebih dari 0.", "to_amount");
     if (row.category_id != null) return ERR("validation", "Transfer tidak boleh punya kategori.", "category_id");
   } else { // adjustment
-    if (row.category_id != null || row.to_account_id != null) return ERR("validation", "Penyesuaian tidak boleh punya kategori/akun tujuan.", "category_id");
+    if (row.category_id != null || row.to_account_id != null) return ERR("validation", "Penyesuaian saldo tidak boleh memiliki kategori atau dompet tujuan.", "category_id");
   }
   if (row.member_id && ctx.isLiveMember && !ctx.isLiveMember(row.member_id)) return ERR("validation", "Anggota tidak valid.", "member_id");
   if (row.tag_ids != null) {
@@ -133,7 +133,7 @@ function validateTx(row, ctx) {
 function validateBudget(row, ctx) {
   if (!isStr(row.category_id)) return ERR("validation", "Kategori harus diisi.", "category_id");
   if (!isMonth(row.month)) return ERR("validation", "Bulan tidak valid.", "month");
-  if (!isInt(row.amount) || row.amount < 0) return ERR("validation", "Anggaran harus >= 0.", "amount");
+  if (!isInt(row.amount) || row.amount < 0) return ERR("validation", "Anggaran harus berupa bilangan bulat, minimal 0.", "amount");
   const expected = "bud:" + row.category_id + ":" + row.month;
   if (row.id !== expected) return ERR("validation", "ID anggaran tidak valid.", "id");
   return { ok: true };
@@ -149,20 +149,20 @@ function validateRecurring(row) {
   if (!freqs.includes(row.freq)) return ERR("validation", "Frekuensi tidak valid.", "freq");
   if (!isDate(row.start_date)) return ERR("validation", "Tanggal mulai tidak valid.", "start_date");
   if ((row.freq === "monthly" || row.freq === "yearly") && !(row.day_of_month >= 1 && row.day_of_month <= 31)) {
-    return ERR("validation", "Tanggal bulanan harus diisi.", "day_of_month");
+    return ERR("validation", "Pilih tanggal untuk pengulangan bulanan.", "day_of_month");
   }
-  if (row.freq === "weekly" && !(row.weekday >= 1 && row.weekday <= 7)) return ERR("validation", "Hari mingguan harus diisi.", "weekday");
-  if (row.freq === "yearly" && !(row.month_of_year >= 1 && row.month_of_year <= 12)) return ERR("validation", "Bulan tahunan harus diisi.", "month_of_year");
+  if (row.freq === "weekly" && !(row.weekday >= 1 && row.weekday <= 7)) return ERR("validation", "Pilih hari untuk pengulangan mingguan.", "weekday");
+  if (row.freq === "yearly" && !(row.month_of_year >= 1 && row.month_of_year <= 12)) return ERR("validation", "Pilih bulan untuk pengulangan tahunan.", "month_of_year");
   if (row.kind === "transfer" && !row.to_account_id) return ERR("validation", "Akun tujuan harus diisi.", "to_account_id");
   if (row.kind !== "transfer" && !row.category_id) return ERR("validation", "Kategori harus diisi.", "category_id");
   return { ok: true };
 }
 
 function validateLoan(row, ctx) {
-  if (row.direction !== "payable" && row.direction !== "receivable") return ERR("validation", "Arah pinjaman tidak valid.", "direction");
-  if (!isStr(row.counterparty) || row.counterparty.length === 0) return ERR("validation", "Pihak harus diisi.", "counterparty");
+  if (row.direction !== "payable" && row.direction !== "receivable") return ERR("validation", "Jenis pinjaman harus utang atau piutang.", "direction");
+  if (!isStr(row.counterparty) || row.counterparty.length === 0) return ERR("validation", "Isi nama pemberi atau penerima pinjaman.", "counterparty");
   const e = checkLen(row.counterparty, PARTY_MAX, "counterparty", "Pihak"); if (e) return e;
-  if (!(row.principal > 0)) return ERR("validation", "Pokok harus lebih dari 0.", "principal");
+  if (!(row.principal > 0)) return ERR("validation", "Pokok pinjaman harus lebih dari 0.", "principal");
   if (!["annuity", "flat", "none"].includes(row.method)) return ERR("validation", "Metode tidak valid.", "method");
   if (row.term_months == null && row.instalment == null) return ERR("validation", "Isi tenor atau cicilan.", "term_months");
   if (!(row.due_day >= 1 && row.due_day <= 31)) return ERR("validation", "Tanggal jatuh tempo tidak valid.", "due_day");
@@ -196,9 +196,9 @@ function validateLedger(row) {
 }
 
 function validateCardStatement(row) {
-  if (!isStr(row.account_id)) return ERR("validation", "Akun harus diisi.", "account_id");
+  if (!isStr(row.account_id)) return ERR("validation", "Pilih dompet.", "account_id");
   if (!isDate(row.period_end)) return ERR("validation", "Tanggal cetak tidak valid.", "period_end");
-  if (!(row.amount >= 0)) return ERR("validation", "Nominal harus >= 0.", "amount");
+  if (!(row.amount >= 0)) return ERR("validation", "Nominal harus 0 atau lebih.", "amount");
   if (!isDate(row.due_date)) return ERR("validation", "Tanggal jatuh tempo tidak valid.", "due_date");
   return { ok: true };
 }

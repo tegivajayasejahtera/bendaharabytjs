@@ -34,7 +34,7 @@
   );
 
   const roleOptions = $derived([
-    { value: 'manager', label: t('Manager — catat transaksi, kelola dompet & laporan', 'Manager — record transactions, manage wallets & reports') },
+    { value: 'manager', label: t('Manager — mencatat transaksi serta mengelola dompet dan laporan', 'Manager — record transactions, manage wallets & reports') },
     { value: 'admin', label: t('Admin — hanya mencatat transaksi', 'Admin — record transactions only') }
   ]);
 
@@ -60,7 +60,7 @@
       created = inv;
       toast(t('Kode undangan dibuat.', 'Invite code created.'), { tone: 'success' });
     } catch (e) {
-      inviteError = errorText(e, t('Kode undangan tidak dapat dibuat.', 'Invite code could not be created.'));
+      inviteError = errorText(e, t('Gagal membuat kode undangan.', 'Invite code could not be created.'));
     } finally {
       creatingInvite = false;
     }
@@ -75,7 +75,7 @@
       if (created?.id === inv.id) created = null;
       toast(t('Kode undangan dicabut.', 'Invite code revoked.'), { tone: 'success' });
     } catch (e) {
-      toast(errorText(e, t('Kode undangan tidak dapat dicabut.', 'Invite code could not be revoked.')), { tone: 'error' });
+      toast(errorText(e, t('Gagal mencabut kode undangan.', 'Invite code could not be revoked.')), { tone: 'error' });
     } finally {
       busyInviteId = '';
     }
@@ -83,7 +83,7 @@
 
   async function copyCode(code: string) {
     const ok = await copyText(code);
-    toast(ok ? t('Kode undangan disalin.', 'Invite code copied.') : t('Tidak dapat menyalin otomatis. Salin manual ya.', 'Could not copy automatically. Please copy it manually.'), { tone: ok ? 'success' : 'warning' });
+    toast(ok ? t('Kode undangan disalin.', 'Invite code copied.') : t('Gagal menyalin kode undangan. Salin kode secara manual.', 'Could not copy automatically. Please copy it manually.'), { tone: ok ? 'success' : 'warning' });
   }
 
   // ----------------------------------------------------------- members
@@ -106,7 +106,7 @@
       onmembers(members.filter((m) => m.id !== target.id));
       toast(t(target.display_name + ' dikeluarkan dari ruang.', target.display_name + ' was removed from the space.'), { tone: 'success' });
     } catch (e) {
-      toast(errorText(e, t('Anggota tidak dapat dikeluarkan.', 'Member could not be removed.')), { tone: 'error' });
+      toast(errorText(e, t('Gagal mengeluarkan anggota.', 'Member could not be removed.')), { tone: 'error' });
     } finally {
       busyRemoveId = '';
     }
@@ -145,7 +145,7 @@
               size="sm"
               icon="trash"
               class="v3-icon-btn"
-              aria-label={t('Keluarkan ' + m.display_name, 'Remove ' + m.display_name)}
+              aria-label={t('Keluarkan ' + m.display_name + ' dari ruang', 'Remove ' + m.display_name)}
               loading={busyRemoveId === m.id}
               disabled={!!busyRemoveId}
               onclick={() => askRemove(m)}
@@ -171,9 +171,9 @@
     </div>
     <p class="v3-hint">
       {#if space.mode === 'couple'}
-        {t('Buat kode 6 digit lalu bagikan ke pasanganmu. Dia bisa bergabung lewat menu “Gabung dengan kode” di halaman ini.', 'Create a 6-digit code and share it with your partner. They can join via the “Join with a code” menu on this page.')}
+        {t('Buat kode 6 digit. Bagikan kode ke pasanganmu. Pasanganmu bisa bergabung lewat “Gabung dengan kode” di halaman ini.', 'Create a 6-digit code and share it with your partner. They can join via the “Join with a code” menu on this page.')}
       {:else}
-        {t('Buat kode 6 digit lalu bagikan ke anggota baru. Kode berlaku 24 jam dan hanya bisa dipakai sekali.', 'Create a 6-digit code and share it with a new member. The code is valid for 24 hours and can only be used once.')}
+        {t('Buat kode 6 digit. Bagikan kode ke anggota baru. Kode berlaku selama 24 jam dan bisa dipakai 1 kali.', 'Create a 6-digit code and share it with a new member. The code is valid for 24 hours and can only be used once.')}
       {/if}
     </p>
 
@@ -218,7 +218,7 @@
               <div class="v3-row" style="flex-wrap:nowrap">
                 {#if expired}<Badge tone="neutral">{t('Kedaluwarsa', 'Expired')}</Badge>{/if}
                 <Button variant="ghost" size="sm" icon="copy" class="v3-icon-btn" aria-label={t('Salin kode ' + v.code, 'Copy code ' + v.code)} disabled={expired} onclick={() => copyCode(v.code)} />
-                <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Cabut kode ' + v.code, 'Revoke code ' + v.code)} loading={busyInviteId === v.id} disabled={!!busyInviteId} onclick={() => revoke(v)} />
+                <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Cabut kode undangan ' + v.code, 'Revoke code ' + v.code)} loading={busyInviteId === v.id} disabled={!!busyInviteId} onclick={() => revoke(v)} />
               </div>
             </li>
           {/each}
@@ -231,8 +231,8 @@
 <ConfirmDialog
   bind:open={confirmRemove}
   title={t('Keluarkan anggota?', 'Remove member?')}
-  message={removing ? t(removing.display_name + ' akan dikeluarkan dari ruang ini dan tidak bisa mengakses datanya lagi.', removing.display_name + ' will be removed from this space and lose access to its data.') : ''}
-  confirmLabel={t('Keluarkan', 'Remove')}
+  message={removing ? t('Bendahara akan mengeluarkan ' + removing.display_name + ' dari ruang ini. Anggota itu tidak bisa lagi mengakses data ruang ini.', removing.display_name + ' will be removed from this space and lose access to its data.') : ''}
+  confirmLabel={t('Keluarkan anggota', 'Remove')}
   danger
   onconfirm={doRemove}
   oncancel={() => (removing = null)}

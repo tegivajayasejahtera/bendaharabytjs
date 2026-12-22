@@ -133,8 +133,8 @@
       <IconButton icon="close" label={t('Tutup', 'Close')} onclick={() => (open = false)} />
       <span class="rv__n bd-num">{Math.min(index, receipts.length - 1) + 1} / {receipts.length}</span>
       <span class="bd-spacer"></span>
-      {#if src}<a class="bd-btn bd-btn--ghost bd-btn--icon rv__ico" href={src} download="struk-{cur.id.slice(0, 8)}.{ext}" aria-label={t('Unduh', 'Download')}><Icon name="download" /></a>{/if}
-      {#if editable}<IconButton icon="trash" label={t('Hapus foto', 'Remove photo')} onclick={() => (confirmDel = true)} />{/if}
+      {#if src}<a class="bd-btn bd-btn--ghost bd-btn--icon rv__ico" href={src} download="struk-{cur.id.slice(0, 8)}.{ext}" aria-label={t('Unduh foto struk', 'Download')}><Icon name="download" /></a>{/if}
+      {#if editable}<IconButton icon="trash" label={t('Hapus foto struk', 'Remove photo')} onclick={() => (confirmDel = true)} />{/if}
     </div>
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="rv__stage" onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}>
@@ -147,7 +147,7 @@
     {/if}
   </div>
 {/if}
-<ConfirmDialog bind:open={confirmDel} title={t('Hapus foto struk?', 'Delete receipt photo?')} message={t('Foto ini dihapus dari transaksi.', 'This photo is deleted from the transaction.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+<ConfirmDialog bind:open={confirmDel} title={t('Hapus foto struk?', 'Delete receipt photo?')} message={t('Bendahara akan menghapus foto ini dari transaksi.', 'This photo is deleted from the transaction.')} confirmLabel={t('Hapus foto struk', 'Delete')} danger onconfirm={del} />
 
 <style>
   .rv {

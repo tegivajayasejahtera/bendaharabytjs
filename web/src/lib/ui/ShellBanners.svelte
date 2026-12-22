@@ -29,6 +29,6 @@
   </Alert>
 {:else if !ui.online && !hidden}
   <Alert tone="info" class="bd-banner" onclose={hide}>
-    {t('Tidak ada koneksi. Catatan disimpan di perangkat dan dikirim saat online.', 'No connection. Records are saved on this device and sent when you are back online.')}
+    {t('Tidak ada koneksi. Bendahara menyimpan catatan di perangkat ini dan mengirimnya saat koneksi kembali.', 'No connection. Records are saved on this device and sent when you are back online.')}
   </Alert>
 {/if}

@@ -64,14 +64,14 @@
   const cur = $derived(account?.currency ?? 'IDR');
 </script>
 
-<BackHeader title={account?.name ?? t('Akun', 'Account')} back="/akun">
+<BackHeader title={account?.name ?? t('Dompet', 'Account')} back="/akun">
   {#snippet actions()}
-    {#if account}<IconButton icon="edit" label={t('Ubah akun', 'Edit account')} onclick={() => (editOpen = true)} />{/if}
+    {#if account}<IconButton icon="edit" label={t('Ubah dompet', 'Edit account')} onclick={() => (editOpen = true)} />{/if}
   {/snippet}
 </BackHeader>
 
 {#if !account}
-  <EmptyState icon="wallet" title={t('Akun tidak ditemukan', 'Account not found')} body={t('Akun ini mungkin sudah dihapus.', 'This account may have been deleted.')} actionLabel={t('Ke daftar akun', 'Go to account list')} href={base + '/akun'} />
+  <EmptyState icon="wallet" title={t('Dompet tidak ditemukan', 'Account not found')} body={t('Dompet ini mungkin sudah dihapus.', 'This account may have been deleted.')} actionLabel={t('Ke daftar dompet', 'Go to account list')} href={base + '/akun'} />
 {:else}
   <PullToRefresh onrefresh={() => sync.runNow()}>
     <div class="bd-page">
@@ -93,7 +93,7 @@
         <div class="bd-stat"><span class="bd-stat__label">{t('Keluar', 'Out')}</span><span class="bd-amount" style="font-weight:600">{formatMoney(totals.out, cur)}</span></div>
       </div>
       {#if !groups.length}
-        <EmptyState icon="receipt" title={t('Belum ada catatan bulan ini', 'No entries this month')} body={t('Transaksi pada akun ini akan muncul di sini beserta saldo berjalannya.', 'Transactions on this account will appear here with their running balance.')} actionLabel={t('Catat transaksi', 'Record transaction')} onaction={() => ui.openAdd({ fromAccountId: id })} />
+        <EmptyState icon="receipt" title={t('Belum ada catatan bulan ini', 'No entries this month')} body={t('Di sini, Bendahara menampilkan transaksi dompet ini dan saldo setelah tiap transaksi.', 'Transactions on this account will appear here with their running balance.')} actionLabel={t('Catat transaksi', 'Record transaction')} onaction={() => ui.openAdd({ fromAccountId: id })} />
       {:else}
         <div class="bd-card" data-testid="statement-list">
           {#each groups as g (g.date)}

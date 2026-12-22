@@ -53,9 +53,9 @@
       const a = parseMinorText(r.amount, 'IDR');
       if (!r.name.trim()) rowErr[r.key] = t('Nama wajib diisi.', 'Name is required.');
       else if (!a || a <= 0) rowErr[r.key] = t('Nominal harus lebih dari 0.', 'Amount must be greater than 0.');
-      else if (!r.account) rowErr[r.key] = t('Pilih akun.', 'Choose an account.');
+      else if (!r.account) rowErr[r.key] = t('Pilih dompet.', 'Choose an account.');
       else if (!r.category) rowErr[r.key] = t('Pilih kategori.', 'Choose a category.');
-      else if (r.freq === 'monthly' && !(Number(r.day) >= 1 && Number(r.day) <= 31)) rowErr[r.key] = t('Tanggal 1–31.', 'Date must be 1–31.');
+      else if (r.freq === 'monthly' && !(Number(r.day) >= 1 && Number(r.day) <= 31)) rowErr[r.key] = t('Pilih tanggal dari 1 sampai 31.', 'Date must be 1–31.');
     }
     return Object.keys(rowErr).length ? t('Periksa baris yang ditandai.', 'Check the highlighted rows.') : null;
   }
@@ -89,7 +89,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Opsional. Catat tagihan dan pemasukan yang berulang, nanti muncul sebagai daftar yang tinggal dibayar.', 'Optional. Record recurring bills and income; they will appear as a list ready to pay.')}</p>
+  <p class="bd-muted">{t('Opsional. Tambahkan tagihan dan pemasukan rutin. Bendahara menampilkan daftarnya untuk dibayar atau dicatat.', 'Optional. Record recurring bills and income; they will appear as a list ready to pay.')}</p>
   {#if existing.length}
     <div class="bd-card">
       {#each existing as r (r.id)}
@@ -101,22 +101,22 @@
     {#each QUICK as q (q.label)}<button type="button" class="bd-chip" onclick={() => data!.rows.push(blank(q.label, q.kind, q.cat))}>+ {q.label}</button>{/each}
   </div>
   {#each data.rows as r, i (r.key)}
-    <RowCard title={t('Rutin ' + (existing.length + i + 1), 'Recurring ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
+    <RowCard title={t('Transaksi rutin ' + (existing.length + i + 1), 'Recurring ' + (existing.length + i + 1))} onremove={() => (data!.rows = data!.rows.filter((x) => x.key !== r.key))}>
       <Input label={t('Nama', 'Name')} bind:value={r.name} error={rowErr[r.key]} placeholder={t('Contoh: Listrik PLN', 'Example: PLN electricity')} />
       <div class="bd-grid-2">
         <Select label={t('Jenis', 'Type')} bind:value={r.kind} options={[{ value: 'expense', label: t('Pengeluaran', 'Expense') }, { value: 'income', label: t('Pemasukan', 'Income') }]} onchange={() => (r.category = catOptions(r.kind)[0]?.value ?? '')} />
         <MoneyInput label={t('Nominal', 'Amount')} bind:value={r.amount} />
       </div>
-      <Select label={t('Akun', 'Account')} bind:value={r.account} options={accountOptions} />
+      <Select label={t('Dompet', 'Account')} bind:value={r.account} options={accountOptions} />
       <Select label={t('Kategori', 'Category')} bind:value={r.category} options={catOptions(r.kind)} />
       <Select label={t('Frekuensi', 'Frequency')} bind:value={r.freq} options={(['daily', 'weekly', 'monthly', 'yearly'] as RecurringFreq[]).map((f) => ({ value: f, label: t(FREQ_LABEL[f], FREQ_EN[f] ?? FREQ_LABEL[f]) }))} />
       {#if r.freq === 'monthly'}<Select label={t('Setiap tanggal', 'On day')} bind:value={r.day} options={dayOptions()} />{/if}
-      {#if r.freq === 'weekly'}<Select label={t('Setiap hari', 'On weekday')} bind:value={r.weekday} options={weekdayOptions} />{/if}
+      {#if r.freq === 'weekly'}<Select label={t('Hari dalam minggu', 'On weekday')} bind:value={r.weekday} options={weekdayOptions} />{/if}
       {#if r.freq === 'yearly'}
         <div class="bd-grid-2"><Select label={t('Bulan', 'Month')} bind:value={r.month} options={monthOptions} /><Select label={t('Tanggal', 'Day')} bind:value={r.day} options={dayOptions()} /></div>
       {/if}
     </RowCard>
   {/each}
   {#if error}<div class="bd-error" role="alert">{error}</div>{/if}
-  <Button variant="secondary" icon="plus" onclick={() => data!.rows.push(blank())}>{t('Tambah tagihan', 'Add bill')}</Button>
+  <Button variant="secondary" icon="plus" onclick={() => data!.rows.push(blank())}>{t('Tambah transaksi rutin', 'Add bill')}</Button>
 </div>

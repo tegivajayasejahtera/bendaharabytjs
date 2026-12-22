@@ -116,7 +116,7 @@
 </script>
 
 {#if ticks.length}
-  <div class="bd-ticker" role="region" aria-label={t('Ticker pasar', 'Market ticker')}>
+  <div class="bd-ticker" role="region" aria-label={t('Ringkasan harga pasar', 'Market ticker')}>
     <span class="bd-ticker__label">{t('Pasar', 'Markets')}</span>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (scrollable region needs keyboard access; axe scrollable-region-focusable) -->
     <div class="bd-ticker__track" tabindex="0" role="group" aria-label={t('Daftar harga pasar', 'Market prices')}>

@@ -152,10 +152,10 @@
   const errors = $derived({
     name: submitted && !name.trim() ? t('Nama wajib diisi.', 'Name is required.') : '',
     amount: submitted && amount <= 0 ? t('Nominal harus lebih dari 0.', 'Amount must be greater than 0.') : '',
-    account: submitted && !account ? t('Pilih akun.', 'Choose an account.') : '',
-    to: submitted && kind === 'transfer' && (!toAccount || toAccount === account) ? t('Pilih akun tujuan yang berbeda.', 'Choose a different destination account.') : '',
+    account: submitted && !account ? t('Pilih dompet.', 'Choose an account.') : '',
+    to: submitted && kind === 'transfer' && (!toAccount || toAccount === account) ? t('Pilih dompet tujuan yang berbeda dari dompet sumber.', 'Choose a different destination account.') : '',
     cat: submitted && kind !== 'transfer' && !category ? t('Pilih kategori.', 'Choose a category.') : '',
-    end: submitted && end && end < start ? t('Tanggal berakhir harus setelah mulai.', 'End date must be after the start date.') : ''
+    end: submitted && end && end < start ? t('Tanggal berakhir tidak boleh lebih awal dari tanggal mulai.', 'End date must be after the start date.') : ''
   });
   const invalid = $derived(Object.values(errors).some(Boolean));
 
@@ -201,9 +201,9 @@
       {#each kinds as k (k.id)}<button type="button" class="bd-chip" aria-pressed={kind === k.id} onclick={() => (kind = k.id)}>{k.label}</button>{/each}
     </div>
     <AmountField bind:value={amount} label={t('Nominal', 'Amount')} currency={cur} error={errors.amount} />
-    <Select bind:value={account} label={kind === 'income' ? t('Masuk ke akun', 'Into account') : t('Dari akun', 'From account')} error={errors.account} options={accounts.map((a) => ({ value: a.id, label: a.name }))} />
+    <Select bind:value={account} label={kind === 'income' ? t('Dompet penerima', 'Into account') : t('Dompet sumber', 'From account')} error={errors.account} options={accounts.map((a) => ({ value: a.id, label: a.name }))} />
     {#if kind === 'transfer'}
-      <Select bind:value={toAccount} label={t('Ke akun', 'To account')} placeholder={t('Pilih akun', 'Choose account')} error={errors.to} options={accounts.filter((a) => a.id !== account).map((a) => ({ value: a.id, label: a.name }))} />
+      <Select bind:value={toAccount} label={t('Dompet tujuan', 'To account')} placeholder={t('Pilih dompet', 'Choose account')} error={errors.to} options={accounts.filter((a) => a.id !== account).map((a) => ({ value: a.id, label: a.name }))} />
     {:else}
       <Select bind:value={category} label={t('Kategori', 'Category')} placeholder={t('Pilih kategori', 'Choose category')} error={errors.cat} options={cats} />
     {/if}
@@ -218,18 +218,18 @@
     {#if freq === 'monthly' || freq === 'yearly'}
       <Select bind:value={dom} label={t('Tanggal', 'Date')} help={t('Tanggal 31 berarti akhir bulan.', 'Day 31 means the end of the month.')} options={Array.from({ length: 31 }, (_, i) => ({ value: i + 1, label: i === 30 ? t('31 (akhir bulan)', '31 (end of month)') : String(i + 1) }))} />
     {/if}
-    <Input type="date" bind:value={start} label={t('Mulai', 'Start')} />
-    <Input type="date" bind:value={end} label={t('Berakhir (opsional)', 'End (optional)')} error={errors.end} />
-    <Input type="number" inputmode="numeric" bind:value={remind} label={t('Ingatkan (hari sebelumnya)', 'Remind (days before)')} min={0} max={30} />
-    <Switch bind:checked={active} label={t('Aktif', 'Active')} help={t('Jadwal nonaktif tidak muncul di daftar tagihan.', 'Inactive schedules do not appear in the bill list.')} />
+    <Input type="date" bind:value={start} label={t('Tanggal mulai', 'Start')} />
+    <Input type="date" bind:value={end} label={t('Tanggal berakhir (opsional)', 'End (optional)')} error={errors.end} />
+    <Input type="number" inputmode="numeric" bind:value={remind} label={t('Pengingat (hari sebelum jatuh tempo)', 'Remind (days before)')} min={0} max={30} />
+    <Switch bind:checked={active} label={t('Aktif', 'Active')} help={t('Jadwal nonaktif tidak masuk daftar tagihan yang perlu dibayar.', 'Inactive schedules do not appear in the bill list.')} />
   </div>
   {#snippet footer()}
-    {#if ruleId}<Button variant="danger" onclick={() => (confirmDel = true)}>{t('Hapus', 'Delete')}</Button>{/if}
+    {#if ruleId}<Button variant="danger" onclick={() => (confirmDel = true)}>{t('Hapus tagihan', 'Delete')}</Button>{/if}
     <span class="bd-spacer"></span>
     <Button variant="primary" loading={busy} disabled={submitted && invalid} onclick={save}>{t('Simpan', 'Save')}</Button>
   {/snippet}
 </Sheet>
-<ConfirmDialog bind:open={confirmDel} title={t('Hapus tagihan?', 'Delete bill?')} message={t('Jadwal ' + name + ' dihapus. Catatan yang sudah dibuat tetap ada.', 'Schedule for ' + name + ' will be deleted. Records already created stay.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+<ConfirmDialog bind:open={confirmDel} title={t('Hapus tagihan?', 'Delete bill?')} message={t('Bendahara akan menghapus jadwal ' + name + '. Catatan yang sudah dibuat tetap ada.', 'Schedule for ' + name + ' will be deleted. Records already created stay.')} confirmLabel={t('Hapus tagihan', 'Delete')} danger onconfirm={del} />
 
 <style>
   .rf {

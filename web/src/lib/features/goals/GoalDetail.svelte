@@ -48,7 +48,7 @@
 </script>
 
 {#if !goal || !p}
-  <EmptyState icon="target" title={t('Tujuan tidak ditemukan', 'Goal not found')} body={t('Tujuan ini mungkin sudah dihapus.', 'This goal may have been deleted.')} actionLabel={t('Ke daftar tujuan', 'Go to goal list')} href="{base}/tujuan" />
+  <EmptyState icon="target" title={t('Target tidak ditemukan', 'Goal not found')} body={t('Target ini mungkin sudah dihapus.', 'This goal may have been deleted.')} actionLabel={t('Ke daftar target', 'Go to goal list')} href="{base}/tujuan" />
 {:else}
   <div class="bd-page">
     <section class="gd__hero">
@@ -73,9 +73,9 @@
         <div><dt>{t('Sisa', 'Remaining')}</dt><dd class="bd-num">{formatMoney(Math.max(0, goal.target_amount - p.current), 'IDR')}</dd></div>
         <div><dt>{t('Tanggal target', 'Target date')}</dt><dd>{goal.target_date ? formatDate(goal.target_date) : t('Tanpa batas waktu', 'No deadline')}</dd></div>
         <div><dt>{t('Perlu per bulan', 'Needed per month')}</dt><dd class="bd-num">{p.neededPerMonth != null ? formatMoney(p.neededPerMonth, 'IDR') : '-'}</dd></div>
-        <div><dt>{t('Perkiraan tercapai', 'Projected reach')}</dt><dd>{p.reached ? t('Sudah tercapai', 'Already reached') : p.projectedDate ? formatMonth(p.projectedDate.slice(0, 7)) : t('Belum ada perkiraan', 'No projection yet')}</dd></div>
-        <div><dt>{t('Laju menabung', 'Saving rate')}</dt><dd class="bd-num">{p.rate && p.rate > 0 ? formatMoney(Math.round(p.rate), 'IDR') + t('/bln', '/mo') : '-'}</dd></div>
-        <div><dt>{t('Akun', 'Account')}</dt><dd>{ledger.account(goal.account_id)?.name ?? t('Tanpa akun', 'No account')}</dd></div>
+        <div><dt>{t('Perkiraan bulan tercapai', 'Projected reach')}</dt><dd>{p.reached ? t('Sudah tercapai', 'Already reached') : p.projectedDate ? formatMonth(p.projectedDate.slice(0, 7)) : t('Belum ada perkiraan', 'No projection yet')}</dd></div>
+        <div><dt>{t('Rata-rata tabungan bulanan', 'Saving rate')}</dt><dd class="bd-num">{p.rate && p.rate > 0 ? formatMoney(Math.round(p.rate), 'IDR') + t(' per bulan', '/mo') : '-'}</dd></div>
+        <div><dt>{t('Dompet', 'Account')}</dt><dd>{ledger.account(goal.account_id)?.name ?? t('Tanpa dompet', 'No account')}</dd></div>
       </dl>
     </section>
 
@@ -86,7 +86,7 @@
           height={170} format={formatCompact} labelEvery={Math.ceil(proj.months.length / 6)}
           xLabels={proj.months.map((m) => monthShort(Number(m.slice(5, 7))))} xTitles={proj.months.map((m) => formatMonth(m))}
           ref={{ value: goal.target_amount, colour: 'var(--color-success)', label: t('Target', 'Target') }}
-          ariaLabel={t('Proyeksi ' + goal.name + ': sekarang ', 'Projection for ' + goal.name + ': now ') + formatCompact(p.current) + t(' dari target ', ' of target ') + formatCompact(goal.target_amount)}
+          ariaLabel={t('Perkiraan untuk ' + goal.name + ': terkumpul ', 'Projection for ' + goal.name + ': now ') + formatCompact(p.current) + t(' dari target ', ' of target ') + formatCompact(goal.target_amount)}
           series={[
             { id: 'proj', name: t('Proyeksi', 'Projection'), values: proj.projection, colour: 'var(--color-border-strong)', dashed: true, width: 2 },
             { id: 'act', name: t('Terkumpul', 'Saved'), values: proj.actual, colour: 'var(--color-accent)', area: true }

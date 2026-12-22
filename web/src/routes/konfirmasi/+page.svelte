@@ -68,7 +68,7 @@
       toast(t('Ditandai sudah dilihat.', 'Marked as seen.'), { tone: 'success' });
     } catch (e) {
       items = [...items, it].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      toast(errorText(e, t('Gagal menandai transaksi.', 'Failed to mark the transaction.')), { tone: 'error' });
+      toast(errorText(e, t('Gagal menandai transaksi sebagai sudah dilihat.', 'Failed to mark the transaction.')), { tone: 'error' });
     } finally {
       busyId = '';
       busyAction = '';
@@ -101,7 +101,7 @@
   {#if !loading && !loadError}
     {#if threshold <= 0}
       <Alert tone="warning" title={t('Konfirmasi transaksi besar belum diatur', 'Large transaction confirmation is not set up yet')}>
-        {t('Atur ambang nominal di Ruang & anggota supaya transaksi pasanganmu di atas nominal tertentu muncul di sini untuk kamu konfirmasi.', 'Set the amount threshold in Space & members so your partner\'s transactions above a certain amount appear here for you to confirm.')}
+        {t('Atur batas nominal di Ruang & anggota. Transaksi pasangan di atas batas itu akan muncul di sini untuk dikonfirmasi.', 'Set the amount threshold in Space & members so your partner\'s transactions above a certain amount appear here for you to confirm.')}
       </Alert>
       <div class="v3-actions">
         <Button variant="primary" icon="settings" href={base + '/ruang'}>{t('Atur di Ruang & anggota', 'Set up in Space & members')}</Button>
@@ -112,7 +112,7 @@
           <Icon name="heart-pulse" />
           <div class="v3-li__body">
             <span class="v3-li__title">{t('Transaksi besar pasanganmu', 'Your partner\'s large transactions')}</span>
-            <p class="v3-hint">{t('Transaksi senilai ', 'Transactions worth ')}<strong>{money(threshold, cur)}</strong>{t(' atau lebih dari pasanganmu muncul di sini. Tandai ', ' or more from your partner appear here. Mark ')}<strong>{t('Sudah kulihat', 'Seen')}</strong>{t(' setelah kamu tahu, atau kirim ', ' once you know, or send ')}<strong>{t('Apresiasi', 'Appreciation')}</strong>.</p>
+            <p class="v3-hint">{t('Transaksi pasangan senilai ', 'Transactions worth ')}<strong>{money(threshold, cur)}</strong>{t(' atau lebih muncul di sini. Setelah melihat transaksi, pilih ', ' or more from your partner appear here. Mark ')}<strong>{t('Sudah kulihat', 'Seen')}</strong>{t(' atau kirim ', ' once you know, or send ')}<strong>{t('Apresiasi', 'Appreciation')}</strong>.</p>
           </div>
         </div>
       </section>
@@ -120,7 +120,7 @@
       {#if items.length === 0}
         <EmptyState
           icon="success"
-          title={t('Semua beres', 'All clear')}
+          title={t('Tidak ada konfirmasi tertunda', 'All clear')}
           body={t('Tidak ada transaksi besar yang menunggu konfirmasimu saat ini.', 'No large transactions are waiting for your confirmation right now.')}
         />
       {:else}

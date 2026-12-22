@@ -32,10 +32,10 @@
     createError = '';
     try {
       const res = await createSpace(mode, clean);
-      toast(t('Ruang dibuat. Membuka ruang baru…', 'Space created. Opening the new space…'), { tone: 'success' });
+      toast(t('Ruang baru sudah dibuat. Membuka ruang…', 'Space created. Opening the new space…'), { tone: 'success' });
       switchSpace(res.space.id);
     } catch (e) {
-      createError = errorText(e, t('Ruang baru tidak dapat dibuat.', 'The new space could not be created.'));
+      createError = errorText(e, t('Gagal membuat ruang baru.', 'The new space could not be created.'));
       creating = false;
     }
   }
@@ -52,17 +52,17 @@
     if (joining) return;
     const clean = code.replace(/\D/g, '');
     if (clean.length !== 6) {
-      joinError = t('Kode undangan harus 6 digit angka.', 'The invite code must be 6 digits.');
+      joinError = t('Masukkan kode undangan 6 digit.', 'The invite code must be 6 digits.');
       return;
     }
     joining = true;
     joinError = '';
     try {
       const res = await joinSpace(clean);
-      toast(res.already_member ? t('Kamu sudah menjadi anggota ruang ini.', 'You are already a member of this space.') : t('Berhasil bergabung.', 'Joined successfully.'), { tone: 'success' });
+      toast(res.already_member ? t('Kamu sudah menjadi anggota ruang ini.', 'You are already a member of this space.') : t('Berhasil bergabung ke ruang.', 'Joined successfully.'), { tone: 'success' });
       switchSpace(res.space.id);
     } catch (e) {
-      joinError = errorText(e, t('Tidak dapat bergabung dengan kode tersebut.', 'Could not join with that code.'));
+      joinError = errorText(e, t('Gagal bergabung ke ruang dengan kode undangan ini.', 'Could not join with that code.'));
       joining = false;
     }
   }
@@ -76,11 +76,11 @@
     <div class="v3-grid--2" role="group" aria-label={t('Mode ruang baru', 'New space mode')}>
       <button type="button" class="v3-opt v3-dirbtn" aria-pressed={mode === 'couple'} onclick={() => { mode = 'couple'; createError = ''; }}>
         <span class="v3-opt__label"><Icon name="heart-pulse" size="sm" /> {t('Pasangan', 'Couple')}</span>
-        <span class="v3-note">{t('Ruang berdua: jadwal, jurnal, info penting, simulasi, keluarga, dan konfirmasi transaksi besar.', 'A space for two: schedules, journal, important info, simulations, family, and large transaction confirmation.')}</span>
+        <span class="v3-note">{t('Ruang untuk 2 orang dengan fitur jadwal, jurnal, info penting, simulasi, keluarga, dan konfirmasi transaksi besar.', 'A space for two: schedules, journal, important info, simulations, family, and large transaction confirmation.')}</span>
       </button>
       <button type="button" class="v3-opt v3-dirbtn" aria-pressed={mode === 'business'} onclick={() => { mode = 'business'; createError = ''; }}>
         <span class="v3-opt__label"><Icon name="briefcase" size="sm" /> {t('Bisnis', 'Business')}</span>
-        <span class="v3-note">{t('Usaha dengan Owner, Manager, dan Admin: persetujuan transaksi, Prive, tim, dan laba-rugi.', 'A business with Owner, Manager, and Admin: transaction approvals, Prive, team, and profit & loss.')}</span>
+        <span class="v3-note">{t('Ruang usaha dengan peran Owner, Manager, dan Admin. Fiturnya mencakup persetujuan transaksi, Prive, tim, serta laba rugi.', 'A business with Owner, Manager, and Admin: transaction approvals, Prive, team, and profit & loss.')}</span>
       </button>
     </div>
 
@@ -109,7 +109,7 @@
 
   <section class="v3-card" aria-label={t('Gabung dengan kode undangan', 'Join with an invite code')}>
     <h2 class="v3-sectitle">{t('Gabung dengan kode', 'Join with a code')}</h2>
-    <p class="v3-hint">{t('Punya kode undangan 6 digit dari pasangan atau Owner? Masukkan di sini untuk bergabung ke ruang mereka.', 'Have a 6-digit invite code from your partner or an Owner? Enter it here to join their space.')}</p>
+    <p class="v3-hint">{t('Masukkan kode undangan 6 digit dari pasangan atau Owner untuk bergabung ke ruang mereka.', 'Have a 6-digit invite code from your partner or an Owner? Enter it here to join their space.')}</p>
 
     {#if joinError}
       <div class="bd-alert bd-alert--error" role="alert">
@@ -133,7 +133,7 @@
           oninput={onCodeInput}
           style="letter-spacing:.28em;font-size:var(--text-h5-size)"
         />
-        <span class="v3-note">{t('Kode undangan berlaku 24 jam dan hanya bisa dipakai sekali.', 'Invite codes are valid for 24 hours and can only be used once.')}</span>
+        <span class="v3-note">{t('Kode berlaku selama 24 jam dan hanya bisa dipakai 1 kali.', 'Invite codes are valid for 24 hours and can only be used once.')}</span>
       </div>
       <div class="v3-actions">
         <Button variant="secondary" icon="user" loading={joining} disabled={joining || code.length !== 6} onclick={join}>{t('Gabung ke ruang', 'Join space')}</Button>

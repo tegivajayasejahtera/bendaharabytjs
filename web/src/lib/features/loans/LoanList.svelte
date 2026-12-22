@@ -43,10 +43,10 @@
                 <span class="ll__name"><span class="bd-item__title">{l.counterparty}</span>{#if i.closed}<Badge tone="success">{t('Lunas', 'Paid off')}</Badge>{:else if i.next}<Badge tone={tone(i.next.status)}>{label(i.next.status)}</Badge>{/if}</span>
                 <strong class="bd-num">{formatMoney(i.remaining, 'IDR')}</strong>
               </span>
-              <Meter value={i.ratio} max={1} status={i.closed ? 'ok' : 'accent'} label={t('Sudah terbayar ' + Math.round(i.ratio * 100) + ' persen', Math.round(i.ratio * 100) + '% paid off')} />
+              <Meter value={i.ratio} max={1} status={i.closed ? 'ok' : 'accent'} label={t(Math.round(i.ratio * 100) + ' persen sudah terbayar', Math.round(i.ratio * 100) + '% paid off')} />
               <span class="ll__top">
                 <span class="bd-item__sub bd-num">
-                  {#if i.closed}{t('Lunas', 'Paid off')}{:else if i.next}{t('Cicilan berikut', 'Next instalment')} {formatDate(i.next.dueDate, { short: true })} · {formatMoney(i.next.instalment, 'IDR')}{:else}{t('Tanpa jadwal', 'No schedule')}{/if}
+                  {#if i.closed}{t('Lunas', 'Paid off')}{:else if i.next}{t('Cicilan berikutnya:', 'Next instalment')} {formatDate(i.next.dueDate, { short: true })} · {formatMoney(i.next.instalment, 'IDR')}{:else}{t('Tanpa jadwal', 'No schedule')}{/if}
                 </span>
                 {#if i.closed}<Badge tone="success">{t('Lunas', 'Paid off')}</Badge>{:else if i.next}<Badge tone={tone(i.next.status)}>{label(i.next.status)}</Badge>{/if}
               </span>
@@ -63,7 +63,7 @@
   <EmptyState icon="hand-coins" title={t('Tidak ada hutang atau piutang', 'No debts or receivables')} body={t('Catat pinjaman supaya cicilan muncul tepat waktu.', 'Record loans so instalments show up on time.')} actionLabel={t('Tambah pinjaman', 'Add loan')} onaction={() => (formOpen = true)} />
 {:else}
   <div class="bd-page">
-    {@render group(t('Hutang', 'Debts'), payable)}
+    {@render group(t('Utang', 'Debts'), payable)}
     {@render group(t('Piutang', 'Receivables'), receivable)}
     <Button icon="plus" onclick={() => (formOpen = true)}>{t('Tambah pinjaman', 'Add loan')}</Button>
   </div>

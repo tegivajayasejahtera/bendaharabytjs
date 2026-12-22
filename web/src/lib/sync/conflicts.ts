@@ -45,7 +45,7 @@ export async function logSyncConflicts(count: number): Promise<void> {
     entity: 'activities',
     data: {
       kind: 'conflict', action: 'mixed',
-      summary: count > 1 ? `Konflik sinkron: ${count} perubahan perlu dicek` : 'Konflik sinkron: 1 perubahan perlu dicek',
+      summary: `Konflik sinkronisasi: ${count} perubahan perlu ditinjau`,
       detail: { conflict: { count } },
       count
     }

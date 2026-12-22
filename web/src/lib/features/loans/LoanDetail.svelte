@@ -42,7 +42,7 @@
 {:else}
   <div class="bd-page">
     <section class="ld__hero">
-      <span class="bd-caption">{loan.counterparty} · {payable ? t('Sisa hutang', 'Remaining debt') : t('Sisa piutang', 'Remaining receivable')}</span>
+      <span class="bd-caption">{loan.counterparty} · {payable ? t('Sisa utang', 'Remaining debt') : t('Sisa piutang', 'Remaining receivable')}</span>
       <CountUp class="bd-hero-num" value={remaining} format={(n) => formatMoney(n, 'IDR')} />
       <Meter value={paid} max={1} status={remaining === 0 ? 'ok' : 'accent'} label={t('Sudah terbayar', 'Paid off')} />
       <span class="bd-muted bd-num" style="font-size:var(--text-sm-size)">{t('Terbayar', 'Paid')} {Math.round(paid * 100)}% {t('dari', 'of')} {formatMoney(loan.principal, 'IDR')}</span>
@@ -52,9 +52,9 @@
     {#if !loan.closed_at}
       <div class="ld__actions">
         {#if next}
-          <Button variant="primary" size="lg" block onclick={() => pay(next.k)}>{payable ? t('Bayar', 'Pay') : t('Catat', 'Record')} {t('cicilan #', 'instalment #')}{next.k}</Button>
+          <Button variant="primary" size="lg" block onclick={() => pay(next.k)}>{payable ? t('Bayar', 'Pay') : t('Catat', 'Record')} {t('cicilan ke-', 'instalment #')}{next.k}</Button>
         {/if}
-        {#if remaining > 0}<Button block onclick={() => pay(null)}>{t('Bayar di luar jadwal', 'Pay outside the schedule')}</Button>{/if}
+        {#if remaining > 0}<Button block onclick={() => pay(null)}>{t('Catat pembayaran di luar jadwal', 'Pay outside the schedule')}</Button>{/if}
         {#if remaining === 0}<Button variant="primary" block onclick={() => (confirmClose = true)}>{t('Tandai lunas', 'Mark paid off')}</Button>{/if}
       </div>
     {/if}
@@ -65,9 +65,9 @@
         <div><dt>{t('Pokok', 'Principal')}</dt><dd class="bd-num">{formatMoney(loan.principal, 'IDR')}</dd></div>
         <div><dt>{t('Bunga', 'Interest')}</dt><dd class="bd-num">{loan.method === 'none' ? t('Tanpa bunga', 'Interest-free') : loan.annual_rate + t('% per tahun', '% per year')}</dd></div>
         <div><dt>{t('Metode', 'Method')}</dt><dd>{methodLabel(loan.method)}</dd></div>
-        <div><dt>{t('Tenor', 'Term')}</dt><dd class="bd-num">{rows.length} {t('bulan', 'months')}</dd></div>
+        <div><dt>{t('Jangka waktu', 'Term')}</dt><dd class="bd-num">{rows.length} {t('bulan', 'months')}</dd></div>
         <div><dt>{t('Cicilan', 'Instalment')}</dt><dd class="bd-num">{rows[0] ? formatMoney(rows[0].instalment, 'IDR') : '-'}</dd></div>
-        <div><dt>{t('Jatuh tempo', 'Due date')}</dt><dd>{t('Tiap tanggal', 'Every month on day')} {loan.due_day}</dd></div>
+        <div><dt>{t('Jatuh tempo', 'Due date')}</dt><dd>{t('Tanggal', 'Every month on day')} {loan.due_day}{t(' setiap bulan', '')}</dd></div>
         <div><dt>{t('Mulai', 'Start')}</dt><dd>{formatDate(loan.start_date)}</dd></div>
       </dl>
       <div style="margin-top:var(--space-2)"><Button size="sm" variant="ghost" icon="edit" onclick={() => (formOpen = true)}>{t('Ubah', 'Edit')}</Button></div>
@@ -80,7 +80,7 @@
   </div>
   <PayInstalmentSheet loanId={loan.id} k={payK} bind:open={payOpen} />
   <LoanForm loanId={loan.id} bind:open={formOpen} />
-  <ConfirmDialog bind:open={confirmClose} title={t('Tandai lunas?', 'Mark as paid off?')} message={t('Pinjaman ' + loan.counterparty + ' ditandai selesai.', 'Loan with ' + loan.counterparty + ' will be marked finished.')} confirmLabel={t('Tandai lunas', 'Mark paid off')} onconfirm={() => closeLoan(loan)} />
+  <ConfirmDialog bind:open={confirmClose} title={t('Tandai lunas?', 'Mark as paid off?')} message={t('Pinjaman ' + loan.counterparty + ' akan ditandai lunas.', 'Loan with ' + loan.counterparty + ' will be marked finished.')} confirmLabel={t('Tandai lunas', 'Mark paid off')} onconfirm={() => closeLoan(loan)} />
 {/if}
 
 <style>

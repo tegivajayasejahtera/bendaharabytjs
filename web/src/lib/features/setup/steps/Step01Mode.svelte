@@ -14,7 +14,7 @@
 
   export function validate(): string | null {
     const n = (data?.name ?? '').trim();
-    if (!n) return (error = t('Nama buku kas wajib diisi.', 'Ledger name is required.'));
+    if (!n) return (error = t('Isi nama ruang.', 'Ledger name is required.'));
     if (n.length > 60) return (error = t('Nama maksimal 60 karakter.', 'Name is at most 60 characters.'));
     error = '';
     return null;
@@ -27,9 +27,9 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Pilih cara Bendahara dipakai. Saat ini yang tersedia adalah rumah tangga.', 'Choose how Bendahara is used. Household is the only mode available right now.')}</p>
-  <div class="bd-card bd-card--pad bd-page" style="gap:var(--space-2)" role="radiogroup" aria-label={t('Mode', 'Mode')}>
-    <Choice type="radio" name="mode" value="household" bind:group={mode} label={t('Rumah tangga', 'Household')} help={t('Dua anggota berbagi satu buku kas.', 'Two members share one ledger.')} />
+  <p class="bd-muted">{t('Pilih jenis ruang. Saat ini hanya ruang rumah tangga yang tersedia.', 'Choose how Bendahara is used. Household is the only mode available right now.')}</p>
+  <div class="bd-card bd-card--pad bd-page" style="gap:var(--space-2)" role="radiogroup" aria-label={t('Jenis ruang', 'Mode')}>
+    <Choice type="radio" name="mode" value="household" bind:group={mode} label={t('Rumah tangga', 'Household')} help={t('Dua anggota memakai satu ruang bersama.', 'Two members share one ledger.')} />
     <div class="bd-row" style="justify-content:space-between">
       <Choice type="radio" name="mode" value="single" label={t('Pribadi', 'Personal')} disabled />
       <Badge>{t('Segera', 'Soon')}</Badge>
@@ -39,5 +39,5 @@
       <Badge>{t('Segera', 'Soon')}</Badge>
     </div>
   </div>
-  <Input label={t('Nama buku kas', 'Ledger name')} bind:value={data.name} {error} maxlength={60} required />
+  <Input label={t('Nama ruang', 'Ledger name')} bind:value={data.name} {error} maxlength={60} required />
 </div>

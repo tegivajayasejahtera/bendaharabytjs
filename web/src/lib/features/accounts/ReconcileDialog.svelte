@@ -37,7 +37,7 @@
 
 <Sheet bind:open title={t('Sesuaikan saldo', 'Adjust balance')}>
   <div class="bd-page" style="gap:var(--space-4)">
-    <p class="bd-muted">{t('Saldo di Bendahara saat ini', 'Balance in Bendahara is currently')} <strong class="bd-num">{formatMoney(current, account?.currency ?? 'IDR')}</strong>. {t('Isi saldo yang sebenarnya, selisihnya dicatat sebagai penyesuaian.', 'Enter the actual balance; the difference is recorded as an adjustment.')}</p>
+    <p class="bd-muted">{t('Saldo di Bendahara saat ini:', 'Balance in Bendahara is currently')} <strong class="bd-num">{formatMoney(current, account?.currency ?? 'IDR')}</strong>. {t('Isi saldo sebenarnya. Bendahara mencatat selisih sebagai penyesuaian.', 'Enter the actual balance; the difference is recorded as an adjustment.')}</p>
     <MoneyInput label={t('Saldo sebenarnya', 'Actual balance')} bind:value={text} {error} currency={account?.currency ?? 'IDR'} autofocus />
     {#if diff !== null}<p class="bd-caption" data-testid="adjust-diff">{t('Selisih', 'Difference')} {formatMoney(diff, account?.currency ?? 'IDR', { sign: true })}</p>{/if}
   </div>

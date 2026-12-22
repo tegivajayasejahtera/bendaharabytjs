@@ -46,9 +46,9 @@ export interface ActivityDetailModel {
 
 /** Entity noun used as the group heading in the detail sheet. */
 export const ENTITY_LABEL: Record<string, string> = {
-  transactions: 'Transaksi', accounts: 'Akun', categories: 'Kategori', tags: 'Tag', receipts: 'Struk',
-  budgets: 'Anggaran', recurring: 'Tagihan rutin', goals: 'Tujuan', loans: 'Pinjaman',
-  card_statements: 'Tagihan kartu', settings: 'Pengaturan', members: 'Anggota', ledgers: 'Buku kas',
+  transactions: 'Transaksi', accounts: 'Dompet', categories: 'Kategori', tags: 'Tag', receipts: 'Struk',
+  budgets: 'Anggaran', recurring: 'Tagihan rutin', goals: 'Target', loans: 'Pinjaman',
+  card_statements: 'Tagihan kartu', settings: 'Pengaturan', members: 'Anggota', ledgers: 'Ruang',
   activities: 'Aktivitas', conflict: 'Konflik'
 };
 const ENTITY_LABEL_EN: Record<string, string> = {
@@ -60,9 +60,9 @@ const ENTITY_LABEL_EN: Record<string, string> = {
 
 /** Short Indonesian noun for the 'mixed' row subtitle. */
 export const ENTITY_NOUN: Record<string, string> = {
-  transactions: 'transaksi', accounts: 'akun', categories: 'kategori', tags: 'tag', receipts: 'struk',
-  budgets: 'anggaran', recurring: 'tagihan rutin', goals: 'tujuan', loans: 'pinjaman',
-  card_statements: 'tagihan kartu', settings: 'pengaturan', members: 'anggota', ledgers: 'buku kas'
+  transactions: 'transaksi', accounts: 'dompet', categories: 'kategori', tags: 'tag', receipts: 'struk',
+  budgets: 'anggaran', recurring: 'tagihan rutin', goals: 'target', loans: 'pinjaman',
+  card_statements: 'tagihan kartu', settings: 'pengaturan', members: 'anggota', ledgers: 'ruang'
 };
 const ENTITY_NOUN_EN: Record<string, string> = {
   transactions: 'transactions', accounts: 'accounts', categories: 'categories', tags: 'tags', receipts: 'receipts',
@@ -104,7 +104,7 @@ const SETTING_LABEL: Record<string, string> = {
   budget_alert_pct: 'Peringatan anggaran',
   currencies: 'Mata uang aktif',
   last_budget_celebrated: 'Perayaan anggaran',
-  last_account_id: 'Akun terakhir',
+  last_account_id: 'Dompet terakhir',
   quick_categories: 'Kategori cepat'
 };
 const SETTING_LABEL_EN: Record<string, string> = {
@@ -185,7 +185,7 @@ function lineLabel(entity: string, row: Row, lookup: DetailLookup, base: string)
     }
     case 'loans': {
       const l = row as Loan;
-      const direction = l.direction === 'payable' ? t('Hutang', 'Payable') : t('Piutang', 'Receivable');
+      const direction = l.direction === 'payable' ? t('Utang', 'Payable') : t('Piutang', 'Receivable');
       return l.counterparty + ' \u00b7 ' + direction + ' \u00b7 ' + formatMoney(l.principal, base) + ' \u00b7 ' + t(LOAN_METHOD_LABEL[l.method], ({ annuity: 'Annuity', flat: 'Flat interest', none: 'No interest' } as Record<string, string>)[l.method] ?? LOAN_METHOD_LABEL[l.method]);
     }
     case 'card_statements': {

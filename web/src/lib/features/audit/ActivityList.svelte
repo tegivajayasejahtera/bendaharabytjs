@@ -67,7 +67,7 @@
 {:else if !rows.length}
   <EmptyState
     icon="clock" title={t('Belum ada aktivitas', 'No activity yet')}
-    body={t('Setiap perubahan yang kamu dan pasanganmu lakukan akan tercatat di sini, jadi selalu kelihatan siapa mengubah apa.', 'Every change you and your partner make is recorded here, so it is always clear who changed what.')}
+    body={t('Di sini, Bendahara mencatat apa yang kamu dan pasanganmu ubah. Kamu bisa melihat siapa yang membuat tiap perubahan.', 'Every change you and your partner make is recorded here, so it is always clear who changed what.')}
   />
 {:else}
   <div class="bd-page" style="gap:var(--space-4)">

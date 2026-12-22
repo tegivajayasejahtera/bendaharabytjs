@@ -43,9 +43,9 @@ function businessReject(ledger, internalRole, entity, op, existing) {
     if (op === "delete" && entity === "transactions") return { code: "forbidden_role", msg: "Penghapusan transaksi hanya bisa dilakukan Owner.", field: "role" };
     if (op === "upsert" && allowedUpsert.has(entity)) return null;
     if (op === "delete" && ["accounts", "categories", "tags", "budgets", "recurring", "goals"].includes(entity)) return null;
-    return { code: "forbidden_role", msg: "Peran Manager tidak boleh mengubah data ini.", field: "role" };
+    return { code: "forbidden_role", msg: "Manager tidak memiliki izin untuk mengubah data ini.", field: "role" };
   }
-  return { code: "forbidden_role", msg: "Peran ini tidak boleh menulis data.", field: "role" };
+  return { code: "forbidden_role", msg: "Peran ini tidak memiliki izin untuk menyimpan perubahan.", field: "role" };
 }
 
 /**
@@ -180,7 +180,7 @@ function decide(sx, op, b, bad) {
     return res;
   };
 
-  if (entity === "ledgers" && id !== ledgerId) return bad("forbidden_field", "Buku kas tidak dikenal.", "id");
+  if (entity === "ledgers" && id !== ledgerId) return bad("forbidden_field", "Ruang tidak dikenal.", "id");
 
   const ledger = /** @type {any} */ (db.prepare("SELECT mode, approval_required, approval_threshold, review_threshold FROM ledgers WHERE id = ?").get(ledgerId));
   const roleErr = businessReject(ledger, member.role, entity, op.op, existing);

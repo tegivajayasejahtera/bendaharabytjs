@@ -25,13 +25,13 @@
   });
 </script>
 
-<button type="button" class="th" onclick={onopen} aria-label={t('Lihat foto struk', 'View receipt photo') + (receipt._local ? t(' (belum terkirim)', ' (not sent yet)') : '')}>
+<button type="button" class="th" onclick={onopen} aria-label={t('Lihat foto struk', 'View receipt photo') + (receipt._local ? t(' (pengiriman tertunda)', ' (not sent yet)') : '')}>
   {#if src && !failed}
     <img {src} alt={t('Foto struk', 'Receipt photo')} onerror={() => (failed = true)} />
   {:else}
     <Icon name="image" />
   {/if}
-  {#if receipt._local}<span class="th__badge">{t('Belum terkirim', 'Not sent yet')}</span>{/if}
+  {#if receipt._local}<span class="th__badge">{t('Pengiriman tertunda', 'Not sent yet')}</span>{/if}
 </button>
 
 <style>

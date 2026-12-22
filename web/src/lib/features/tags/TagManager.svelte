@@ -117,7 +117,7 @@
 </script>
 
 {#if stats.length === 0}
-  <EmptyState icon="tag" title={t('Belum ada tag', 'No tags yet')} body={t('Tambahkan tag saat mencatat transaksi, misalnya liburan atau renovasi.', 'Add tags while recording a transaction, for example holiday or renovation.')} actionLabel={t('Tambah tag', 'Add tag')} onaction={() => (adding = true)} />
+  <EmptyState icon="tag" title={t('Belum ada tag', 'No tags yet')} body={t('Kelompokkan transaksi dengan tag. Saat mencatat transaksi, tambahkan tag seperti liburan atau renovasi.', 'Add tags while recording a transaction, for example holiday or renovation.')} actionLabel={t('Tambah tag', 'Add tag')} onaction={() => (adding = true)} />
 {:else}
   <div class="bd-page">
     <div class="bd-card" data-testid="tag-list">
@@ -127,10 +127,10 @@
             <Disc icon="tag" colour={s.tag.colour} />
             <span class="bd-item__body">
               <span class="bd-item__title">#{s.tag.name}</span>
-              <span class="bd-item__sub bd-num">{t(s.count + ' transaksi', s.count + (s.count === 1 ? ' transaction' : ' transactions'))} · {t('keluar ', 'spent ')}{formatCompact(s.total)}</span>
+              <span class="bd-item__sub bd-num">{t(s.count + ' transaksi', s.count + (s.count === 1 ? ' transaction' : ' transactions'))} · {t('pengeluaran ', 'spent ')}{formatCompact(s.total)}</span>
             </span>
           </button>
-          <a class="tm__find" href="{base}/cari?q=%23{encodeURIComponent(s.tag.name)}" aria-label={t('Cari transaksi bertag ' + s.tag.name, 'Search transactions tagged ' + s.tag.name)}>{t('Cari', 'Search')}</a>
+          <a class="tm__find" href="{base}/cari?q=%23{encodeURIComponent(s.tag.name)}" aria-label={t('Cari transaksi dengan tag ' + s.tag.name, 'Search transactions tagged ' + s.tag.name)}>{t('Cari', 'Search')}</a>
         </div>
       {/each}
     </div>
@@ -164,7 +164,7 @@
   {/snippet}
 </Sheet>
 
-<ConfirmDialog bind:open={confirmDel} title={t('Hapus tag?', 'Delete tag?')} message={t('Tag ' + (sel?.name ?? '') + ' dilepas dari semua transaksi.', 'Tag ' + (sel?.name ?? '') + ' is removed from all transactions.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={async () => { if (sel) await deleteTag(sel); open = false; }} />
+<ConfirmDialog bind:open={confirmDel} title={t('Hapus tag?', 'Delete tag?')} message={t('Bendahara akan melepas tag ' + (sel?.name ?? '') + ' dari semua transaksi.', 'Tag ' + (sel?.name ?? '') + ' is removed from all transactions.')} confirmLabel={t('Hapus tag', 'Delete')} danger onconfirm={async () => { if (sel) await deleteTag(sel); open = false; }} />
 
 <style>
   .tm {

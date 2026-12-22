@@ -17,11 +17,11 @@
 <div class="bd-cats {shake ? 'bd-shake' : ''}" role="group" aria-label={label} data-testid="category-grid">
   {#if isCategory || label === 'Kategori'}
     <div class="bd-cats__head">
-      <p class="bd-caption bd-cats__hint">{t('Paling sering kamu pakai', 'Most used by you')}</p>
+      <p class="bd-caption bd-cats__hint">{t('Paling sering dipakai', 'Most used by you')}</p>
       {#if oncreate}
         <button type="button" class="bd-cats__new" data-testid="cat-new" onclick={() => { haptic('tick'); oncreate(); }}>
           <Icon name="plus" size="sm" />
-          <span>{t('Kategori baru', 'New category')}</span>
+          <span>{t('Tambah kategori', 'New category')}</span>
         </button>
       {/if}
     </div>

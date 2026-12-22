@@ -24,12 +24,12 @@
 </script>
 
 <section class="bd-card bd-card--pad" aria-label={t('Pemasukan dan pengeluaran', 'Income and spending')}>
-  <h2 class="bd-section-title" style="margin-bottom:var(--space-3)">{t('Pemasukan vs pengeluaran', 'Income vs spending')}</h2>
+  <h2 class="bd-section-title" style="margin-bottom:var(--space-3)">{t('Pemasukan dan pengeluaran', 'Income vs spending')}</h2>
   <Bars {data} highlight={11} bind:selected onlong={long} format={formatCompact} ariaLabel={aria} />
   <div class="bd-caption" style="display:flex;gap:var(--space-4);margin-top:var(--space-2)">
     <span><i class="sw" style="background:var(--color-success)"></i>{t('Pemasukan', 'Income')}</span>
     <span><i class="sw" style="background:var(--color-accent)"></i>{t('Pengeluaran', 'Spending')}</span>
-    <span class="bd-spacer"></span><span>{t('Tahan untuk membuka periode', 'Hold to open the period')}</span>
+    <span class="bd-spacer"></span><span>{t('Tekan lama pada batang untuk membuka periodenya', 'Hold to open the period')}</span>
   </div>
 </section>
 

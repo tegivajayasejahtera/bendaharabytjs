@@ -137,7 +137,7 @@
 <div class="bd-page v3-page">
   <section class="v3-card" aria-label={t('Pilih periode laporan', 'Choose report period')}>
     <div class="v3-spread">
-      <div class="v3-seg" role="group" aria-label={t('Preset periode', 'Period presets')}>
+      <div class="v3-seg" role="group" aria-label={t('Pilihan periode laporan', 'Period presets')}>
         <button type="button" class="v3-seg__btn" aria-pressed={preset === 'month'} onclick={() => pickPreset('month')}>{t('Bulan ini', 'This month')}</button>
         <button type="button" class="v3-seg__btn" aria-pressed={preset === 'last'} onclick={() => pickPreset('last')}>{t('Bulan lalu', 'Last month')}</button>
         <button type="button" class="v3-seg__btn" aria-pressed={preset === '30d'} onclick={() => pickPreset('30d')}>{t('30 hari', '30 days')}</button>
@@ -148,8 +148,8 @@
 
     {#if preset === 'custom'}
       <div class="v3-inline-edit">
-        <Input label={t('Dari tanggal', 'From date')} type="date" bind:value={customFrom} max={customTo || undefined} />
-        <Input label={t('Sampai tanggal', 'To date')} type="date" bind:value={customTo} min={customFrom || undefined} />
+        <Input label={t('Tanggal mulai', 'From date')} type="date" bind:value={customFrom} max={customTo || undefined} />
+        <Input label={t('Tanggal akhir', 'To date')} type="date" bind:value={customTo} min={customFrom || undefined} />
         <Button variant="primary" icon="filter" loading={loading} onclick={applyCustom}>{t('Terapkan', 'Apply')}</Button>
       </div>
     {/if}
@@ -162,7 +162,7 @@
       <EmptyState
         icon="chart-bar"
         title={t('Belum ada transaksi', 'No transactions yet')}
-        body={t('Tidak ada pemasukan atau pengeluaran berstatus disetujui pada rentang ', 'No approved income or expenses in the range ') + periodLabel + '.'}
+        body={t('Tidak ada pemasukan atau pengeluaran yang disetujui untuk periode ', 'No approved income or expenses in the range ') + periodLabel + '.'}
       />
     {:else}
       <div class="v3-grid--kpi">
@@ -204,7 +204,7 @@
             <div class="v3-bar__track"><div class="v3-bar__fill v3-bar__fill--out" style="width:{share(data.expense, maxFlow)}%"></div></div>
           </div>
         </div>
-        <p class="v3-note">{t('Hanya transaksi berstatus disetujui yang dihitung. Transaksi yang menunggu persetujuan atau ditolak tidak termasuk.', 'Only approved transactions are counted. Transactions waiting for approval or rejected are excluded.')}</p>
+        <p class="v3-note">{t('Laporan hanya menghitung transaksi yang disetujui. Transaksi yang menunggu persetujuan atau ditolak tidak dihitung.', 'Only approved transactions are counted. Transactions waiting for approval or rejected are excluded.')}</p>
       </section>
 
       <div class="v3-grid--2">

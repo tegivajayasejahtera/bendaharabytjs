@@ -225,19 +225,19 @@
 <div class="wz">
   <header class="wz-head">
     <div class="bd-row" style="justify-content:space-between">
-      <h1 class="bd-header__title" style="font-size:var(--text-h5-size)"><Mark size={24} /><span>{sambutan ? t('Panduan sambutan', 'Welcome guide') : t('Mulai Bendahara', 'Get started with Bendahara')}</span></h1>
+      <h1 class="bd-header__title" style="font-size:var(--text-h5-size)"><Mark size={24} /><span>{sambutan ? t('Panduan anggota baru', 'Welcome guide') : t('Mulai Bendahara', 'Get started with Bendahara')}</span></h1>
       <span class="bd-caption" data-testid="wizard-progress">{t('Langkah ' + pos + ' dari ' + total, 'Step ' + pos + ' of ' + total)}</span>
     </div>
     <Meter value={pos} max={total} label={t('Kemajuan panduan', 'Guide progress')} />
     {#if restored}
       <div class="wz-draft" data-testid="wizard-draft-banner" role="status">
-        <span>{t('Melanjutkan dari langkah sebelumnya', 'Resuming from the previous step')}</span>
+        <span>{t('Panduan dilanjutkan dari draf', 'Resuming from the previous step')}</span>
         <button type="button" class="wz-draft__reset" onclick={startOver} data-testid="wizard-draft-reset">{t('Mulai dari awal', 'Start from scratch')}</button>
       </div>
     {/if}
     {#if sambutan}
       <p class="bd-muted" style="margin:0;font-size:var(--text-sm-size)" data-testid="wizard-sambutan-note">
-        {t('Data rumah tangga' + (authorName ? ' dari ' + authorName : '') + ' sudah ada. Atur identitas Anda dulu, lalu cek datanya — tidak ada yang dihapus.', 'The household data' + (authorName ? ' from ' + authorName : '') + ' is already here. Set up your identity first, then check the data — nothing is deleted.')}
+        {t('Data rumah tangga' + (authorName ? ' dari ' + authorName : '') + ' sudah ada. Isi profil terlebih dahulu. Setelah itu, periksa datanya. Tidak ada data yang dihapus.', 'The household data' + (authorName ? ' from ' + authorName : '') + ' is already here. Set up your identity first, then check the data — nothing is deleted.')}
       </p>
     {/if}
     <h2 class="bd-section-title" data-testid="wizard-title">{t(STEP_TITLES[step - 1], STEP_TITLES_EN[step - 1])}</h2>

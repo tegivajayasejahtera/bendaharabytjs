@@ -238,7 +238,7 @@ export function updateTargets(targets: Record<string, number>): Promise<{ target
   });
 }
 export function refreshMarket(): Promise<{ updated: number; failed: number; items: { symbol: string; ok: boolean; error?: string }[] }> {
-  return onlineOnly('/market/refresh', { method: 'POST', body: {} }, 'Memperbarui harga membutuhkan koneksi internet.');
+  return onlineOnly('/market/refresh', { method: 'POST', body: {} }, 'Sambungkan perangkat ke internet untuk memperbarui harga.');
 }
 
 export interface Trade {
@@ -401,7 +401,7 @@ export interface ImportPreview {
 export function previewImport(file: File): Promise<ImportPreview> {
   const form = new FormData();
   form.append('file', file, file.name);
-  return onlineOnly<ImportPreview>('/import/preview', { method: 'POST', form, timeoutMs: 30000 }, 'Pratinjau impor membutuhkan koneksi internet.');
+  return onlineOnly<ImportPreview>('/import/preview', { method: 'POST', form, timeoutMs: 30000 }, 'Sambungkan perangkat ke internet untuk melihat pratinjau impor.');
 }
 
 export interface BadgeItem {

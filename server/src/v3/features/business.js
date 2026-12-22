@@ -52,7 +52,7 @@ export function registerBusinessFeatures(router, app) {
     const raw = pendingForOwner(c);
     const me = c.ident.member.id;
     const creator = raw.created_by || raw.member_id;
-    if (creator === me || raw.member_id === me) throw new ApiError(403, "own_transaction", "Owner tidak bisa menyetujui transaksinya sendiri.");
+    if (creator === me || raw.member_id === me) throw new ApiError(403, "own_transaction", "Owner tidak dapat menyetujui transaksi sendiri.");
     const now = nowIso();
     const ledgerId = c.ident.ledgerId;
     const version = logChange(db, ledgerId, "transactions", raw.id, "upsert", me, now);

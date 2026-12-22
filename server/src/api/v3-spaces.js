@@ -76,7 +76,7 @@ export function registerV3Spaces(router, app) {
     const mode = String(body.mode || "");
     if (mode !== "couple" && mode !== "business") throw badRequest("Mode ruang harus couple atau business.", "mode");
     const name = String(body.name ?? "").trim();
-    if (name.length < 1 || name.length > 60) throw badRequest("Nama ruang harus 1–60 karakter.", "name");
+    if (name.length < 1 || name.length > 60) throw badRequest("Gunakan 1–60 karakter untuk nama ruang.", "name");
     const user = /** @type {any} */ (db.prepare("SELECT * FROM users WHERE id = ?").get(c.ident.user.id));
     const out = createSpace(db, { userId: user.id, memberName: user.display_name, mode, name, tz: cfg.tz });
     c.log.space = out.space.id;
@@ -165,17 +165,17 @@ export function registerV3Spaces(router, app) {
     }
     if (body.review_threshold !== undefined) {
       if (ledger.mode !== "household") throw badRequest("Ambang konfirmasi hanya untuk ruang Couple.", "review_threshold");
-      if (!Number.isInteger(body.review_threshold) || body.review_threshold < 0) throw badRequest("Ambang konfirmasi tidak valid.", "review_threshold");
+      if (!Number.isInteger(body.review_threshold) || body.review_threshold < 0) throw badRequest("Batas nominal untuk konfirmasi tidak valid.", "review_threshold");
       fields.review_threshold = body.review_threshold;
     }
     if (body.approval_required !== undefined) {
       if (ledger.mode !== "organisation") throw badRequest("Persetujuan hanya untuk ruang Bisnis.", "approval_required");
-      if (typeof body.approval_required !== "boolean") throw badRequest("Nilai persetujuan tidak valid.", "approval_required");
+      if (typeof body.approval_required !== "boolean") throw badRequest("Pengaturan persetujuan tidak valid.", "approval_required");
       fields.approval_required = body.approval_required;
     }
     if (body.approval_threshold !== undefined) {
       if (ledger.mode !== "organisation") throw badRequest("Ambang persetujuan hanya untuk ruang Bisnis.", "approval_threshold");
-      if (!Number.isInteger(body.approval_threshold) || body.approval_threshold < 0) throw badRequest("Ambang persetujuan tidak valid.", "approval_threshold");
+      if (!Number.isInteger(body.approval_threshold) || body.approval_threshold < 0) throw badRequest("Batas nominal untuk persetujuan tidak valid.", "approval_threshold");
       fields.approval_threshold = body.approval_threshold;
     }
     if (Object.keys(fields).length) updateLedger(db, ledger.id, fields, member.id, now);
@@ -188,7 +188,7 @@ export function registerV3Spaces(router, app) {
     if (!acc) throw new ApiError(404, "not_found", "Ruang tidak ditemukan.");
     requireOrgUnlocked(c, acc.ledger);
     const { ledger, member } = acc;
-    if (ledger.mode === "single") throw badRequest("Ruang Personal tidak memakai undangan.");
+    if (ledger.mode === "single") throw badRequest("Ruang Pribadi tidak menggunakan undangan.");
     if (ledger.mode === "organisation" && !isOwner(ledger, member)) throw new ApiError(403, "forbidden", "Hanya Owner yang bisa membuat kode undangan.");
     const count = /** @type {any} */ (db.prepare("SELECT COUNT(*) AS n FROM members WHERE ledger_id = ? AND deleted_at IS NULL").get(ledger.id)).n;
     if (ledger.mode === "household" && count >= 2) throw new ApiError(409, "space_full", "Ruang pasangan ini sudah berisi dua anggota.");
@@ -230,7 +230,7 @@ export function registerV3Spaces(router, app) {
     if (!internal || internal === "owner") throw badRequest("Peran tidak valid.", "role");
     const target = /** @type {any} */ (db.prepare("SELECT * FROM members WHERE id = ? AND ledger_id = ? AND deleted_at IS NULL").get(c.params.memberId, ledger.id));
     if (!target) throw new ApiError(404, "not_found");
-    if (target.role === "owner") throw badRequest("Peran Owner tidak bisa diubah.", "role");
+    if (target.role === "owner") throw badRequest("Peran Owner tidak dapat diubah.", "role");
     const now = nowIso();
     const version = logChange(db, ledger.id, "members", target.id, "upsert", member.id, now);
     db.prepare("UPDATE members SET role = ?, version = ?, updated_at = ?, updated_by = ? WHERE id = ? AND ledger_id = ?").run(internal, version, now, member.id, target.id, ledger.id);
@@ -261,7 +261,7 @@ export function registerV3Spaces(router, app) {
     if (!isOwner(ledger, member)) throw new ApiError(403, "forbidden", "Hanya Owner yang bisa mengatur PIN organisasi.");
     const body = await c.json();
     const pin = String(body.pin ?? "");
-    if (!/^\d{6}$/.test(pin)) throw badRequest("PIN organisasi harus 6 digit angka.", "pin");
+    if (!/^\d{6}$/.test(pin)) throw badRequest("PIN organisasi harus berisi 6 digit.", "pin");
     const timeout = Number.isInteger(body.timeout_minutes) && body.timeout_minutes >= 1 && body.timeout_minutes <= 1440 ? body.timeout_minutes : Number(ledger.org_pin_timeout_minutes || 5);
     updateLedger(db, ledger.id, { org_pin_hash: hashSecret(pin), org_pin_timeout_minutes: timeout }, member.id, nowIso());
     db.prepare("DELETE FROM space_unlocks WHERE ledger_id = ?").run(ledger.id);
@@ -301,15 +301,15 @@ export function registerV3Spaces(router, app) {
     if (!acc) throw new ApiError(404, "not_found");
     requireOrgUnlocked(c, acc.ledger);
     const { ledger, member } = acc;
-    if (ledger.mode !== "organisation" || !isOwner(ledger, member)) throw new ApiError(403, "forbidden", "Hanya Owner yang bisa mengatur dompet Prive.");
+    if (ledger.mode !== "organisation" || !isOwner(ledger, member)) throw new ApiError(403, "forbidden", "Hanya Owner yang bisa mengatur dompet untuk prive.");
     const body = await c.json();
     const accountId = body.account_id ? String(body.account_id) : null;
     if (!accountId) { updateLedger(db, ledger.id, { prive_account_id: null }, member.id, nowIso()); return sendJson(c.res, 200, { ok: true, account_id: null }); }
     const personal = listMemberships(db, c.ident.user.id).find((r) => r.mode === "single");
-    if (!personal) throw badRequest("Akun Personal tidak ditemukan.");
+    if (!personal) throw badRequest("Ruang Pribadi tidak ditemukan.");
     const acct = /** @type {any} */ (db.prepare("SELECT * FROM accounts WHERE id = ? AND ledger_id = ? AND deleted_at IS NULL").get(accountId, personal.id));
-    if (!acct || !["cash", "bank", "ewallet"].includes(acct.kind)) throw badRequest("Dompet Prive harus dompet tunai/bank/e-wallet di ruang Personal.", "account_id");
-    if (acct.currency !== "IDR") throw badRequest("Prive saat ini hanya untuk dompet IDR.", "account_id");
+    if (!acct || !["cash", "bank", "ewallet"].includes(acct.kind)) throw badRequest("Pilih dompet tunai, rekening bank, atau dompet digital dari ruang Pribadi untuk prive.", "account_id");
+    if (acct.currency !== "IDR") throw badRequest("Saat ini, prive hanya mendukung dompet dalam rupiah (IDR).", "account_id");
     withTx(db, () => {
       ensurePriveCategories(db, personal.id, personal.member_id, nowIso());
       updateLedger(db, ledger.id, { prive_account_id: accountId }, member.id, nowIso());
@@ -342,10 +342,10 @@ export function registerV3Spaces(router, app) {
     if (ledger.mode !== "organisation" || !isOwner(ledger, member)) throw new ApiError(403, "forbidden", "Hanya Owner yang bisa memakai Prive.");
     const body = await c.json();
     const direction = body.direction;
-    if (direction !== "deposit" && direction !== "withdraw") throw badRequest("Arah Prive tidak valid.", "direction");
+    if (direction !== "deposit" && direction !== "withdraw") throw badRequest("Jenis transaksi prive tidak valid.", "direction");
     const amount = body.amount;
     if (!Number.isInteger(amount) || amount <= 0) throw badRequest("Nominal Prive harus lebih dari 0.", "amount");
-    if (!ledger.prive_account_id) throw badRequest("Dompet Prive belum dihubungkan.");
+    if (!ledger.prive_account_id) throw badRequest("Belum ada dompet yang terhubung untuk transaksi prive.");
     const personal = listMemberships(db, c.ident.user.id).find((r) => r.mode === "single");
     const priveAcct = personal ? /** @type {any} */ (db.prepare("SELECT * FROM accounts WHERE id = ? AND ledger_id = ? AND deleted_at IS NULL").get(ledger.prive_account_id, personal.id)) : null;
     if (!personal || !priveAcct) throw badRequest("Dompet Prive tidak ditemukan.");

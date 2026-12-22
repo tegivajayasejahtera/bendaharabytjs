@@ -80,7 +80,7 @@ export function buildPushPayload(item, lang) {
     const head = title0 || pick(lg, "Transaksi", "Transaction");
     const parts = [head, amount, pick(lg, "menunggu persetujuan", "waiting for approval")].filter(Boolean);
     out = {
-      title: pick(lg, "Menunggu persetujuan", "Approval pending"),
+      title: pick(lg, "Transaksi menunggu persetujuan", "Approval pending"),
       body: parts.join(" · "),
       url: item.link || "/persetujuan",
       tag: "bd-" + item.id,
@@ -100,7 +100,7 @@ export function buildTestPushPayload(lang) {
     title: pick(lg, "Uji coba Bendahara v3", "Bendahara v3 test"),
     body: pick(
       lg,
-      "Notifikasi uji coba. Pengingat tagihan, jadwal, dan persetujuan akan muncul di sini.",
+      "Notifikasi uji coba untuk pengingat tagihan, jadwal, dan persetujuan.",
       "Test notification. Bill, schedule, and approval reminders will appear here.",
     ),
     url: "/pengingat",

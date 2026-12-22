@@ -142,7 +142,7 @@ export function createApp(cfg, opts = {}) {
               found.session.last_used_at = now;
             }
           }
-          if (!found && !isAuthPublic) throw new ApiError(401, "unauthorized", "Silakan masuk dulu.");
+          if (!found && !isAuthPublic) throw new ApiError(401, "unauthorized", "Masuk untuk melanjutkan.");
           if (found && pinLocked && !isAuthOnly && path !== "/api/me") throw new ApiError(423, "pin_locked", "Aplikasi terkunci. Masukkan PIN.");
           if (!isAuthOnly) {
             const ledgerHeader = req.headers["x-ledger-id"] || req.headers["x-space-id"];

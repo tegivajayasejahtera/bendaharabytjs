@@ -66,7 +66,7 @@
       syncTargetDraft();
       dca = dcaRes.items ?? [];
     } catch (e) {
-      if (!silent) loadError = errorText(e, t('Investasi tidak dapat dimuat.', 'Investments could not be loaded.'));
+      if (!silent) loadError = errorText(e, t('Gagal memuat investasi.', 'Investments could not be loaded.'));
       else toast(errorText(e, t('Data investasi gagal dimuat ulang.', 'Investment data could not be reloaded.')), { tone: 'error' });
     } finally {
       if (!silent) loading = false;
@@ -124,12 +124,12 @@
       if (n > 0) payload[typ] = n;
     }
     if (bad.length) {
-      targetsError = t('Nilai target ' + bad.join(', ') + ' harus 0–100.', 'Target values for ' + bad.join(', ') + ' must be 0–100.');
+      targetsError = t('Masukkan target alokasi antara 0% dan 100% untuk ' + bad.join(', ') + '.', 'Target values for ' + bad.join(', ') + ' must be 0–100.');
       return;
     }
     const sum = Object.values(payload).reduce((s, v) => s + v, 0);
     if (sum > 100 + 1e-9) {
-      targetsError = t('Total target maksimal 100% (saat ini ' + formatPercent(sum) + ').', 'Total target is at most 100% (currently ' + formatPercent(sum) + ').');
+      targetsError = t('Total target alokasi saat ini ' + formatPercent(sum) + '. Kurangi totalnya hingga maksimal 100%.', 'Total target is at most 100% (currently ' + formatPercent(sum) + ').');
       return;
     }
     targetsSaving = true;
@@ -157,13 +157,13 @@
       const failed = res.failed ?? 0;
       const failedSymbols = (res.items ?? []).filter((x) => !x.ok).map((x) => x.symbol).filter(Boolean);
       if (updated === 0 && failed === 0) {
-        refreshMsg = { tone: 'info', text: t('Tidak ada instrumen dengan sumber harga otomatis. Instrumen manual tidak diubah.', 'No instruments use an automatic price source. Manual instruments were not changed.') };
+        refreshMsg = { tone: 'info', text: t('Tidak ada instrumen yang menggunakan sumber harga otomatis. Harga yang diisi manual tetap sama.', 'No instruments use an automatic price source. Manual instruments were not changed.') };
       } else if (failed === 0) {
         refreshMsg = { tone: 'success', text: t('Harga diperbarui untuk ' + updated + ' instrumen.', 'Prices updated for ' + updated + ' instruments.') };
       } else if (updated === 0) {
-        refreshMsg = { tone: 'error', text: t('Gagal memperbarui ' + failed + ' instrumen' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '. Cek simbol dan sumber harga.', 'Failed to update ' + failed + ' instruments' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '. Check the symbols and price sources.') };
+        refreshMsg = { tone: 'error', text: t('Gagal memperbarui harga ' + failed + ' instrumen' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '. Periksa simbol dan sumber harga.', 'Failed to update ' + failed + ' instruments' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '. Check the symbols and price sources.') };
       } else {
-        refreshMsg = { tone: 'warning', text: t(updated + ' instrumen diperbarui, ' + failed + ' gagal' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '.', updated + ' instruments updated, ' + failed + ' failed' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '.') };
+        refreshMsg = { tone: 'warning', text: t('Harga ' + updated + ' instrumen diperbarui. Gagal memperbarui harga ' + failed + ' instrumen' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '.', updated + ' instruments updated, ' + failed + ' failed' + (failedSymbols.length ? ' (' + failedSymbols.join(', ') + ')' : '') + '.') };
       }
       toast(refreshMsg.text, { tone: refreshMsg.tone });
     } catch (e) {
@@ -211,10 +211,10 @@
     return out;
   });
   const sourceHelp = $derived.by(() => {
-    if (fSource === 'manual') return t('Harga diisi manual dan tidak ikut tombol Perbarui harga.', 'Prices are entered manually and are not updated by the Refresh prices button.');
-    if (fSource === 'coingecko') return t('Harga kripto diambil dari CoinGecko. Isi Simbol dengan ID CoinGecko, misalnya bitcoin atau ethereum.', 'Crypto prices come from CoinGecko. Fill in Symbol with the CoinGecko ID, for example bitcoin or ethereum.');
-    if (fSource === 'goldapi') return t('Harga emas/perak diambil dari Gold API (harga per gram dalam rupiah).', 'Gold/silver prices come from Gold API (price per gram in rupiah).');
-    return t('Harga diambil dari Yahoo Finance. Isi Simbol sesuai ticker, misalnya BBCA.JK.', 'Prices come from Yahoo Finance. Fill in Symbol with the ticker, for example BBCA.JK.');
+    if (fSource === 'manual') return t('Isi harga secara manual. Tombol “Perbarui harga” tidak mengubah harga ini.', 'Prices are entered manually and are not updated by the Refresh prices button.');
+    if (fSource === 'coingecko') return t('Bendahara mengambil harga kripto dari CoinGecko. Masukkan ID CoinGecko di kolom Simbol, misalnya bitcoin atau ethereum.', 'Crypto prices come from CoinGecko. Fill in Symbol with the CoinGecko ID, for example bitcoin or ethereum.');
+    if (fSource === 'goldapi') return t('Bendahara mengambil harga emas dan perak dari Gold API. Harga dinyatakan dalam rupiah per gram.', 'Gold/silver prices come from Gold API (price per gram in rupiah).');
+    return t('Bendahara mengambil harga dari Yahoo Finance. Masukkan kode ticker di kolom Simbol, misalnya BBCA.JK.', 'Prices come from Yahoo Finance. Fill in Symbol with the ticker, for example BBCA.JK.');
   });
 
   function openCreate() {
@@ -278,13 +278,13 @@
     let target: number | null = null;
     if (fTarget.trim() !== '') {
       const targetVal = parseDecimal(fTarget);
-      if (targetVal === null || targetVal < 0 || targetVal > 100) errs.target_pct = t('Target 0–100%.', 'Target is 0–100%.');
+      if (targetVal === null || targetVal < 0 || targetVal > 100) errs.target_pct = t('Masukkan target alokasi antara 0% dan 100%.', 'Target is 0–100%.');
       else target = targetVal;
     }
     let price: number | null = null;
     if (fCurrent.trim() !== '') {
       const p = parseMoneyField(fCurrent, cur);
-      if (p === null || p < 0) errs.current_price = t('Harga saat ini tidak valid.', 'Invalid current price.');
+      if (p === null || p < 0) errs.current_price = t('Masukkan harga saat ini sebesar 0 atau lebih.', 'Invalid current price.');
       else price = p;
     }
     let quantity: number | null = null;
@@ -293,7 +293,7 @@
       quantity = parseDecimal(fQty);
       if (quantity === null || quantity <= 0) errs.quantity = t('Jumlah harus lebih dari 0.', 'Quantity must be greater than 0.');
       avg = parseMoneyField(fAvg, cur);
-      if (avg === null || avg < 0) errs.avg_cost = t('Harga rata-rata wajib diisi.', 'Average price is required.');
+      if (avg === null || avg < 0) errs.avg_cost = t('Masukkan harga rata-rata sebesar 0 atau lebih.', 'Average price is required.');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(fBuyDate)) errs.buy_date = t('Tanggal beli wajib diisi.', 'Purchase date is required.');
     }
     errors = errs;
@@ -331,7 +331,7 @@
       sheetOpen = false;
       await load(true);
     } catch (e) {
-      formError = errorText(e, t('Investasi tidak dapat disimpan.', 'Investment could not be saved.'));
+      formError = errorText(e, t('Gagal menyimpan investasi.', 'Investment could not be saved.'));
     } finally {
       saving = false;
     }
@@ -354,7 +354,7 @@
       deleting = null;
       await load(true);
     } catch (e) {
-      toast(errorText(e, t('Investasi tidak dapat dihapus.', 'Investment could not be deleted.')), { tone: 'error' });
+      toast(errorText(e, t('Gagal menghapus investasi.', 'Investment could not be deleted.')), { tone: 'error' });
     }
   }
 
@@ -389,7 +389,7 @@
       const res = await getTrades(id);
       trades = res.items ?? [];
     } catch (e) {
-      tradesError = errorText(e, t('Riwayat transaksi tidak dapat dimuat.', 'Transaction history could not be loaded.'));
+      tradesError = errorText(e, t('Gagal memuat riwayat transaksi investasi.', 'Transaction history could not be loaded.'));
     } finally {
       tradesLoading = false;
     }
@@ -434,9 +434,9 @@
     } else {
       const qty = parseDecimal(tQty);
       if (qty === null || qty <= 0) errs.quantity = t('Jumlah harus lebih dari 0.', 'Quantity must be greater than 0.');
-      else if (kind === 'sell' && qty > current.quantity + 1e-9) errs.quantity = t('Jumlah jual melebihi kepemilikan (' + formatQty(current.quantity) + ' ' + current.unit + ').', 'Sell quantity exceeds holdings (' + formatQty(current.quantity) + ' ' + current.unit + ').');
+      else if (kind === 'sell' && qty > current.quantity + 1e-9) errs.quantity = t('Jumlah yang dijual melebihi jumlah yang dimiliki (' + formatQty(current.quantity) + ' ' + current.unit + ').', 'Sell quantity exceeds holdings (' + formatQty(current.quantity) + ' ' + current.unit + ').');
       const price = parseMoneyField(tPrice, cur);
-      if (price === null || price < 0) errs.price = t('Harga wajib diisi.', 'Price is required.');
+      if (price === null || price < 0) errs.price = t('Masukkan harga sebesar 0 atau lebih.', 'Price is required.');
       else if (qty !== null && qty > 0) payload = { kind, date: tDate, quantity: qty, price, note: tNote.trim() };
     }
     tradeErrors = errs;
@@ -536,14 +536,14 @@
     if (!name) errs.name = t('Nama rencana wajib diisi.', 'Plan name is required.');
     else if (name.length > 120) errs.name = t('Nama maksimal 120 karakter.', 'Name is at most 120 characters.');
     const amount = parseMoneyField(dAmount, cur);
-    if (amount === null || amount < 1) errs.amount = t('Nominal wajib diisi dan minimal Rp 1.', 'Amount is required and at least Rp 1.');
+    if (amount === null || amount < 1) errs.amount = t('Masukkan nominal minimal Rp 1.', 'Amount is required and at least Rp 1.');
     if (dNote.length > 300) errs.note = t('Catatan maksimal 300 karakter.', 'Note is at most 300 characters.');
     const monthly = dFreq !== 'weekly';
     let day: number | null = null;
     let weekday: number | null = null;
     if (monthly) {
       day = Number(dDay);
-      if (!Number.isInteger(day) || day < 1 || day > 31) errs.day = t('Tanggal 1–31.', 'Day is 1–31.');
+      if (!Number.isInteger(day) || day < 1 || day > 31) errs.day = t('Pilih tanggal antara 1 dan 31.', 'Day is 1–31.');
     } else {
       weekday = Number(dWeekday);
       if (!Number.isInteger(weekday) || weekday < 1 || weekday > 7) errs.weekday = t('Pilih hari.', 'Choose a day.');
@@ -568,7 +568,7 @@
       dcaSheetOpen = false;
       await load(true);
     } catch (e) {
-      dcaFormError = errorText(e, t('Rencana DCA tidak dapat disimpan.', 'DCA plan could not be saved.'));
+      dcaFormError = errorText(e, t('Gagal menyimpan rencana DCA.', 'DCA plan could not be saved.'));
     } finally {
       dcaSaving = false;
     }
@@ -603,7 +603,7 @@
       dcaDeleting = null;
       await load(true);
     } catch (e) {
-      toast(errorText(e, t('Rencana DCA tidak dapat dihapus.', 'DCA plan could not be deleted.')), { tone: 'error' });
+      toast(errorText(e, t('Gagal menghapus rencana DCA.', 'DCA plan could not be deleted.')), { tone: 'error' });
     }
   }
 </script>
@@ -621,7 +621,7 @@
       <span class="vw-kpi__sub">{t('Harga rata-rata × jumlah', 'Average price × quantity')}</span>
     </div>
     <div class="v3-card vw-kpi">
-      <span class="vw-kpi__label">{t('Unrealisasi', 'Unrealized')}</span>
+      <span class="vw-kpi__label">{t('Untung/rugi belum terealisasi', 'Unrealized')}</span>
       <strong class="vw-kpi__num bd-num" class:vw-kpi__num--in={(summary?.unrealized ?? 0) > 0} class:vw-kpi__num--out={(summary?.unrealized ?? 0) < 0}>
         {(summary?.unrealized ?? 0) > 0 ? '+' : ''}{money(summary?.unrealized ?? 0)}
       </strong>
@@ -635,7 +635,7 @@
   </div>
 
   <div class="vw-sechead">
-    <p class="v3-hint">{t('Pantau portofolio saham, reksa dana, obligasi, kripto, dan logam mulia. Alokasi dihitung dari nilai pasar tiap jenis.', 'Track your stock, mutual fund, bond, crypto, and precious metal portfolio. Allocation is calculated from the market value of each type.')}</p>
+    <p class="v3-hint">{t('Pantau portofolio saham, reksa dana, obligasi, kripto, dan logam mulia. Bendahara menghitung alokasi dari nilai pasar tiap jenis investasi.', 'Track your stock, mutual fund, bond, crypto, and precious metal portfolio. Allocation is calculated from the market value of each type.')}</p>
     <div class="v3-actions">
       <Button variant="secondary" icon="refresh" loading={refreshing} disabled={readOnly || refreshing} onclick={refreshPrices}>
         {refreshing ? t('Memperbarui…', 'Refreshing…') : t('Perbarui harga', 'Refresh prices')}
@@ -704,7 +704,7 @@
                     <span class="vw-metric__value">{priceText(it.avg_cost, cur)}</span>
                   </div>
                   <div class="vw-metric">
-                    <span class="vw-metric__label">{t('Harga kini', 'Current price')}</span>
+                    <span class="vw-metric__label">{t('Harga saat ini', 'Current price')}</span>
                     <span class="vw-metric__value">{priceText(it.current_price, cur)}</span>
                   </div>
                   <div class="vw-metric">
@@ -712,7 +712,7 @@
                     <span class="vw-metric__value">{money(it.market_value)}</span>
                   </div>
                   <div class="vw-metric">
-                    <span class="vw-metric__label">{t('Unrealisasi', 'Unrealized')}</span>
+                    <span class="vw-metric__label">{t('Untung/rugi belum terealisasi', 'Unrealized')}</span>
                     <span class="vw-metric__value" class:vw-metric__value--in={it.unrealized > 0} class:vw-metric__value--out={it.unrealized < 0}>
                       {it.unrealized > 0 ? '+' : ''}{money(it.unrealized)} ({it.unrealized > 0 ? '+' : ''}{formatPercent(it.unrealized_pct)})
                     </span>
@@ -726,7 +726,7 @@
                   <div class="vw-alloc">
                     <div class="vw-alloc__head">
                       <span>{t('Alokasi', 'Allocation')} {formatPercent(allocOf(it))}</span>
-                      <span>{t('Target item', 'Item target')} {formatPercent(it.target_pct)}</span>
+                      <span>{t('Target instrumen', 'Item target')} {formatPercent(it.target_pct)}</span>
                     </div>
                     <div class="vw-alloc__track" role="img" aria-label={t('Alokasi ' + it.symbol + ' ' + formatPercent(allocOf(it)) + ', target ' + formatPercent(it.target_pct), 'Allocation ' + it.symbol + ' ' + formatPercent(allocOf(it)) + ', target ' + formatPercent(it.target_pct))}>
                       <span class="vw-alloc__fill" style={'width:' + Math.max(0, Math.min(100, allocOf(it))) + '%'}></span>
@@ -755,11 +755,11 @@
         <h2 class="v3-sectitle v3-sectitle--sm">{t('Target alokasi', 'Allocation targets')}</h2>
         <span class="v3-note">{t('Total target maksimal 100%', 'Total target is at most 100%')}</span>
       </div>
-      <p class="v3-hint">{t('Isi persentase target per jenis investasi. Kosongkan jenis yang tidak punya target. Garis gelap pada bar alokasi adalah posisi target.', 'Enter a target percentage for each investment type. Leave blank for types without a target. The dark line on the allocation bar marks the target position.')}</p>
+      <p class="v3-hint">{t('Isi persentase target untuk tiap jenis investasi. Biarkan kolom kosong jika tidak ada target untuk jenis tersebut. Garis penanda pada batang alokasi menunjukkan posisi target.', 'Enter a target percentage for each investment type. Leave blank for types without a target. The dark line on the allocation bar marks the target position.')}</p>
       <div class="vw-targetgrid">
         {#each INV_TYPE_ORDER as typ (typ)}
           <Input
-            label={invTypeLabel(typ) + ' · ' + t('kini', 'now') + ' ' + formatPercent(allocForType(typ))}
+            label={invTypeLabel(typ) + ' · ' + t('alokasi saat ini', 'now') + ' ' + formatPercent(allocForType(typ))}
             inputmode="decimal"
             placeholder="0"
             disabled={readOnly || targetsSaving}
@@ -782,14 +782,14 @@
       <div class="vw-sechead">
         <div>
           <h2 class="v3-sectitle v3-sectitle--sm">{t('Rencana DCA', 'DCA plans')}</h2>
-          <p class="v3-note">{t('Rutinitas beli berkala (dollar-cost averaging) untuk disiplin investasi.', 'Recurring buying routines (dollar-cost averaging) to keep your investing disciplined.')}</p>
+          <p class="v3-note">{t('Rencanakan pembelian berkala (dollar-cost averaging) untuk berinvestasi secara rutin.', 'Recurring buying routines (dollar-cost averaging) to keep your investing disciplined.')}</p>
         </div>
         {#if !readOnly}
           <Button variant="secondary" icon="plus" onclick={openDcaCreate}>{t('Tambah rencana', 'Add plan')}</Button>
         {/if}
       </div>
       {#if dca.length === 0}
-        <p class="v3-quiet">{t('Belum ada rencana DCA. Tambahkan rencana beli rutin mingguan atau bulanan.', 'No DCA plans yet. Add a weekly or monthly recurring buy plan.')}</p>
+        <p class="v3-quiet">{t('Belum ada rencana DCA. Tambahkan rencana pembelian mingguan atau bulanan.', 'No DCA plans yet. Add a weekly or monthly recurring buy plan.')}</p>
       {:else}
         {#each dca as p (p.id)}
           <div class="vw-dca">
@@ -806,7 +806,7 @@
                 <Badge tone={p.active ? 'success' : 'neutral'}>{p.active ? t('Aktif', 'Active') : t('Nonaktif', 'Inactive')}</Badge>
                 <Switch
                   checked={p.active}
-                  label={t('Aktifkan rencana ' + p.name, 'Enable plan ' + p.name)}
+                  label={t('Status aktif rencana ' + p.name, 'Enable plan ' + p.name)}
                   hideLabel
                   disabled={readOnly || dcaBusyId === p.id}
                   onchange={(e) => toggleDca(p, (e.currentTarget as HTMLInputElement).checked)}
@@ -837,7 +837,7 @@
         <div class="v3-kv"><span>{t('Jenis', 'Type')}</span><span>{invTypeLabel(editing.type)}</span></div>
         <div class="v3-kv"><span>{t('Jumlah', 'Quantity')}</span><span>{formatQty(editing.quantity)} {unitLabel(editing.unit)}</span></div>
         <div class="v3-kv"><span>{t('Harga rata-rata', 'Average price')}</span><span>{priceText(editing.avg_cost, cur)}</span></div>
-        <p class="v3-note">{t('Jumlah dan harga rata-rata diubah lewat transaksi Beli atau Jual.', 'Quantity and average price are changed through Buy or Sell transactions.')}</p>
+        <p class="v3-note">{t('Untuk mengubah jumlah dan harga rata-rata, catat transaksi Beli atau Jual.', 'Quantity and average price are changed through Buy or Sell transactions.')}</p>
         <Select label={t('Satuan', 'Unit')} bind:value={fUnit} options={unitOptions} error={errors.unit} />
       </div>
     {:else}
@@ -859,7 +859,7 @@
     {/if}
     <div class="v3-fields v3-fields--row">
       <Select label={t('Sumber harga', 'Price source')} bind:value={fSource} options={sourceOptions} help={sourceHelp} />
-      <MoneyInput label={t('Harga saat ini (opsional)', 'Current price (optional)')} bind:value={fCurrent} currency={cur} error={errors.current_price} help={t('Kosongkan untuk memakai harga rata-rata.', 'Leave blank to use the average price.')} />
+      <MoneyInput label={t('Harga saat ini (opsional)', 'Current price (optional)')} bind:value={fCurrent} currency={cur} error={errors.current_price} help={t('Jika kosong, Bendahara memakai harga rata-rata.', 'Leave blank to use the average price.')} />
     </div>
     <div class="v3-fields v3-fields--row">
       <Input label={t('Target alokasi (%)', 'Allocation target (%)')} inputmode="decimal" bind:value={fTarget} error={errors.target_pct} placeholder={t('Opsional', 'Optional')} />
@@ -880,7 +880,7 @@
       <div class="vw-position">
         <div class="vw-metric"><span class="vw-metric__label">{t('Jumlah', 'Quantity')}</span><span class="vw-metric__value">{formatQty(tradeCurrent.quantity)} {unitLabel(tradeCurrent.unit)}</span></div>
         <div class="vw-metric"><span class="vw-metric__label">{t('Harga rata-rata', 'Average price')}</span><span class="vw-metric__value">{priceText(tradeCurrent.avg_cost, cur)}</span></div>
-        <div class="vw-metric"><span class="vw-metric__label">{t('Harga kini', 'Current price')}</span><span class="vw-metric__value">{priceText(tradeCurrent.current_price, cur)}</span></div>
+        <div class="vw-metric"><span class="vw-metric__label">{t('Harga saat ini', 'Current price')}</span><span class="vw-metric__value">{priceText(tradeCurrent.current_price, cur)}</span></div>
         <div class="vw-metric"><span class="vw-metric__label">{t('Nilai pasar', 'Market value')}</span><span class="vw-metric__value">{money(tradeCurrent.market_value)}</span></div>
       </div>
     {/if}
@@ -955,7 +955,7 @@
       {/if}
     </div>
     <Select label={t('Investasi tujuan (opsional)', 'Target investment (optional)')} bind:value={dInv} options={invOptions} />
-    <Switch bind:checked={dActive} label={t('Rencana aktif', 'Active plan')} help={t('Rencana nonaktif tetap tersimpan tetapi tidak dijalankan.', 'Inactive plans stay saved but are not run.')} />
+    <Switch bind:checked={dActive} label={t('Rencana aktif', 'Active plan')} help={t('Rencana nonaktif tidak berjalan. Bendahara tetap menyimpan rencana itu.', 'Inactive plans stay saved but are not run.')} />
     <Textarea label={t('Catatan', 'Note')} bind:value={dNote} rows={2} maxlength={300} error={dcaErrors.note} />  </form>
 
     {#snippet footer()}
@@ -968,8 +968,8 @@
 <ConfirmDialog
   bind:open={confirmOpen}
   title={t('Hapus investasi?', 'Delete investment?')}
-  message={deleting ? t('Investasi ' + deleting.symbol + ' beserta seluruh riwayat transaksinya akan dihapus.', 'The investment ' + deleting.symbol + ' and its entire transaction history will be deleted.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  message={deleting ? t('Bendahara akan menghapus investasi ' + deleting.symbol + ' dan seluruh riwayat transaksinya.', 'The investment ' + deleting.symbol + ' and its entire transaction history will be deleted.') : ''}
+  confirmLabel={t('Hapus investasi', 'Delete')}
   danger
   onconfirm={doDelete}
   oncancel={() => (deleting = null)}
@@ -978,8 +978,8 @@
 <ConfirmDialog
   bind:open={dcaConfirmOpen}
   title={t('Hapus rencana DCA?', 'Delete DCA plan?')}
-  message={dcaDeleting ? t('Rencana "' + dcaDeleting.name + '" akan dihapus.', 'The plan "' + dcaDeleting.name + '" will be deleted.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  message={dcaDeleting ? t('Bendahara akan menghapus rencana "' + dcaDeleting.name + '".', 'The plan "' + dcaDeleting.name + '" will be deleted.') : ''}
+  confirmLabel={t('Hapus rencana DCA', 'Delete')}
   danger
   onconfirm={doDeleteDca}
   oncancel={() => (dcaDeleting = null)}

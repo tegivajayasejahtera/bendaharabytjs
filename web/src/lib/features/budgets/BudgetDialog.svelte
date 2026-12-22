@@ -103,7 +103,7 @@
       clearDraft(draftName());
       draftSaved = false;
       haptic('success');
-      toast(t('Batas ' + catName + ' tersimpan', 'Cap for ' + catName + ' saved'), { tone: 'success' });
+      toast(t('Batas untuk ' + catName + ' tersimpan', 'Cap for ' + catName + ' saved'), { tone: 'success' });
       open = false;
     } finally {
       busy = false;
@@ -135,8 +135,8 @@
       {/if}
     {/if}
     <AmountField bind:value={amount} label={t('Batas bulanan', 'Monthly cap')} error={amountError} autofocus onchange={saveDraft} />
-    <Switch bind:checked={carry} label={t('Bawa sisa ke bulan depan', 'Carry the remainder to next month')} help={t('Sisa (atau kelebihan) bulan ini ditambahkan ke batas bulan berikutnya.', 'This month\'s remainder (or overspend) is added to next month\'s cap.')} disabled={only} onchange={saveDraft} />
-    <Switch bind:checked={only} label={t('Hanya untuk siklus ' + formatMonth(cycleMonth), 'Only for the ' + formatMonth(cycleMonth) + ' cycle')} help={t('Berlaku untuk periode ' + periodLabel + '; bulan lain tetap memakai batas bulanan.', 'Applies to ' + periodLabel + '; other months keep the monthly cap.')} onchange={saveDraft} />
+    <Switch bind:checked={carry} label={t('Bawa sisa ke bulan depan', 'Carry the remainder to next month')} help={t('Sisa anggaran bulan ini menambah batas bulan depan. Belanja yang melebihi batas bulan ini mengurangi batas bulan depan.', 'This month\'s remainder (or overspend) is added to next month\'s cap.')} disabled={only} onchange={saveDraft} />
+    <Switch bind:checked={only} label={t('Hanya untuk siklus ' + formatMonth(cycleMonth), 'Only for the ' + formatMonth(cycleMonth) + ' cycle')} help={t('Batas ini berlaku untuk periode ' + periodLabel + '. Bulan lain tetap memakai batas bulanan.', 'Applies to ' + periodLabel + '; other months keep the monthly cap.')} onchange={saveDraft} />
     {#if categoryId}<a class="bdl__link" href="{base}/anggaran/{categoryId}">{t('Lihat rincian kategori', 'View category details')}</a>{/if}
   </div>
   {#snippet footer()}
@@ -146,7 +146,7 @@
   {/snippet}
 </Sheet>
 
-<ConfirmDialog bind:open={confirmDel} title={t('Hapus batas?', 'Delete cap?')} message={t('Batas anggaran ' + (ledger.category(categoryId ?? '')?.name ?? '') + ' dihapus untuk semua bulan.', 'The budget cap for ' + (ledger.category(categoryId ?? '')?.name ?? '') + ' will be removed for all months.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+<ConfirmDialog bind:open={confirmDel} title={t('Hapus batas?', 'Delete cap?')} message={t('Batas anggaran untuk ' + (ledger.category(categoryId ?? '')?.name ?? '') + ' akan dihapus untuk semua bulan.', 'The budget cap for ' + (ledger.category(categoryId ?? '')?.name ?? '') + ' will be removed for all months.')} confirmLabel={t('Hapus batas', 'Delete')} danger onconfirm={del} />
 
 <style>
   .bdl {

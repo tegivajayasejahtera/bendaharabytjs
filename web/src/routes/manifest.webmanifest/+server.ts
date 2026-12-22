@@ -9,7 +9,7 @@ export const GET: RequestHandler = () => {
     id: base + '/',
     name,
     short_name: 'Bendahara',
-    description: 'Catatan keuangan pribadi, pasangan, dan usaha',
+    description: 'Catatan keuangan untuk ruang pribadi, pasangan, dan bisnis',
     lang: 'id-ID',
     dir: 'ltr',
     start_url: base + '/',

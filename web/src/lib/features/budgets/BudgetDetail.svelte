@@ -28,10 +28,10 @@
   const txs = $derived(ledger.transactions.filter((tx) => tx.kind === 'expense' && !!tx.category_id && ids.has(tx.category_id) && tx.date >= period.start && tx.date <= period.end));
   const showRemaining = $derived(showRemainingEnabled());
   const warnOn = $derived(warnBeforeOverEnabled());
-  const heroLabel = $derived(showRemaining && cur?.available != null ? ((cur.remaining ?? 0) < 0 ? t('Lewat anggaran', 'Over budget') : t('Sisa anggaran', 'Budget remaining')) : t('Terpakai', 'Spent'));
+  const heroLabel = $derived(showRemaining && cur?.available != null ? ((cur.remaining ?? 0) < 0 ? t('Melebihi anggaran', 'Over budget') : t('Sisa anggaran', 'Budget remaining')) : t('Terpakai', 'Spent'));
   const heroValue = $derived(showRemaining && cur?.available != null ? Math.abs(cur.remaining ?? 0) : (cur?.spent ?? 0));
   let dlg = $state(false);
-  const aria = $derived(t('Terpakai dan batas ', 'Spent and cap ') + (cat?.name ?? '') + t(' 6 bulan: ', ' over 6 months: ') + data.map((d) => d.title + t(' terpakai ', ' spent ') + formatCompact(d.b) + t(' dari ', ' of ') + formatCompact(d.a)).join('; ') + '.');
+  const aria = $derived(t('Pengeluaran dan batas kategori ', 'Spent and cap ') + (cat?.name ?? '') + t(' selama 6 bulan: ', ' over 6 months: ') + data.map((d) => d.title + t(': ', ' spent ') + formatCompact(d.b) + t(' terpakai dari ', ' of ') + formatCompact(d.a)).join('; ') + '.');
 </script>
 
 {#if !cat}
@@ -72,7 +72,7 @@
       {#if txs.length}
         <div class="bd-card">{#each txs as tx (tx.id)}<TxRow tx={tx} />{/each}</div>
       {:else}
-        <p class="bd-muted">{t('Belum ada pengeluaran di kategori ini pada periode ini.', 'No spending in this category this period yet.')}</p>
+        <p class="bd-muted">{t('Belum ada pengeluaran untuk kategori ini selama periode tersebut.', 'No spending in this category this period yet.')}</p>
       {/if}
     </section>
   </div>

@@ -28,7 +28,7 @@
   const sentence = $derived(
     !hasPrev
       ? t('Belum ada catatan ', 'No records for ') + monthName(prev) + t(' untuk dibandingkan.', ' to compare.')
-      : t('Arus kas ', 'Cash flow ') + monthName(month) + ' ' + money(nowSum) + ' · ' + monthName(prev) + t(' pada tanggal sama ', ' on the same date ') + money(prevSame) + '.'
+      : t('Arus kas ', 'Cash flow ') + monthName(month) + t(': ', ' ') + money(nowSum) + t('. Pada tanggal yang sama di ', ' · ') + monthName(prev) + t(': ', ' on the same date ') + money(prevSame) + '.'
   );
   const labels = $derived(Array.from({ length: cur.length }, (_, i) => String(i + 1)));
   const aria = $derived(

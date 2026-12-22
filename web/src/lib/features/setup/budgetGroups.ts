@@ -49,5 +49,5 @@ export function buildBudgetGroups(categories: Category[]): BudgetGroup[] {
  *  "Belum diisi", "Rp 2,5 jt", or "Rp 2,5 jt - 2 sub diatur". */
 export function groupSummary(amount: number | null, configured: number): string {
   const body = amount === null || amount <= 0 ? t('Belum diisi', 'Not set') : formatCompact(amount);
-  return configured > 0 ? body + ' - ' + t(configured + ' sub diatur', configured + ' sub-caps set') : body;
+  return configured > 0 ? body + ' - ' + t(configured + ' subkategori sudah punya batas', configured + ' sub-caps set') : body;
 }

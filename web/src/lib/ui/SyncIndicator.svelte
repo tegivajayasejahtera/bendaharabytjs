@@ -7,10 +7,10 @@
   import { t } from '$lib/i18n/lang.svelte';
 
   const LABELS: Record<string, string> = {
-    idle: 'Tersinkron',
+    idle: 'Sudah disinkronkan',
     syncing: 'Menyinkronkan',
-    offline: 'Offline',
-    error: 'Sinkron bermasalah',
+    offline: 'Tidak terhubung',
+    error: 'Sinkronisasi gagal',
     auth: 'Sesi berakhir'
   };
   const LABELS_EN: Record<string, string> = {
@@ -34,8 +34,8 @@
   const last = $derived(relativeTime(syncStatus.lastOkAt));
   // Fallback for anything that cannot open the popover (and a hint on hover).
   const summary = $derived(
-    label + t(' · terakhir sinkron ', ' · last synced ') + last
-      + (syncStatus.queued > 0 ? t(' · ' + syncStatus.queued + ' antre', ' · ' + syncStatus.queued + ' queued') : '')
+    label + t(' · Sinkronisasi terakhir: ', ' · last synced ') + last
+      + (syncStatus.queued > 0 ? t(' · ' + syncStatus.queued + ' catatan menunggu dikirim', ' · ' + syncStatus.queued + ' queued') : '')
   );
 
   $effect(() => {
@@ -62,25 +62,25 @@
     type="button"
     class="si__btn"
     bind:this={btn}
-    aria-label={t('Status sinkron: ', 'Sync status: ') + label}
+    aria-label={t('Status sinkronisasi: ', 'Sync status: ') + label}
     aria-expanded={open}
     aria-controls={panelId}
     title={summary}
     data-testid="sync-status"
     onclick={() => (open = !open)}
   >
-    {#if syncStatus.queued > 0}<span class="bd-caption" data-testid="sync-queued">{t(syncStatus.queued + ' antre', syncStatus.queued + ' queued')}</span>{/if}
+    {#if syncStatus.queued > 0}<span class="bd-caption" data-testid="sync-queued">{t(syncStatus.queued + ' catatan menunggu dikirim', syncStatus.queued + ' queued')}</span>{/if}
     <span class="bd-dot bd-dot--{syncStatus.state}"></span>
   </button>
 
   {#if open}
-    <div class="si__panel" id={panelId} role="group" aria-label={t('Detail sinkronisasi', 'Sync details')}>
+    <div class="si__panel" id={panelId} role="group" aria-label={t('Rincian sinkronisasi', 'Sync details')}>
       <ul class="si__list">
         <li><span>{t('Status', 'Status')}</span><strong>{label}</strong></li>
-        <li><span>{t('Terakhir sinkron', 'Last synced')}</span><strong>{last}</strong></li>
-        {#if syncStatus.queued > 0}<li><span>{t('Menunggu kirim', 'Waiting to send')}</span><strong>{t(syncStatus.queued + ' catatan', syncStatus.queued + (syncStatus.queued === 1 ? ' record' : ' records'))}</strong></li>{/if}
-        {#if syncStatus.conflicts > 0}<li><span>{t('Konflik', 'Conflicts')}</span><strong>{t(syncStatus.conflicts + ' perlu dicek', syncStatus.conflicts + (syncStatus.conflicts === 1 ? ' needs review' : ' need review'))}</strong></li>{/if}
-        {#if syncStatus.lastError}<li class="si__err"><span>{t('Galat terakhir', 'Last error')}</span><strong>{syncStatus.lastError}</strong></li>{/if}
+        <li><span>{t('Sinkronisasi terakhir', 'Last synced')}</span><strong>{last}</strong></li>
+        {#if syncStatus.queued > 0}<li><span>{t('Menunggu dikirim', 'Waiting to send')}</span><strong>{t(syncStatus.queued + ' catatan', syncStatus.queued + (syncStatus.queued === 1 ? ' record' : ' records'))}</strong></li>{/if}
+        {#if syncStatus.conflicts > 0}<li><span>{t('Konflik', 'Conflicts')}</span><strong>{t(syncStatus.conflicts + ' perubahan perlu ditinjau', syncStatus.conflicts + (syncStatus.conflicts === 1 ? ' needs review' : ' need review'))}</strong></li>{/if}
+        {#if syncStatus.lastError}<li class="si__err"><span>{t('Kesalahan terakhir', 'Last error')}</span><strong>{syncStatus.lastError}</strong></li>{/if}
       </ul>
     </div>
   {/if}

@@ -91,7 +91,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Daftar bawaan sudah disiapkan. Matikan yang tidak dipakai, ubah nama, atau tambahkan sendiri.', 'A default list is ready. Turn off what you do not use, rename, or add your own.')}</p>
+  <p class="bd-muted">{t('Kategori bawaan sudah tersedia. Nonaktifkan kategori yang tidak dipakai. Ubah nama jika perlu. Tambahkan kategori sendiri jika perlu.', 'A default list is ready. Turn off what you do not use, rename, or add your own.')}</p>
   <Tabs items={[{ id: 'expense', label: t('Pengeluaran', 'Expenses') }, { id: 'income', label: t('Pemasukan', 'Income') }]} bind:value={kind as string} fill label={t('Jenis kategori', 'Category type')} />
   <div class="bd-card" data-testid="wizard-categories">
     {#each tops as c (c.id)}
@@ -118,7 +118,7 @@
   {#if error}<div class="bd-error" role="alert" data-testid="step-error">{error}</div>{/if}
   <div class="bd-row" style="flex-wrap:wrap;gap:var(--space-2)">
     <Button variant="secondary" icon="plus" onclick={addTop}>{t('Tambah kategori', 'Add category')}</Button>
-    <Button variant="ghost" onclick={restoreDefaults}>{t('Kembalikan ke bawaan', 'Restore defaults')}</Button>
+    <Button variant="ghost" onclick={restoreDefaults}>{t('Pulihkan kategori bawaan', 'Restore defaults')}</Button>
   </div>
 </div>
 

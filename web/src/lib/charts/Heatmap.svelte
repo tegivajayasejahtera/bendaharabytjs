@@ -26,7 +26,7 @@
   const weekdays = $derived(weekdayNames(true));
 </script>
 
-<div use:inview={draw} role="group" aria-label={ariaLabel || t('Kalender panas pengeluaran', 'Spending heatmap')}>
+<div use:inview={draw} role="group" aria-label={ariaLabel || t('Peta pengeluaran harian', 'Spending heatmap')}>
   <div class="hm__head">
     {#each weekdays as w (w)}<span>{w}</span>{/each}
   </div>

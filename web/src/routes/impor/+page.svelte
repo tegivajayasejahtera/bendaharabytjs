@@ -59,12 +59,12 @@
     fileSize = f.size;
     resetPreview();
     if (f.size > 5 * 1024 * 1024) {
-      previewError = t('Ukuran berkas maksimal 5 MB.', 'File size is at most 5 MB.');
+      previewError = t('Pilih berkas berukuran maksimal 5 MB.', 'File size is at most 5 MB.');
       return;
     }
     const lower = f.name.toLowerCase();
     if (!lower.endsWith('.csv') && !lower.endsWith('.xlsx')) {
-      previewError = t('Format berkas harus .csv atau .xlsx.', 'File format must be .csv or .xlsx.');
+      previewError = t('Pilih berkas .csv atau .xlsx.', 'File format must be .csv or .xlsx.');
       return;
     }
     previewing = true;
@@ -124,10 +124,10 @@
     importFailures = failures;
     importing = false;
     if (failures.length === 0 && okCount > 0) {
-      toast(t(okCount + ' transaksi berhasil diimpor.', okCount + ' transactions imported successfully.'), { tone: 'success' });
+      toast(t(okCount + ' transaksi diimpor.', okCount + ' transactions imported successfully.'), { tone: 'success' });
       await goto(base + '/riwayat');
     } else if (failures.length > 0) {
-      toast(t(okCount + ' transaksi diimpor, ' + failures.length + ' gagal.', okCount + ' transactions imported, ' + failures.length + ' failed.'), { tone: okCount > 0 ? 'warning' : 'error' });
+      toast(t(okCount + ' transaksi diimpor. ' + failures.length + ' gagal.', okCount + ' transactions imported, ' + failures.length + ' failed.'), { tone: okCount > 0 ? 'warning' : 'error' });
     }
   }
 
@@ -150,15 +150,15 @@
   <div class="v3-stack">
     <div class="vw-sechead">
       <div>
-        <h1 class="bd-section-title">{t('Impor transaksi dari Excel/CSV', 'Import transactions from Excel/CSV')}</h1>
-        <p class="v3-hint">{t('Unduh template, isi satu baris per transaksi, lalu unggah untuk pratinjau sebelum disimpan.', 'Download the template, fill one row per transaction, then upload it for preview before saving.')}</p>
+        <h1 class="bd-section-title">{t('Impor transaksi dari Excel atau CSV', 'Import transactions from Excel/CSV')}</h1>
+        <p class="v3-hint">{t('Unduh templat. Isi satu baris untuk tiap transaksi. Unggah berkas untuk melihat pratinjau sebelum menyimpan.', 'Download the template, fill one row per transaction, then upload it for preview before saving.')}</p>
       </div>
       <div class="v3-actions">
         <a class="bd-btn bd-btn--secondary" href={base + '/api/import/template?format=csv'} download="bendahara-import-template.csv">
-          <Icon name="download" size="sm" /> {t('Template CSV', 'CSV template')}
+          <Icon name="download" size="sm" /> {t('Templat CSV', 'CSV template')}
         </a>
         <a class="bd-btn bd-btn--secondary" href={base + '/api/import/template?format=xlsx'} download="bendahara-import-template.xlsx">
-          <Icon name="download" size="sm" /> {t('Template Excel', 'Excel template')}
+          <Icon name="download" size="sm" /> {t('Templat Excel', 'Excel template')}
         </a>
       </div>
     </div>
@@ -168,7 +168,7 @@
         <div class="vw-sechead">
           <div class="v3-stack" style="gap:2px">
             <span class="v3-li__title">{t('Berkas untuk diimpor', 'File to import')}</span>
-            <span class="v3-hint">{t('Format .csv atau .xlsx, maksimal 5 MB dan 1000 baris. Belum ada data yang tersimpan sampai kamu menekan tombol impor.', '.csv or .xlsx format, at most 5 MB and 1000 rows. No data is saved until you press the import button.')}</span>
+            <span class="v3-hint">{t('Gunakan berkas .csv atau .xlsx dengan ukuran maksimal 5 MB dan maksimal 1000 baris. Data belum tersimpan sampai kamu memilih Impor.', '.csv or .xlsx format, at most 5 MB and 1000 rows. No data is saved until you press the import button.')}</span>
           </div>
           <Button variant="primary" icon="paperclip" loading={previewing} disabled={previewing || importing} onclick={pickFile}>
             {previewing ? t('Membaca berkas…', 'Reading file…') : fileName ? t('Pilih berkas lain', 'Choose another file') : t('Pilih berkas', 'Choose file')}
@@ -194,17 +194,17 @@
       </div>
 
       <div class="v3-stack">
-        <h2 class="v3-sectitle v3-sectitle--sm">{t('Kolom template', 'Template columns')}</h2>
+        <h2 class="v3-sectitle v3-sectitle--sm">{t('Kolom templat', 'Template columns')}</h2>
         <dl class="vw-colguide">
-          <dt>date</dt><dd>{t('Tanggal transaksi dengan format YYYY-MM-DD, contoh 2026-01-15.', 'Transaction date in YYYY-MM-DD format, e.g. 2026-01-15.')}</dd>
+          <dt>date</dt><dd>{t('Gunakan format tanggal YYYY-MM-DD. Contoh: 2026-01-15.', 'Transaction date in YYYY-MM-DD format, e.g. 2026-01-15.')}</dd>
           <dt>kind</dt><dd>{t('Jenis transaksi: expense (pengeluaran) atau income (pemasukan).', 'Transaction type: expense or income.')}</dd>
-          <dt>amount</dt><dd>{t('Nominal rupiah berupa bilangan bulat tanpa titik atau koma, contoh 25000.', 'Rupiah amount as a whole number without dots or commas, e.g. 25000.')}</dd>
+          <dt>amount</dt><dd>{t('Tulis nominal rupiah sebagai bilangan bulat tanpa titik atau koma. Contoh: 25000.', 'Rupiah amount as a whole number without dots or commas, e.g. 25000.')}</dd>
           <dt>account</dt><dd>{t('Nama dompet yang sudah ada. Kosongkan untuk memakai dompet default.', 'Name of an existing wallet. Leave blank to use the default wallet.')}</dd>
-          <dt>category</dt><dd>{t('Nama kategori yang sesuai jenis transaksi. Kosongkan untuk kategori Lain-lain.', 'Category name matching the transaction type. Leave blank for the Other category.')}</dd>
+          <dt>category</dt><dd>{t('Tulis nama kategori yang sesuai dengan jenis transaksi. Kosongkan untuk memakai kategori Lain-lain.', 'Category name matching the transaction type. Leave blank for the Other category.')}</dd>
           <dt>note</dt><dd>{t('Catatan bebas, maksimal 500 karakter.', 'Free-form note, at most 500 characters.')}</dd>
-          <dt>tags</dt><dd>{t('Nama tag dipisahkan tanda | atau ;, contoh harian|kantor. Tag baru dibuat otomatis.', 'Tag names separated by | or ;, e.g. daily|office. New tags are created automatically.')}</dd>
+          <dt>tags</dt><dd>{t('Pisahkan nama tag dengan | atau ;. Contoh: harian|kantor. Aplikasi membuat tag baru secara otomatis.', 'Tag names separated by | or ;, e.g. daily|office. New tags are created automatically.')}</dd>
         </dl>
-        <p class="v3-note">{t('Hanya baris valid yang diimpor. Baris tidak valid dilewati. Transaksi berstatus menunggu atau ditolak tidak diimpor ke saldo dan laporan; di ruang Bisnis yang memakai persetujuan, transaksi tetap mengikuti alur persetujuan setelah diimpor.', 'Only valid rows are imported. Invalid rows are skipped. Transactions pending or rejected are not imported into balances and reports; in a Business space that uses approval, transactions still follow the approval flow after import.')}</p>
+        <p class="v3-note">{t('Aplikasi hanya mengimpor baris yang valid. Transaksi yang menunggu persetujuan atau ditolak tidak masuk ke saldo dan laporan. Di ruang Bisnis yang memakai persetujuan, transaksi tetap mengikuti aturan persetujuan setelah diimpor.', 'Only valid rows are imported. Invalid rows are skipped. Transactions pending or rejected are not imported into balances and reports; in a Business space that uses approval, transactions still follow the approval flow after import.')}</p>
       </div>
     </section>
 
@@ -215,14 +215,14 @@
       </div>
       <p class="v3-hint">
         {t(
-          'Impor seluruh data Bendahara v2 lewat CLI di server. Setiap eksekusi membuat ruang BARU di akun pemilik; foto struk tidak ikut diimpor.',
+          'Impor seluruh data Bendahara v2 lewat CLI di server. Setiap kali dijalankan, perintah ini membuat ruang baru di akun pemilik. Foto struk tidak ikut diimpor.',
           'Import all Bendahara v2 data through the server CLI. Each run creates a NEW space under the owner account; receipt photos are not imported.'
         )}
       </p>
       <pre class="imp-v2__code" aria-label={t('Perintah impor Bendahara v2', 'Bendahara v2 import command')}><code>{'node server/src/import/v2-cli.js <v2.db> <email> [--mode couple] [--dry-run]'}</code></pre>
       <p class="v3-note">
         {t(
-          'Jalankan dari root repositori. Pakai --dry-run dulu untuk melihat ringkasan tanpa menulis data. Opsi --mode: couple, personal, atau business; --name untuk nama ruang baru.',
+          'Jalankan perintah dari folder utama repositori. Gunakan --dry-run terlebih dahulu untuk melihat ringkasan tanpa menulis data. Opsi --mode menerima couple, personal, atau business. Gunakan --name untuk menentukan nama ruang baru.',
           'Run from the repository root. Use --dry-run first to preview the summary without writing data. --mode options: couple, personal, or business; --name for the new space name.'
         )}
       </p>
@@ -238,7 +238,7 @@
           <Badge tone="neutral">{t(s.total + ' baris', s.total + ' rows')}</Badge>
           <Badge tone="success">{s.valid} {t('valid', 'valid')}</Badge>
           {#if s.invalid > 0}<Badge tone="error">{s.invalid} {t('tidak valid', 'invalid')}</Badge>{/if}
-          {#if importedCount > 0}<Badge tone="accent">{importedCount} {t('terimpor', 'imported')}</Badge>{/if}
+          {#if importedCount > 0}<Badge tone="accent">{importedCount} {t('sudah diimpor', 'imported')}</Badge>{/if}
         </div>
       </div>
 
@@ -292,7 +292,7 @@
                   </td>
                   <td>
                     {#if importedRows.has(r.row)}
-                      <Badge tone="success">{t('Terimpor', 'Imported')}</Badge>
+                      <Badge tone="success">{t('Sudah diimpor', 'Imported')}</Badge>
                     {:else if r.valid}
                       <Badge tone="success">{t('Siap', 'Ready')}</Badge>
                     {:else}
@@ -314,12 +314,12 @@
           {:else if importedCount > 0}
             {t('Semua baris valid sudah diimpor.', 'All valid rows have been imported.')}
           {:else}
-            {t('Tidak ada baris valid untuk diimpor. Perbaiki berkas lalu unggah ulang.', 'No valid rows to import. Fix the file and upload it again.')}
+            {t('Tidak ada baris valid untuk diimpor. Perbaiki berkas. Lalu unggah kembali.', 'No valid rows to import. Fix the file and upload it again.')}
           {/if}
         </p>
         <div class="v3-actions">
           {#if importFailures.length > 0 && pendingRows.length > 0}
-            <span class="v3-note">{t('Klik impor lagi untuk mencoba ulang baris yang gagal.', 'Click import again to retry the failed rows.')}</span>
+            <span class="v3-note">{t('Pilih Impor lagi untuk mencoba baris yang gagal.', 'Click import again to retry the failed rows.')}</span>
           {/if}
           <Button variant="primary" icon="check" loading={importing} disabled={importing || pendingRows.length === 0} onclick={confirmImport}>
             {importing ? t('Mengimpor…', 'Importing…') : t('Impor ' + pendingRows.length + ' transaksi', 'Import ' + pendingRows.length + ' transactions')}

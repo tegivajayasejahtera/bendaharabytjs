@@ -423,7 +423,7 @@
     if (listening) { stopVoice(); return; }
     const w = window as any;
     const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!SR) { captureMsg = t('Input suara tidak didukung browser ini.', 'Voice input is not supported by this browser.'); return; }
+    if (!SR) { captureMsg = t('Peramban ini tidak mendukung input suara.', 'Voice input is not supported by this browser.'); return; }
     try {
       captureMsg = '';
       recog = new SR();
@@ -436,18 +436,18 @@
         const amt = parseVoiceAmount(text);
         if (amt && kind !== 'transfer') expr = String(amt);
         note = note.trim() ? note : text.slice(0, 500);
-        captureMsg = amt ? t('Tercatat dari suara: ' + text, 'Recorded from voice: ' + text) : t('Teks suara terisi di catatan; isi nominal manual.', 'Voice text filled into the note; enter the amount manually.');
+        captureMsg = amt ? t('Hasil input suara: ' + text, 'Recorded from voice: ' + text) : t('Teks dari suara masuk ke Catatan. Isi nominal secara manual.', 'Voice text filled into the note; enter the amount manually.');
       };
       recog.onerror = (ev: any) => {
         const code = String(ev?.error || '');
-        captureMsg = code === 'not-allowed' || code === 'service-not-allowed' ? t('Izin mikrofon ditolak.', 'Microphone permission denied.') : t('Suara tidak terdengar jelas. Coba lagi.', 'Voice was not clear. Try again.');
+        captureMsg = code === 'not-allowed' || code === 'service-not-allowed' ? t('Akses ke mikrofon ditolak.', 'Microphone permission denied.') : t('Suara tidak terdengar jelas. Coba lagi.', 'Voice was not clear. Try again.');
       };
       recog.onend = () => { listening = false; recog = null; };
       recog.start();
       listening = true;
     } catch {
       listening = false;
-      captureMsg = t('Input suara gagal dimulai.', 'Voice input failed to start.');
+      captureMsg = t('Gagal memulai input suara.', 'Voice input failed to start.');
     }
   }
 
@@ -458,7 +458,7 @@
     if (!file || captureBusy) return;
     if (file.size > 8 * 1024 * 1024) { captureMsg = t('Foto struk maksimal 8 MB.', 'Receipt photo is at most 8 MB.'); return; }
     captureBusy = true;
-    captureMsg = t('Membaca struk…', 'Reading receipt…');
+    captureMsg = t('Memindai struk…', 'Reading receipt…');
     try {
       const fd = new FormData();
       fd.append('file', file);
@@ -474,12 +474,12 @@
         const hit = cats.find((c) => c.name.toLowerCase() === key) || cats.find((c) => c.name.toLowerCase().includes(key) || key.includes(c.name.toLowerCase()));
         if (hit) categoryId = hit.id;
       }
-      captureMsg = t('Struk terbaca. Periksa nominal, kategori, dan tanggal.', 'Receipt read. Check the amount, category, and date.');
+      captureMsg = t('Struk sudah dipindai. Periksa nominal, kategori, dan tanggal.', 'Receipt read. Check the amount, category, and date.');
     } catch (e) {
       if (e instanceof ApiError && (e.status === 503 || e.code === 'ai_not_configured')) {
-        captureMsg = t('Scan struk belum aktif: server belum memasang kunci AI.', 'Receipt scan is not active yet: the server has not configured an AI key.');
+        captureMsg = t('Pindai struk belum tersedia karena server belum memiliki kunci AI.', 'Receipt scan is not active yet: the server has not configured an AI key.');
       } else {
-        captureMsg = e instanceof Error ? e.message : t('Gagal membaca struk.', 'Failed to read the receipt.');
+        captureMsg = e instanceof Error ? e.message : t('Gagal memindai struk.', 'Failed to read the receipt.');
       }
     } finally {
       captureBusy = false;
@@ -528,13 +528,13 @@
   async function save() {
     if (busy || saved) return;
     if (!valid) {
-      fail(rateMissing ? t('Kurs belum tersedia, isi manual.', 'No rate available yet, enter it manually.') : t('Nominal harus lebih dari 0.', 'Amount must be greater than 0.'));
+      fail(rateMissing ? t('Kurs belum tersedia. Isi kurs secara manual.', 'No rate available yet, enter it manually.') : t('Nominal harus lebih dari 0.', 'Amount must be greater than 0.'));
       if (rateMissing) detail = true;
       return;
     }
-    if (!accountId) return fail(t('Pilih akun', 'Choose an account'));
+    if (!accountId) return fail(t('Pilih dompet', 'Choose an account'));
     if (kind === 'transfer') {
-      if (!toAccountId) return fail(t('Pilih akun tujuan', 'Choose a destination account'));
+      if (!toAccountId) return fail(t('Pilih dompet tujuan', 'Choose a destination account'));
     } else if (!categoryId) return fail(t('Pilih kategori', 'Choose a category'));
     busy = true;
     try {
@@ -596,16 +596,16 @@
       <DraftBanner onrestart={startOver} />
     {/if}
     {#if editing && editing.kind === 'adjustment'}
-      <p class="bd-muted">{t('Penyesuaian saldo tidak bisa diubah. Hapus lalu buat penyesuaian baru dari halaman akun.', 'Balance adjustments cannot be edited. Delete it, then create a new adjustment from the accounts page.')}</p>
+      <p class="bd-muted">{t('Penyesuaian saldo tidak bisa diubah. Hapus penyesuaian ini. Buat penyesuaian baru dari halaman dompet.', 'Balance adjustments cannot be edited. Delete it, then create a new adjustment from the accounts page.')}</p>
     {:else}
       {#if !editing}
-        <div class="capture" aria-label={t('Input cepat', 'Quick input')}>
+        <div class="capture" aria-label={t('Cara catat cepat', 'Quick input')}>
           <button type="button" class="bd-chip" aria-pressed={listening} onclick={startVoice} disabled={captureBusy}>
-            <Icon name={listening ? 'close' : 'mic'} size="sm" /> {listening ? t('Berhenti', 'Stop') : t('Suara', 'Voice')}
+            <Icon name={listening ? 'close' : 'mic'} size="sm" /> {listening ? t('Hentikan input suara', 'Stop') : t('Suara', 'Voice')}
           </button>
           <label class="bd-chip capture__file" class:is-busy={captureBusy}>
             <input type="file" accept="image/*" capture="environment" onchange={onReceiptFile} disabled={captureBusy} />
-            <Icon name="camera" size="sm" /> {captureBusy ? t('Membaca…', 'Reading…') : t('Scan struk', 'Scan receipt')}
+            <Icon name="camera" size="sm" /> {captureBusy ? t('Memindai…', 'Reading…') : t('Pindai struk', 'Scan receipt')}
           </label>
           {#if captureMsg}<span class="capture__msg" role="status">{captureMsg}</span>{/if}
         </div>
@@ -626,19 +626,19 @@
           <div class="bd-caption converted" data-testid="converted-amount">≈ {formatMoney(convertedMinor, accCur)}</div>
         {/if}
         {#if crossCurrency}
-          <MoneyInput label={t('Diterima (' + toCur + ')', 'Received (' + toCur + ')')} bind:value={toAmountText} currency={toCur} placeholder={autoToMinor !== null ? formatNumber(autoToMinor, toCur) : t('Isi nominal', 'Enter amount')} />
+          <MoneyInput label={t('Nominal diterima (' + toCur + ')', 'Received (' + toCur + ')')} bind:value={toAmountText} currency={toCur} placeholder={autoToMinor !== null ? formatNumber(autoToMinor, toCur) : t('Isi nominal', 'Enter amount')} />
         {/if}
         {#if error}<div class="bd-error" role="alert" data-testid="add-error">{error}</div>
-        {:else if rateMissing && typedMinor}<div class="bd-help">{t('Kurs belum tersedia, isi manual di Detail.', 'No rate available yet, enter it manually in Details.')}</div>{/if}
+        {:else if rateMissing && typedMinor}<div class="bd-help">{t('Kurs belum tersedia. Isi kurs di Detail.', 'No rate available yet, enter it manually in Details.')}</div>{/if}
       </div>
       <div class="bd-chips" aria-label={t('Pengaturan transaksi', 'Transaction settings')}>
-        <button type="button" class="bd-chip" onclick={() => (pickAccount = true)} data-testid="account-chip">{account?.name ?? t('Pilih akun', 'Choose account')}<Icon name="chevron-down" size="sm" /></button>
+        <button type="button" class="bd-chip" onclick={() => (pickAccount = true)} data-testid="account-chip">{account?.name ?? t('Pilih dompet', 'Choose account')}<Icon name="chevron-down" size="sm" /></button>
         <button type="button" class="bd-chip" onclick={() => (pickDate = true)} data-testid="date-chip">{dateLabel}<Icon name="chevron-down" size="sm" /></button>
         <button type="button" class="bd-chip" aria-pressed={hasDetail} onclick={() => (detail = true)} data-testid="detail-chip">{t('Detail', 'Details')}<Icon name="chevron-down" size="sm" /></button>
       </div>
       <CategoryGrid
         {tiles} shake={shake && !!error && !error.startsWith('Nominal') && !error.startsWith('Amount')} value={kind === 'transfer' ? toAccountId : categoryId}
-        label={kind === 'transfer' ? t('Ke akun', 'To account') : t('Kategori', 'Category')} isCategory={kind !== 'transfer'}
+        label={kind === 'transfer' ? t('Dompet tujuan', 'To account') : t('Kategori', 'Category')} isCategory={kind !== 'transfer'}
         onpick={(id) => { if (kind === 'transfer') toAccountId = id; else categoryId = id; error = ''; }}
         onmore={() => (kind === 'transfer' ? (pickTo = true) : (pickCategory = true))}
         oncreate={kind === 'transfer' ? undefined : () => (addCategoryOpen = true)}
@@ -675,8 +675,8 @@
   {/snippet}
 </Sheet>
 
-<PickSheet bind:open={pickAccount} title={t('Akun', 'Account')} items={accountItems} value={accountId} onpick={onAccountPicked} />
-<PickSheet bind:open={pickTo} title={t('Ke akun', 'To account')} items={toItems} value={toAccountId} onpick={(id) => (toAccountId = id)} />
+<PickSheet bind:open={pickAccount} title={t('Dompet', 'Account')} items={accountItems} value={accountId} onpick={onAccountPicked} />
+<PickSheet bind:open={pickTo} title={t('Dompet tujuan', 'To account')} items={toItems} value={toAccountId} onpick={(id) => (toAccountId = id)} />
 <PickSheet bind:open={pickCategory} title={t('Kategori', 'Category')} items={catItems} value={categoryId} onpick={(id) => (categoryId = id)} search empty={t('Belum ada kategori.', 'No categories yet.')} actionLabel={t('Tambah kategori', 'Add category')} onaction={() => (addCategoryOpen = true)} />
 <CategoryForm bind:open={addCategoryOpen} kind={kind === 'income' ? 'income' : 'expense'} onsaved={(id) => { if (kind !== 'transfer' && id) categoryId = id; }} />
 <PickSheet bind:open={pickCurrency} title={t('Mata uang', 'Currency')} items={currencyItems} value={typedCur} onpick={(c) => (curChoice = c === accCur ? null : c)} search />

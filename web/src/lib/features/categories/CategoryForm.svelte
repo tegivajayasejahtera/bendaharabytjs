@@ -103,13 +103,13 @@
 
   const k = $derived(existing?.kind ?? kind);
   const parentOptions = $derived([
-    { value: '', label: t('Tanpa induk (kategori utama)', 'No parent (top-level category)') },
+    { value: '', label: t('Jadikan kategori utama', 'No parent (top-level category)') },
     ...ledger.categories.filter((c) => c.kind === k && !c.parent_id && !c.archived && c.id !== existing?.id).map((c) => ({ value: c.id, label: c.name }))
   ]);
 
   async function save() {
     const n = name.trim();
-    if (!n) return void (error = t('Nama kategori wajib diisi.', 'Category name is required.'));
+    if (!n) return void (error = t('Isi nama kategori.', 'Category name is required.'));
     if (n.length > 60) return void (error = t('Nama maksimal 60 karakter.', 'Name is at most 60 characters.'));
     if (ledger.categories.some((c) => c.id !== existing?.id && c.kind === k && c.parent_id === (parent || null) && c.name.toLowerCase() === n.toLowerCase())) {
       return void (error = t('Nama kategori sudah dipakai.', 'Category name is already in use.'));
@@ -137,7 +137,7 @@
   <div class="bd-page" style="gap:var(--space-4)" data-testid="category-form">
     {#if restored}<DraftBanner onrestart={startNew} />{/if}
     <Input label={t('Nama', 'Name')} bind:value={name} {error} required maxlength={60} />
-    {#if !hasChildren && !system}<Select label={t('Induk', 'Parent')} bind:value={parent} options={parentOptions} />{/if}
+    {#if !hasChildren && !system}<Select label={t('Kategori induk', 'Parent')} bind:value={parent} options={parentOptions} />{/if}
     <div class="bd-field">
       <span class="bd-label">{t('Ikon', 'Icon')}</span>
       <div class="bd-chips" style="flex-wrap:wrap">
@@ -152,7 +152,7 @@
     </div>
     <div class="bd-row"><Disc {icon} {colour} /><span class="bd-muted">{t('Pratinjau', 'Preview')}</span></div>
     {#if existing && !system}
-      <Switch bind:checked={archived} label={t('Sembunyikan', 'Hide')} help={t('Tidak muncul saat mencatat, riwayat lama tetap ada.', 'Hidden while recording; older history stays.')} />
+      <Switch bind:checked={archived} label={t('Sembunyikan', 'Hide')} help={t('Kategori ini tidak muncul saat mencatat transaksi. Riwayat transaksi tetap ada.', 'Hidden while recording; older history stays.')} />
       <Button variant="ghost" icon="trash" class="danger-text" onclick={() => (confirmDelete = true)}>{t('Hapus kategori', 'Delete category')}</Button>
     {:else if system}
       <p class="bd-caption">{t('Kategori sistem tidak bisa dihapus atau disembunyikan.', 'System categories cannot be deleted or hidden.')}</p>
@@ -165,6 +165,6 @@
   {/snippet}
 </Sheet>
 <ConfirmDialog
-  bind:open={confirmDelete} title={t('Hapus kategori?', 'Delete category?')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del}
-  message={hasChildren ? t('Subkategorinya ikut dihapus. Transaksi lama tetap ada dan menampilkan "(dihapus)".', 'Its subcategories are deleted too. Old transactions stay and show "(deleted)".') : t('Transaksi lama tetap ada dan menampilkan "(dihapus)".', 'Old transactions stay and show "(deleted)".')}
+  bind:open={confirmDelete} title={t('Hapus kategori?', 'Delete category?')} confirmLabel={t('Hapus kategori', 'Delete')} danger onconfirm={del}
+  message={hasChildren ? t('Subkategori juga akan dihapus. Transaksi lama tetap ada dan menampilkan "(dihapus)".', 'Its subcategories are deleted too. Old transactions stay and show "(deleted)".') : t('Transaksi lama tetap ada dan menampilkan "(dihapus)".', 'Old transactions stay and show "(deleted)".')}
 />

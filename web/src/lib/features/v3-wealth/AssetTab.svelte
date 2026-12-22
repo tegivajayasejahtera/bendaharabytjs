@@ -39,7 +39,7 @@
       items = res.items ?? [];
       summary = res.summary ?? null;
     } catch (e) {
-      loadError = errorText(e, t('Aset tetap tidak dapat dimuat.', 'Fixed assets could not be loaded.'));
+      loadError = errorText(e, t('Gagal memuat aset tetap.', 'Fixed assets could not be loaded.'));
     } finally {
       loading = false;
     }
@@ -119,28 +119,28 @@
     else if (cleanName.length > 120) errs.name = t('Nama maksimal 120 karakter.', 'Name is at most 120 characters.');
     const pv = parseMoneyField(purchaseValue, cur);
     if (pv === null) errs.purchase_value = t('Harga perolehan wajib diisi.', 'Purchase cost is required.');
-    else if (pv < 0) errs.purchase_value = t('Harga perolehan tidak boleh negatif.', 'Purchase cost cannot be negative.');
+    else if (pv < 0) errs.purchase_value = t('Masukkan harga perolehan 0 atau lebih.', 'Purchase cost cannot be negative.');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(purchaseDate)) errs.purchase_date = t('Tanggal pembelian wajib diisi.', 'Purchase date is required.');
     const rate = parseDecimal(depRate);
     let life: number | null = null;
     if (depMethod === 'straight_line') {
       if (usefulLife.trim() !== '') {
         const n = Number(usefulLife);
-        if (!Number.isInteger(n) || n < 1 || n > 1200) errs.useful_life_months = t('Umur manfaat 1–1200 bulan.', 'Useful life is 1–1200 months.');
+        if (!Number.isInteger(n) || n < 1 || n > 1200) errs.useful_life_months = t('Masukkan umur manfaat antara 1 dan 1200 bulan.', 'Useful life is 1–1200 months.');
         else life = n;
       } else if (rate === null || rate <= 0) {
         errs.useful_life_months = t('Isi umur manfaat atau tarif penyusutan.', 'Fill in the useful life or depreciation rate.');
       }
-      if (rate !== null && (rate < 0 || rate > 100)) errs.depreciation_rate = t('Tarif 0–100%.', 'Rate is 0–100%.');
+      if (rate !== null && (rate < 0 || rate > 100)) errs.depreciation_rate = t('Masukkan tarif penyusutan antara 0% dan 100%.', 'Rate is 0–100%.');
     } else if (depMethod === 'declining') {
-      if (rate === null || rate <= 0 || rate > 100) errs.depreciation_rate = t('Tarif wajib 0–100% dan lebih dari 0.', 'Rate must be 0–100% and greater than 0.');
+      if (rate === null || rate <= 0 || rate > 100) errs.depreciation_rate = t('Masukkan tarif penyusutan lebih dari 0% dan maksimal 100%.', 'Rate must be 0–100% and greater than 0.');
     }
     const share = parseDecimal(ownershipShare);
-    if (share === null || share <= 0 || share > 100) errs.ownership_share = t('Porsi kepemilikan 0–100% (lebih dari 0).', 'Ownership share is 0–100% (greater than 0).');
+    if (share === null || share <= 0 || share > 100) errs.ownership_share = t('Masukkan porsi kepemilikan lebih dari 0% dan maksimal 100%.', 'Ownership share is 0–100% (greater than 0).');
     let cv: number | null = null;
     if (currentValue.trim() !== '') {
       const v = parseMoneyField(currentValue, cur);
-      if (v === null || v < 0) errs.current_value = t('Nilai kini tidak valid.', 'Invalid current value.');
+      if (v === null || v < 0) errs.current_value = t('Masukkan nilai kini 0 atau lebih.', 'Invalid current value.');
       else cv = v;
     }
     if (note.length > 1000) errs.note = t('Catatan maksimal 1000 karakter.', 'Note is at most 1000 characters.');
@@ -177,7 +177,7 @@
       sheetOpen = false;
       await load();
     } catch (e) {
-      formError = errorText(e, t('Aset tidak dapat disimpan.', 'Asset could not be saved.'));
+      formError = errorText(e, t('Gagal menyimpan aset.', 'Asset could not be saved.'));
     } finally {
       saving = false;
     }
@@ -202,7 +202,7 @@
       deleting = null;
       await load();
     } catch (e) {
-      toast(errorText(e, t('Aset tidak dapat dihapus.', 'Asset could not be deleted.')), { tone: 'error' });
+      toast(errorText(e, t('Gagal menghapus aset.', 'Asset could not be deleted.')), { tone: 'error' });
     }
   }
 
@@ -233,7 +233,7 @@
   </div>
 
   <div class="vw-sechead">
-    <p class="v3-hint">{t('Catat properti, kendaraan, perhiasan, dan barang bernilai lain. Nilai kini dihitung otomatis dari penyusutan atau diisi manual.', 'Record property, vehicles, jewelry, and other valuable items. Current value is calculated automatically from depreciation or entered manually.')}</p>
+    <p class="v3-hint">{t('Catat properti, kendaraan, perhiasan, dan barang bernilai lain. Bendahara menghitung nilai kini dari penyusutan, kecuali jika kamu mengisinya sendiri.', 'Record property, vehicles, jewelry, and other valuable items. Current value is calculated automatically from depreciation or entered manually.')}</p>
     {#if !readOnly}
       <Button variant="primary" icon="plus" onclick={openCreate}>{t('Tambah aset', 'Add asset')}</Button>
     {/if}
@@ -326,14 +326,14 @@
     {#if depMethod !== 'none'}
       <div class="v3-fields v3-fields--row">
         {#if depMethod === 'straight_line'}
-          <Input label={t('Umur manfaat (bulan)', 'Useful life (months)')} inputmode="numeric" bind:value={usefulLife} error={errors.useful_life_months} help={t('Kosongkan jika memakai tarif.', 'Leave blank if using a rate.')} placeholder={t('Contoh: 60', 'Example: 60')} />
+          <Input label={t('Umur manfaat (bulan)', 'Useful life (months)')} inputmode="numeric" bind:value={usefulLife} error={errors.useful_life_months} help={t('Jika memakai tarif penyusutan, biarkan umur manfaat kosong.', 'Leave blank if using a rate.')} placeholder={t('Contoh: 60', 'Example: 60')} />
         {/if}
         <Input label={t('Tarif penyusutan (%/tahun)', 'Depreciation rate (%/year)')} inputmode="decimal" bind:value={depRate} error={errors.depreciation_rate} placeholder="0" />
       </div>
     {/if}
     <div class="v3-fields v3-fields--row">
       <Input label={t('Porsi kepemilikan (%)', 'Ownership share (%)')} inputmode="decimal" bind:value={ownershipShare} required error={errors.ownership_share} help={t('Bagian keluarga atas aset ini.', 'The family\'s share of this asset.')} />
-      <MoneyInput label={t('Nilai kini (opsional)', 'Current value (optional)')} bind:value={currentValue} currency={cur} error={errors.current_value} help={t('Kosongkan agar dihitung dari penyusutan.', 'Leave blank to calculate from depreciation.')} />
+      <MoneyInput label={t('Nilai kini (opsional)', 'Current value (optional)')} bind:value={currentValue} currency={cur} error={errors.current_value} help={t('Jika kosong, Bendahara menghitung nilai kini dari penyusutan.', 'Leave blank to calculate from depreciation.')} />
     </div>
     <Textarea label={t('Catatan', 'Note')} bind:value={note} rows={2} maxlength={1000} error={errors.note} placeholder={t('Nomor sertifikat, lokasi, atau keterangan lain.', 'Certificate number, location, or other details.')} />  </form>
 
@@ -347,8 +347,8 @@
 <ConfirmDialog
   bind:open={confirmOpen}
   title={t('Hapus aset tetap?', 'Delete fixed asset?')}
-  message={deleting ? t('Aset "' + deleting.name + '" akan dihapus dari daftar.', 'The asset "' + deleting.name + '" will be deleted from the list.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  message={deleting ? t('Bendahara akan menghapus aset "' + deleting.name + '" dari daftar.', 'The asset "' + deleting.name + '" will be deleted from the list.') : ''}
+  confirmLabel={t('Hapus aset tetap', 'Delete')}
   danger
   onconfirm={doDelete}
   oncancel={() => (deleting = null)}

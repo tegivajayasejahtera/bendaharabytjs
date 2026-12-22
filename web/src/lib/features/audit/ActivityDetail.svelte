@@ -41,7 +41,7 @@
         <dl class="facts">
           <dt>{t('Oleh', 'By')}</dt><dd>{who}</dd>
           <dt>{t('Waktu', 'Time')}</dt><dd>{stamp} <span class="bd-muted">({rel})</span></dd>
-          <dt>{t('Aksi', 'Action')}</dt><dd>{model.action}</dd>
+          <dt>{t('Tindakan', 'Action')}</dt><dd>{model.action}</dd>
           <dt>{t('Jumlah data', 'Records')}</dt><dd>{model.total} {t('data', 'records')}</dd>
         </dl>
       </div>

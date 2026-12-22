@@ -88,14 +88,14 @@ export async function api<T = unknown>(path: string, opts: ApiOptions = {}): Pro
     try {
       data = JSON.parse(text);
     } catch {
-      if (res.ok) throw new ApiError(res.status, 'bad_response', 'Respons server tidak valid.');
+      if (res.ok) throw new ApiError(res.status, 'bad_response', 'Aplikasi tidak dapat membaca respons server.');
     }
   }
   if (!res.ok) {
     const d = (data ?? {}) as { error?: string; code?: string; details?: unknown };
     if (res.status === 401 && d.code === 'unauthorized') onAuthLost?.();
     if (res.status === 423 && (d.code === 'pin_locked' || d.code === 'org_pin_required')) onLocked?.(d.code);
-    throw new ApiError(res.status, d.code ?? 'http_' + res.status, d.error ?? 'Terjadi kesalahan di server.', d.details, data);
+    throw new ApiError(res.status, d.code ?? 'http_' + res.status, d.error ?? 'Server mengalami kesalahan.', d.details, data);
   }
   return data as T;
 }

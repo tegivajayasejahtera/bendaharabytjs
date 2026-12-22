@@ -22,6 +22,6 @@
   {#snippet footer()}
     <Button variant="ghost" onclick={() => { open = false; oncancel?.(); }}>{cancelLabel || t('Batal', 'Cancel')}</Button>
     <span class="bd-spacer"></span>
-    <Button variant={danger ? 'danger' : 'primary'} loading={busy} onclick={go}>{confirmLabel || t('Ya', 'Yes')}</Button>
+    <Button variant={danger ? 'danger' : 'primary'} loading={busy} onclick={go}>{confirmLabel || t('Lanjutkan', 'Yes')}</Button>
   {/snippet}
 </Sheet>

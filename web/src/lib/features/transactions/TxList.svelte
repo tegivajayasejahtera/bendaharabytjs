@@ -104,7 +104,7 @@
     if (pick === 'tag') return ledger.tags.map((tg) => ({ id: tg.id, label: tg.name, icon: 'tag', colour: tg.colour }));
     return [];
   });
-  const pickTitle = $derived({ '': '', account: t('Akun', 'Account'), category: t('Kategori', 'Category'), member: t('Oleh', 'By'), tag: t('Tag', 'Tag') }[pick]);
+  const pickTitle = $derived({ '': '', account: t('Dompet', 'Account'), category: t('Kategori', 'Category'), member: t('Oleh', 'By'), tag: t('Tag', 'Tag') }[pick]);
   function open(p: typeof pick) {
     pick = p;
     pickOpen = true;
@@ -136,7 +136,7 @@
       {#each KINDS as k (k.id)}
         <button type="button" class="bd-chip" aria-pressed={kindF === k.id} onclick={() => (kindF = k.id)}>{k.label}</button>
       {/each}
-      <button type="button" class="bd-chip" aria-pressed={!!accountF} onclick={() => open('account')}>{accountF ? (ledger.account(accountF)?.name ?? t('Akun', 'Account')) : t('Akun', 'Account')}</button>
+      <button type="button" class="bd-chip" aria-pressed={!!accountF} onclick={() => open('account')}>{accountF ? (ledger.account(accountF)?.name ?? t('Dompet', 'Account')) : t('Dompet', 'Account')}</button>
       <button type="button" class="bd-chip" aria-pressed={!!categoryF} onclick={() => open('category')}>{categoryF ? (ledger.category(categoryF)?.name ?? t('Kategori', 'Category')) : t('Kategori', 'Category')}</button>
       <button type="button" class="bd-chip" aria-pressed={!!memberF} onclick={() => open('member')}>{memberF ? (ledger.member(memberF)?.display_name ?? t('Oleh', 'By')) : t('Oleh', 'By')}</button>
       <button type="button" class="bd-chip" aria-pressed={!!tagF} onclick={() => open('tag')}>{tagF ? (ledger.tags.find((tg) => tg.id === tagF)?.name ?? t('Tag', 'Tag')) : t('Tag', 'Tag')}</button>
@@ -148,11 +148,11 @@
   {:else if filtered.length === 0}
     {#if monthTx.length === 0}
       <EmptyState
-        icon="receipt" title={t('Belum ada catatan di ', 'No entries in ') + monthName(month)} body={t('Catat belanja pertama bulan ini supaya anggaran dan statistik mulai terisi.', 'Record the first spending this month so budgets and statistics start filling in.')}
+        icon="receipt" title={t('Belum ada transaksi pada ', 'No entries in ') + monthName(month)} body={t('Catat pengeluaran pertama bulan ini untuk mengisi anggaran dan statistik.', 'Record the first spending this month so budgets and statistics start filling in.')}
         actionLabel={t('Catat transaksi', 'Record transaction')} onaction={() => ui.openAdd()}
       />
     {:else}
-      <EmptyState icon="filter" title={t('Tidak ada yang cocok', 'Nothing matches')} body={t('Coba hapus satu filter.', 'Try removing one filter.')} actionLabel={t('Hapus filter', 'Clear filters')} onaction={clearFilters} />
+      <EmptyState icon="filter" title={t('Tidak ada transaksi yang cocok', 'Nothing matches')} body={t('Coba hapus satu filter.', 'Try removing one filter.')} actionLabel={t('Hapus semua filter', 'Clear filters')} onaction={clearFilters} />
     {/if}
   {:else}
     <div class="bd-card" data-testid="tx-list">

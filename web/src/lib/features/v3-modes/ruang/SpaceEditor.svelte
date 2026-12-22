@@ -53,7 +53,7 @@
     try {
       logo = await fileToLogoDataUrl(file);
     } catch (err) {
-      logoError = errorText(err, t('Logo tidak dapat diproses.', 'The logo could not be processed.'));
+      logoError = errorText(err, t('Gagal memproses logo.', 'The logo could not be processed.'));
     } finally {
       logoBusy = false;
     }
@@ -87,7 +87,7 @@
     if (space.mode === 'couple') {
       const threshold = readThreshold(reviewThresholdText);
       if (threshold === null) {
-        saveError = t('Ambang konfirmasi tidak valid.', 'Invalid confirmation threshold.');
+        saveError = t('Batas nominal untuk konfirmasi tidak valid.', 'Invalid confirmation threshold.');
         return;
       }
       patch.review_threshold = threshold;
@@ -102,12 +102,12 @@
         description: description.trim().slice(0, 300)
       };
       if (JSON.stringify(prof).length > 4000) {
-        saveError = t('Profil usaha terlalu panjang. Ringkas isiannya.', 'The business profile is too long. Shorten the fields.');
+        saveError = t('Profil usaha terlalu panjang. Persingkat isi profil.', 'The business profile is too long. Shorten the fields.');
         return;
       }
       const threshold = readThreshold(approvalThresholdText);
       if (threshold === null) {
-        saveError = t('Ambang persetujuan tidak valid.', 'Invalid approval threshold.');
+        saveError = t('Batas nominal untuk persetujuan tidak valid.', 'Invalid approval threshold.');
         return;
       }
       patch.profile = prof;
@@ -121,7 +121,7 @@
       onupdated(res.space);
       toast(t('Pengaturan ruang disimpan.', 'Space settings saved.'), { tone: 'success' });
     } catch (e) {
-      saveError = errorText(e, t('Pengaturan ruang tidak dapat disimpan.', 'Space settings could not be saved.'));
+      saveError = errorText(e, t('Gagal menyimpan pengaturan ruang.', 'Space settings could not be saved.'));
     } finally {
       saving = false;
     }
@@ -145,7 +145,7 @@
   async function savePin() {
     if (pinBusy) return;
     if (!/^\d{6}$/.test(pin)) {
-      pinError = t('PIN harus 6 digit angka.', 'The PIN must be 6 digits.');
+      pinError = t('Masukkan PIN 6 digit.', 'The PIN must be 6 digits.');
       return;
     }
     pinBusy = true;
@@ -171,9 +171,9 @@
       }
       onupdated({ ...space, org_pin_enabled: true });
       pin = '';
-      toast(unlocked ? t('PIN organisasi aktif. Simpan PIN baik-baik.', 'Organization PIN enabled. Keep the PIN safe.') : t('PIN organisasi aktif. Masukkan PIN untuk membuka ruang.', 'Organization PIN enabled. Enter the PIN to open the space.'), { tone: 'success' });
+      toast(unlocked ? t('PIN organisasi aktif. Simpan PIN di tempat aman.', 'Organization PIN enabled. Keep the PIN safe.') : t('PIN organisasi aktif. Masukkan PIN untuk membuka ruang.', 'Organization PIN enabled. Enter the PIN to open the space.'), { tone: 'success' });
     } catch (e) {
-      pinError = errorText(e, t('PIN organisasi tidak dapat disimpan.', 'Organization PIN could not be saved.'));
+      pinError = errorText(e, t('Gagal menyimpan PIN organisasi.', 'Organization PIN could not be saved.'));
     } finally {
       pinBusy = false;
     }
@@ -193,8 +193,8 @@
       onupdated({ ...space, org_pin_enabled: false });
       toast(t('PIN organisasi dihapus.', 'Organization PIN removed.'), { tone: 'success' });
     } catch (e) {
-      pinError = errorText(e, t('PIN organisasi tidak dapat dihapus.', 'Organization PIN could not be removed.'));
-      toast(errorText(e, t('PIN organisasi tidak dapat dihapus.', 'Organization PIN could not be removed.')), { tone: 'error' });
+      pinError = errorText(e, t('Gagal menghapus PIN organisasi.', 'Organization PIN could not be removed.'));
+      toast(errorText(e, t('Gagal menghapus PIN organisasi.', 'Organization PIN could not be removed.')), { tone: 'error' });
     }
   }
 </script>
@@ -222,7 +222,7 @@
       <div class="v3-kv"><span>{t('Situs web', 'Website')}</span><span>{website || '—'}</span></div>
       <div class="v3-kv"><span>{t('Alamat', 'Address')}</span><span>{address || '—'}</span></div>
       <div class="v3-kv"><span>{t('Persetujuan Owner', 'Owner approval')}</span><span>{space.approval_required ? t('Aktif', 'Active') : t('Nonaktif', 'Inactive')}</span></div>
-      <div class="v3-kv"><span>{t('Ambang persetujuan', 'Approval threshold')}</span><span>{Number(space.approval_threshold ?? 0) > 0 ? money(Number(space.approval_threshold ?? 0), cur) : t('Semua transaksi', 'All transactions')}</span></div>
+      <div class="v3-kv"><span>{t('Batas nominal untuk persetujuan', 'Approval threshold')}</span><span>{Number(space.approval_threshold ?? 0) > 0 ? money(Number(space.approval_threshold ?? 0), cur) : t('Semua transaksi', 'All transactions')}</span></div>
       <div class="v3-kv"><span>{t('PIN organisasi', 'Organization PIN')}</span><span>{pinEnabled ? t('Aktif', 'Active') : t('Nonaktif', 'Inactive')}</span></div>
     </div>
   </section>
@@ -260,7 +260,7 @@
                 class="bd-input"
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
-                aria-label={t('Pilih file logo ruang', 'Choose space logo file')}
+                aria-label={t('Pilih berkas logo ruang', 'Choose space logo file')}
                 onchange={onLogoPick}
                 disabled={logoBusy}
               />
@@ -273,7 +273,7 @@
               {#if logoError}
                 <span class="bd-error" role="alert">{logoError}</span>
               {/if}
-              <span class="v3-note">{t('PNG, JPG, atau WebP. Gambar dikecilkan otomatis agar logo ≤ 120 KB.', 'PNG, JPG, or WebP. The image is shrunk automatically so the logo is ≤ 120 KB.')}</span>
+              <span class="v3-note">{t('Pilih gambar PNG, JPG, atau WebP. Bendahara mengecilkan ukuran berkas logo hingga maksimal 120 KB.', 'PNG, JPG, or WebP. The image is shrunk automatically so the logo is ≤ 120 KB.')}</span>
             </div>
           </div>
         </div>
@@ -289,7 +289,7 @@
           </div>
           <Input label={t('Situs web', 'Website')} bind:value={website} maxlength={300} placeholder="https://contoh.com" />
           <Textarea label={t('Alamat', 'Address')} bind:value={address} rows={2} maxlength={300} placeholder={t('Alamat usaha atau kantor', 'Business or office address')} />
-          <Textarea label={t('Deskripsi singkat', 'Short description')} bind:value={description} rows={3} maxlength={300} placeholder={t('Ceritakan singkat tentang usaha ini', 'Briefly describe this business')} />
+          <Textarea label={t('Deskripsi singkat', 'Short description')} bind:value={description} rows={3} maxlength={300} placeholder={t('Jelaskan usaha ini secara singkat', 'Briefly describe this business')} />
         </div>
       {/if}
 
@@ -300,28 +300,28 @@
         <h3 class="v3-sectitle v3-sectitle--sm">{space.mode === 'couple' ? t('Aturan pasangan', 'Couple rules') : t('Aturan persetujuan', 'Approval rules')}</h3>
         {#if space.mode === 'couple'}
           <MoneyInput
-            label={t('Ambang konfirmasi transaksi besar', 'Large transaction confirmation threshold')}
+            label={t('Batas nominal untuk konfirmasi transaksi besar', 'Large transaction confirmation threshold')}
             bind:value={reviewThresholdText}
             currency={cur}
             placeholder="0"
-            help={t('Transaksi pasanganmu dengan nominal mulai nilai ini muncul di menu Konfirmasi untuk ditandai sudah dilihat atau diapresiasi. Isi 0 untuk mematikan.', 'Your partner\'s transactions at or above this amount appear in the Confirmation menu to be marked as seen or appreciated. Enter 0 to turn this off.')}
+            help={t('Menu Konfirmasi menampilkan transaksi pasanganmu yang mencapai atau melebihi batas ini. Tandai transaksi sebagai sudah dilihat atau beri apresiasi di menu itu. Isi 0 untuk mematikan konfirmasi.', 'Your partner\'s transactions at or above this amount appear in the Confirmation menu to be marked as seen or appreciated. Enter 0 to turn this off.')}
           />
-          <p class="v3-note">{t('Pasanganmu tetap bisa melihat semua transaksi. Ambang ini hanya menentukan transaksi mana yang meminta konfirmasi.', 'Your partner can still see all transactions. This threshold only determines which transactions ask for confirmation.')}</p>
+          <p class="v3-note">{t('Pasanganmu tetap bisa melihat semua transaksi. Batas nominal ini hanya menentukan transaksi yang perlu konfirmasi.', 'Your partner can still see all transactions. This threshold only determines which transactions ask for confirmation.')}</p>
         {:else}
           <Switch
             bind:checked={approvalRequired}
             label={t('Perlu persetujuan Owner', 'Require Owner approval')}
-            help={t('Jika aktif, transaksi anggota menunggu persetujuan Owner sebelum dihitung di saldo dan laporan.', 'When active, member transactions wait for Owner approval before counting toward balances and reports.')}
+            help={t('Jika pengaturan ini aktif, transaksi anggota menunggu persetujuan Owner. Bendahara baru memasukkan transaksi tersebut ke saldo dan laporan setelah Owner menyetujuinya.', 'When active, member transactions wait for Owner approval before counting toward balances and reports.')}
           />
           <MoneyInput
-            label={t('Ambang persetujuan', 'Approval threshold')}
+            label={t('Batas nominal untuk persetujuan', 'Approval threshold')}
             bind:value={approvalThresholdText}
             currency={cur}
             placeholder="0"
             disabled={!approvalRequired}
-            help={t('Transaksi anggota mulai nominal ini yang perlu disetujui. Isi 0 agar semua transaksi anggota perlu disetujui.', 'Member transactions at or above this amount need approval. Enter 0 so every member transaction needs approval.')}
+            help={t('Owner harus menyetujui transaksi anggota dengan nominal sebesar batas ini atau lebih. Isi 0 agar Owner harus menyetujui semua transaksi anggota.', 'Member transactions at or above this amount need approval. Enter 0 so every member transaction needs approval.')}
           />
-          <p class="v3-note">{t('Transaksi milik Owner sendiri tidak memerlukan persetujuan. Pengaturan ini bisa diubah kapan saja.', 'The Owner\'s own transactions do not need approval. These settings can be changed at any time.')}</p>
+          <p class="v3-note">{t('Transaksi Owner tidak perlu persetujuan. Owner bisa mengubah pengaturan ini kapan saja.', 'The Owner\'s own transactions do not need approval. These settings can be changed at any time.')}</p>
         {/if}
       </div>
 
@@ -339,7 +339,7 @@
           <Badge tone={pinEnabled ? 'success' : 'neutral'}>{pinEnabled ? t('Aktif', 'Active') : t('Nonaktif', 'Inactive')}</Badge>
         </div>
         <p class="v3-hint">
-          {t('PIN organisasi (6 digit) melindungi data ruang Bisnis. Saat aktif, siapa pun yang membuka ruang ini di perangkat atau sesi baru harus memasukkan PIN. Simpan PIN baik-baik karena tidak bisa dilihat lagi.', 'The 6-digit organization PIN protects Business space data. When active, anyone opening this space on a new device or session must enter the PIN. Keep the PIN safe because it cannot be viewed again.')}
+          {t('PIN organisasi 6 digit melindungi data ruang Bisnis. Jika PIN aktif, siapa pun harus memasukkan PIN untuk membuka ruang ini di perangkat atau sesi baru. Simpan PIN di tempat aman. PIN tidak bisa dilihat lagi.', 'The 6-digit organization PIN protects Business space data. When active, anyone opening this space on a new device or session must enter the PIN. Keep the PIN safe because it cannot be viewed again.')}
         </p>
         {#if pinError}
           <div class="bd-alert bd-alert--error" role="alert">
@@ -375,7 +375,7 @@
   <ConfirmDialog
     bind:open={confirmRemovePin}
     title={t('Hapus PIN organisasi?', 'Remove organization PIN?')}
-    message={t('Tanpa PIN, siapa pun yang punya akses ke ruang Bisnis ini bisa membuka datanya tanpa verifikasi PIN.', 'Without a PIN, anyone with access to this Business space can open its data without PIN verification.')}
+    message={t('Setelah PIN dihapus, orang yang punya akses ke ruang Bisnis ini bisa membuka datanya tanpa PIN.', 'Without a PIN, anyone with access to this Business space can open its data without PIN verification.')}
     confirmLabel={t('Hapus PIN', 'Remove PIN')}
     danger
     onconfirm={doRemovePin}

@@ -33,7 +33,7 @@
 
   export function validate(): string | null {
     const n = data!.name.trim();
-    if (!n || n.length > 30) return (error = t('Nama tampilan 1–30 karakter.', 'Display name must be 1–30 characters.'));
+    if (!n || n.length > 30) return (error = t('Isi nama tampilan dengan 1–30 karakter.', 'Display name must be 1–30 characters.'));
     if (ledger.members.some((m) => m.id !== data!.id && m.colour === data!.colour)) return (error = t('Warna sudah dipakai anggota lain.', 'That colour is already used by another member.'));
     error = '';
     return null;
@@ -67,7 +67,7 @@
 </script>
 
 <div class="bd-page" style="gap:var(--space-4)">
-  <p class="bd-muted">{t('Atur identitas Anda di buku kas ini: nama tampilan, warna, dan foto profil.', 'Set your identity in this ledger: display name, colour, and profile photo.')}</p>
+  <p class="bd-muted">{t('Atur profil di ruang ini. Isi nama tampilan. Pilih warna dan foto profil.', 'Set your identity in this ledger: display name, colour, and profile photo.')}</p>
   <div class="bd-card bd-card--pad bd-page" style="gap:var(--space-3)" data-testid="member-row">
     <div class="bd-row" style="gap:var(--space-3);align-items:center">
       <Avatar name={data.name} colour={data.colour} src={data.photo ?? undefined} size="lg" />

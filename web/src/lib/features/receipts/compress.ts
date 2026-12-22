@@ -45,7 +45,7 @@ const defaultDeps: CompressDeps = {
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        rej(new CompressError(t('Foto tidak bisa dibaca.', 'Photo could not be read.')));
+        rej(new CompressError(t('Gagal membaca foto.', 'Photo could not be read.')));
       };
       img.src = url;
     });
@@ -74,5 +74,5 @@ export async function compressReceipt(file: Blob, deps: CompressDeps = defaultDe
       }
     }
   }
-  throw new CompressError(t('Foto terlalu besar untuk dikecilkan. Coba foto lain.', 'Photo is too large to shrink. Try another photo.'));
+  throw new CompressError(t('Ukuran berkas foto masih terlalu besar setelah dikompres. Pilih foto lain.', 'Photo is too large to shrink. Try another photo.'));
 }

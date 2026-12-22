@@ -42,9 +42,9 @@ export function passwordFieldMessage(code: PasswordErrorCode, field: PasswordFie
     case 'too_long':
       return tr('Kata sandi baru maksimal ' + MAX_PASSWORD_LENGTH + ' karakter.', 'New password must be at most ' + MAX_PASSWORD_LENGTH + ' characters.');
     case 'same':
-      return tr('Kata sandi baru tidak boleh sama dengan yang sekarang.', 'New password must differ from the current one.');
+      return tr('Gunakan kata sandi yang berbeda dari kata sandi saat ini.', 'New password must differ from the current one.');
     case 'mismatch':
-      return tr('Ulangi kata sandi baru harus sama.', 'The repeated password must match.');
+      return tr('Masukkan ulang kata sandi baru yang sama.', 'The repeated password must match.');
   }
 }
 

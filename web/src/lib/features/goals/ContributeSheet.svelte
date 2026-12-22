@@ -49,13 +49,13 @@
 
 <Sheet bind:open title={t('Tambah setoran', 'Add contribution')}>
   <div class="cs">
-    <p class="bd-muted" style="margin:0">{t('Untuk tujuan', 'For goal')} {goal?.name}</p>
+    <p class="bd-muted" style="margin:0">{t('Untuk target', 'For goal')} {goal?.name}</p>
     <AmountField bind:value={amount} label={t('Nominal', 'Amount')} error={err} autofocus />
     {#if accounts.length}
-      <Select bind:value={from} label={goalAcc ? t('Dari akun', 'From account') : t('Akun', 'Account')} options={accounts.map((a) => ({ value: a.id, label: a.name }))}
-        help={goalAcc ? undefined : t('Setoran dicatat sebagai pemasukan ke akun ini.', 'The contribution is recorded as income to this account.')} />
+      <Select bind:value={from} label={goalAcc ? t('Dompet sumber setoran', 'From account') : t('Dompet', 'Account')} options={accounts.map((a) => ({ value: a.id, label: a.name }))}
+        help={goalAcc ? undefined : t('Bendahara mencatat setoran sebagai pemasukan ke dompet ini.', 'The contribution is recorded as income to this account.')} />
     {:else}
-      <p class="bd-muted">{t('Belum ada akun kas atau bank dalam rupiah.', 'No cash or bank account in rupiah yet.')}</p>
+      <p class="bd-muted">{t('Belum ada dompet tunai, rekening bank, atau dompet digital dalam rupiah.', 'No cash or bank account in rupiah yet.')}</p>
     {/if}
     {#if goalAcc}<p class="bd-caption" style="margin:0">{t('Masuk ke', 'Goes to')} {goalAcc.name}</p>{/if}
   </div>

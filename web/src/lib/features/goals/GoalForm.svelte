@@ -109,9 +109,9 @@
   });
 
   const errors = $derived({
-    name: submitted && !name.trim() ? t('Nama wajib diisi.', 'Name is required.') : '',
+    name: submitted && !name.trim() ? t('Isi nama target.', 'Name is required.') : '',
     target: submitted && target <= 0 ? t('Target harus lebih dari 0.', 'Target must be greater than 0.') : '',
-    date: submitted && date && !goalId && date < session.today ? t('Tanggal target tidak boleh di masa lalu.', 'Target date cannot be in the past.') : ''
+    date: submitted && date && !goalId && date < session.today ? t('Pilih hari ini atau tanggal setelahnya.', 'Target date cannot be in the past.') : ''
   });
 
   async function save() {
@@ -124,7 +124,7 @@
     try {
       const g = await saveGoal({ id: goalId ?? undefined, name: name.trim().slice(0, 60), target_amount: target, target_date: date || null, account_id: account || null, initial_amount: account ? 0 : initial, icon, colour });
       haptic('success');
-      toast(goalId ? t('Tujuan diperbarui', 'Goal updated') : t('Tujuan ditambahkan', 'Goal added'), { tone: 'success' });
+      toast(goalId ? t('Target diperbarui', 'Goal updated') : t('Target ditambahkan', 'Goal added'), { tone: 'success' });
       clearDraft(draftName);
       open = false;
       if (!goalId) void goto(base + '/tujuan/' + g.id);
@@ -140,13 +140,13 @@
   }
 </script>
 
-<Sheet bind:open title={goalId ? t('Ubah tujuan', 'Edit goal') : t('Tambah tujuan', 'Add goal')}>
+<Sheet bind:open title={goalId ? t('Ubah target', 'Edit goal') : t('Tambah target', 'Add goal')}>
   <div class="gf">
     {#if restored}<DraftBanner onrestart={startNew} />{/if}
-    <Input bind:value={name} label={t('Nama tujuan', 'Goal name')} placeholder={t('Liburan Jepang', 'Trip to Japan')} maxlength={60} error={errors.name} />
+    <Input bind:value={name} label={t('Nama target', 'Goal name')} placeholder={t('Liburan Jepang', 'Trip to Japan')} maxlength={60} error={errors.name} />
     <AmountField bind:value={target} label={t('Target', 'Target')} error={errors.target} />
     <Input type="date" bind:value={date} label={t('Tanggal target (opsional)', 'Target date (optional)')} error={errors.date} />
-    <Select bind:value={account} label={t('Akun tabungan (opsional)', 'Savings account (optional)')} help={t('Bila dipilih, kemajuan mengikuti saldo akun itu.', 'If chosen, progress follows that account\'s balance.')} options={[{ value: '', label: t('Tanpa akun', 'No account') }, ...accounts.map((a) => ({ value: a.id, label: a.name }))]} />
+    <Select bind:value={account} label={t('Dompet tabungan (opsional)', 'Savings account (optional)')} help={t('Jika memilih dompet, jumlah terkumpul mengikuti saldo dompet itu.', 'If chosen, progress follows that account\'s balance.')} options={[{ value: '', label: t('Tanpa dompet', 'No account') }, ...accounts.map((a) => ({ value: a.id, label: a.name }))]} />
     {#if !account}<AmountField bind:value={initial} label={t('Sudah terkumpul', 'Already saved')} />{/if}
     <div>
       <span class="bd-label">{t('Ikon', 'Icon')}</span>
@@ -163,7 +163,7 @@
     <Button variant="primary" loading={busy} onclick={save}>{t('Simpan', 'Save')}</Button>
   {/snippet}
 </Sheet>
-<ConfirmDialog bind:open={confirmDel} title={t('Hapus tujuan?', 'Delete goal?')} message={t('Tujuan ' + name + ' dihapus. Catatan setoran tetap ada.', 'Goal ' + name + ' will be deleted. Contribution records stay.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+<ConfirmDialog bind:open={confirmDel} title={t('Hapus target?', 'Delete goal?')} message={t('Target ' + name + ' akan dihapus. Catatan setoran tetap ada.', 'Goal ' + name + ' will be deleted. Contribution records stay.')} confirmLabel={t('Hapus target', 'Delete')} danger onconfirm={del} />
 
 <style>
   .gf {

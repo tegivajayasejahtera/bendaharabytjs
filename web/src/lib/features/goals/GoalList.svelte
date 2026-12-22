@@ -23,7 +23,7 @@
 </script>
 
 {#if goals.length === 0}
-  <EmptyState icon="target" title={t('Belum ada tujuan tabungan', 'No savings goals yet')} body={t('Beri nama dan target; Bendahara menghitung berapa per bulan.', 'Give it a name and target; Bendahara works out how much per month.')} actionLabel={t('Tambah tujuan', 'Add goal')} onaction={() => (formOpen = true)} />
+  <EmptyState icon="target" title={t('Belum ada target tabungan', 'No savings goals yet')} body={t('Isi nama dan nominal target. Bendahara menghitung berapa yang perlu ditabung per bulan.', 'Give it a name and target; Bendahara works out how much per month.')} actionLabel={t('Tambah target', 'Add goal')} onaction={() => (formOpen = true)} />
 {:else}
   <div class="bd-page">
     <div class="bd-card" data-testid="goal-list">
@@ -40,9 +40,9 @@
                 {#if p.reached}
                   <Badge tone="success">{t('Tercapai', 'Reached')}</Badge>
                 {:else if g.target_date && !p.onTrack}
-                  <Badge tone="warning">{t('Perlu ', 'Need ')}{formatCompact(p.neededPerMonth ?? 0)}{t('/bln agar tepat waktu', '/mo to stay on track')}</Badge>
+                  <Badge tone="warning">{t('Perlu ', 'Need ')}{formatCompact(p.neededPerMonth ?? 0)}{t(' per bulan agar tepat waktu', '/mo to stay on track')}</Badge>
                 {:else if p.projectedDate}
-                  <span class="bd-caption">{t('Tercapai sekitar', 'Reached around')} {formatMonth(p.projectedDate.slice(0, 7))}</span>
+                  <span class="bd-caption">{t('Diperkirakan tercapai sekitar', 'Reached around')} {formatMonth(p.projectedDate.slice(0, 7))}</span>
                 {:else}
                   <span class="bd-caption">{t('Mulai menabung untuk melihat perkiraan', 'Start saving to see a projection')}</span>
                 {/if}
@@ -53,7 +53,7 @@
         </a>
       {/each}
     </div>
-    <Button icon="plus" onclick={() => (formOpen = true)}>{t('Tambah tujuan', 'Add goal')}</Button>
+    <Button icon="plus" onclick={() => (formOpen = true)}>{t('Tambah target', 'Add goal')}</Button>
   </div>
 {/if}
 <GoalForm bind:open={formOpen} />

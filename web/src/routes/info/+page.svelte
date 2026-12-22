@@ -38,7 +38,7 @@
 
   const categoryOptions = $derived(CATEGORIES.map((c) => ({ value: c.value, label: c.label })));
   const visibilityOptions = $derived([
-    { value: 'shared', label: t('Bersama — terlihat pasangan', 'Shared — visible to partner') },
+    { value: 'shared', label: t('Bersama — pasangan bisa melihat', 'Shared — visible to partner') },
     { value: 'private', label: t('Hanya saya — pribadi', 'Only me — private') }
   ]);
 
@@ -168,7 +168,7 @@
 
   async function copyContact(text: string) {
     const ok = await copyText(text);
-    toast(ok ? t('Kontak disalin.', 'Contact copied.') : t('Tidak dapat menyalin otomatis. Salin manual ya.', 'Could not copy automatically. Please copy it manually.'), { tone: ok ? 'success' : 'warning' });
+    toast(ok ? t('Kontak disalin.', 'Contact copied.') : t('Tidak bisa menyalin otomatis. Salin secara manual.', 'Could not copy automatically. Please copy it manually.'), { tone: ok ? 'success' : 'warning' });
   }
 
   // ----------------------------------------------------------- delete
@@ -258,8 +258,8 @@
               </div>
               {#if isMine(it)}
                 <div class="v3-row" style="flex-wrap:nowrap">
-                  <Button variant="ghost" size="sm" icon="edit" class="v3-icon-btn" aria-label={t('Ubah ' + it.title, 'Edit ' + it.title)} onclick={() => openEdit(it)} />
-                  <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Hapus ' + it.title, 'Delete ' + it.title)} onclick={() => askDelete(it)} />
+                  <Button variant="ghost" size="sm" icon="edit" class="v3-icon-btn" aria-label={t('Ubah info ' + it.title, 'Edit ' + it.title)} onclick={() => openEdit(it)} />
+                  <Button variant="ghost" size="sm" icon="trash" class="v3-icon-btn" aria-label={t('Hapus info ' + it.title, 'Delete ' + it.title)} onclick={() => askDelete(it)} />
                 </div>
               {/if}
             </div>
@@ -267,7 +267,7 @@
         {/each}
       </div>
     {/if}
-    <p class="v3-note">{t('Info “Hanya saya” hanya terlihat olehmu. Info “Bersama” bisa dicari dan dibaca pasanganmu. Hanya pembuat yang dapat mengubah atau menghapus info.', '“Only me” info is visible only to you. “Shared” info can be searched and read by your partner. Only the creator can edit or delete info.')}</p>
+    <p class="v3-note">{t('Hanya kamu yang bisa melihat info “Hanya saya”. Pasangan bisa mencari dan membaca info “Bersama”. Hanya pembuat info yang bisa mengubah atau menghapusnya.', '“Only me” info is visible only to you. “Shared” info can be searched and read by your partner. Only the creator can edit or delete info.')}</p>
   {/if}
 </div>
 
@@ -283,8 +283,8 @@
     <Select label={t('Kategori', 'Category')} bind:value={category} options={categoryOptions} />
     <Textarea label={t('Isi', 'Content')} bind:value={content} rows={5} maxlength={5000} error={errors.content} placeholder={t('Detail informasi yang perlu diingat berdua', 'Details you both need to remember')} />
     <Input label={t('Kontak / nomor (opsional)', 'Contact / number (optional)')} bind:value={contact} maxlength={500} error={errors.contact} placeholder={t('Nomor telepon, email, atau nomor pelanggan', 'Phone number, email, or customer number')} />
-    <Select label={t('Visibilitas', 'Visibility')} bind:value={visibility} options={visibilityOptions} />
-    <p class="v3-note">{t('Info pribadi tidak akan muncul di perangkat pasanganmu, sedangkan info bersama bisa dibaca berdua.', 'Private info will not appear on your partner\'s device, while shared info can be read by both of you.')}</p>  </form>
+    <Select label={t('Siapa yang bisa melihat', 'Visibility')} bind:value={visibility} options={visibilityOptions} />
+    <p class="v3-note">{t('Info pribadi tidak muncul di perangkat pasangan. Kamu dan pasangan bisa membaca info bersama.', 'Private info will not appear on your partner\'s device, while shared info can be read by both of you.')}</p>  </form>
 
     {#snippet footer()}
       <Button variant="ghost" onclick={() => (sheetOpen = false)} disabled={saving}>{t('Batal', 'Cancel')}</Button>
@@ -296,8 +296,8 @@
 <ConfirmDialog
   bind:open={confirmOpen}
   title={t('Hapus info penting?', 'Delete important info?')}
-  message={deleting ? t('Info "' + deleting.title + '" akan dihapus dan tidak bisa dikembalikan.', 'Info "' + deleting.title + '" will be deleted and cannot be recovered.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  message={deleting ? t('Info "' + deleting.title + '" akan dihapus. Info ini tidak bisa dipulihkan.', 'Info "' + deleting.title + '" will be deleted and cannot be recovered.') : ''}
+  confirmLabel={t('Hapus info', 'Delete')}
   danger
   onconfirm={doDelete}
   oncancel={() => (deleting = null)}

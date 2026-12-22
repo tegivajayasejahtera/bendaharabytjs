@@ -115,7 +115,7 @@
     if (!titleClean) errs.title = t('Judul wajib diisi.', 'Title is required.');
     else if (titleClean.length > 120) errs.title = t('Judul maksimal 120 karakter.', 'Title is at most 120 characters.');
     const months = parseMonths(monthsText);
-    if (months === null) errs.months = t('Durasi 1–600 bulan.', 'Duration is 1–600 months.');
+    if (months === null) errs.months = t('Masukkan durasi antara 1 dan 600 bulan.', 'Duration is 1–600 months.');
     const la = labelA.trim();
     const lb = labelB.trim();
     if (!la) errs.labelA = t('Nama opsi A wajib diisi.', 'Option A name is required.');
@@ -201,7 +201,7 @@
 
 <div class="bd-page v3-page">
   <div class="v3-spread">
-    <p class="v3-hint">{t('Bandingkan dua pilihan sebelum memutuskan: hitung total uang keluar selama beberapa bulan ke depan.', 'Compare two options before deciding: calculate total spending over the coming months.')}</p>
+    <p class="v3-hint">{t('Bandingkan total pengeluaran dari dua pilihan selama beberapa bulan ke depan sebelum memutuskan.', 'Compare two options before deciding: calculate total spending over the coming months.')}</p>
     <Button variant="primary" icon="plus" onclick={openCreate}>{t('Buat simulasi', 'Create simulation')}</Button>
   </div>
 
@@ -212,7 +212,7 @@
       <EmptyState
         icon="sliders"
         title={t('Belum ada simulasi', 'No simulations yet')}
-        body={t('Contoh: beli tunai vs kredit, atau sewa vs beli. Masukkan dua opsi dan lihat mana yang lebih hemat.', 'Examples: cash vs credit, or rent vs buy. Enter two options and see which costs less.')}
+        body={t('Masukkan dua pilihan untuk melihat mana yang lebih hemat. Contoh perbandingan: beli tunai dengan beli kredit, atau sewa dengan beli.', 'Examples: cash vs credit, or rent vs buy. Enter two options and see which costs less.')}
         actionLabel={t('Buat simulasi pertama', 'Create first simulation')}
         onaction={openCreate}
       />
@@ -256,7 +256,7 @@
           </div>
 
           {#if totals.cheaper === 'tie'}
-            <p class="v3-saving"><Icon name="check" size="sm" /> {t('Total kedua opsi sama besar.', 'Both options cost the same.')}</p>
+            <p class="v3-saving"><Icon name="check" size="sm" /> {t('Total biaya kedua opsi sama.', 'Both options cost the same.')}</p>
           {:else}
             <p class="v3-saving">
               <Icon name="piggy-bank" size="sm" />
@@ -277,7 +277,7 @@
         <div class="bd-alert__body"><span>{formError}</span></div>
       </div>
     {/if}
-    <Input label={t('Judul simulasi', 'Simulation title')} bind:value={title} maxlength={120} required error={errors.title} placeholder={t('Contoh: Beli tunai vs kredit motor', 'Example: Cash vs credit for a motorcycle')} autofocus />
+    <Input label={t('Judul simulasi', 'Simulation title')} bind:value={title} maxlength={120} required error={errors.title} placeholder={t('Contoh: Beli motor tunai atau kredit', 'Example: Cash vs credit for a motorcycle')} autofocus />
     <Input label={t('Durasi (bulan)', 'Duration (months)')} type="text" inputmode="numeric" maxlength={3} bind:value={monthsText} required error={errors.months} placeholder="12" />
 
     <div class="v3-sheet-sec">
@@ -309,7 +309,7 @@
         <div class="v3-kv"><span>{t('Total', 'Total')} {preview.months} {t('bulan', 'months')} · {t('Opsi A', 'Option A')}</span><span>{money(preview.aTotal, cur)}</span></div>
         <div class="v3-kv"><span>{t('Total', 'Total')} {preview.months} {t('bulan', 'months')} · {t('Opsi B', 'Option B')}</span><span>{money(preview.bTotal, cur)}</span></div>
         {#if preview.cheaper === 'tie'}
-          <span class="v3-note">{t('Total kedua opsi sama besar.', 'Both options cost the same.')}</span>
+          <span class="v3-note">{t('Total biaya kedua opsi sama.', 'Both options cost the same.')}</span>
         {:else}
           <span class="v3-note">{t('Selisih', 'Difference')} {money(preview.saving, cur)} — {preview.cheaper === 'a' ? t('Opsi A', 'Option A') : t('Opsi B', 'Option B')} {t('lebih hemat', 'is cheaper')}.</span>
         {/if}
@@ -328,7 +328,7 @@
   bind:open={confirmOpen}
   title={t('Hapus simulasi?', 'Delete simulation?')}
   message={deleting ? t('Simulasi "' + deleting.title + '" akan dihapus.', 'The simulation "' + deleting.title + '" will be deleted.') : ''}
-  confirmLabel={t('Hapus', 'Delete')}
+  confirmLabel={t('Hapus simulasi', 'Delete')}
   danger
   onconfirm={doDelete}
   oncancel={() => (deleting = null)}

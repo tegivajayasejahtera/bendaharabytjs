@@ -33,8 +33,8 @@ describe('account password form validation', () => {
   it('maps each error code to bilingual copy', () => {
     expect(passwordFieldMessage('required', 'current', idTr)).toBe('Kata sandi saat ini wajib diisi.');
     expect(passwordFieldMessage('too_short', 'next', (_id, en) => en)).toBe('New password must be at least 8 characters.');
-    expect(passwordFieldMessage('same', 'next', idTr)).toContain('tidak boleh sama');
-    expect(passwordFieldMessage('mismatch', 'confirm', idTr)).toContain('harus sama');
+    expect(passwordFieldMessage('same', 'next', idTr)).toBe('Gunakan kata sandi yang berbeda dari kata sandi saat ini.');
+    expect(passwordFieldMessage('mismatch', 'confirm', idTr)).toBe('Masukkan ulang kata sandi baru yang sama.');
   });
 });
 

@@ -87,7 +87,7 @@
         ? (it.end_time ? it.start_time + '–' + it.end_time : String(it.start_time))
         : t('Sepanjang hari', 'All day');
       parts.push(time);
-      if (it.member_name) parts.push(t('PJ', 'PIC') + ': ' + String(it.member_name));
+      if (it.member_name) parts.push(t('Penanggung jawab', 'PIC') + ': ' + String(it.member_name));
       if (typeof it.estimated_amount === 'number' && it.estimated_amount > 0) parts.push(moneyText(it.estimated_amount, it.currency));
     } else if (it.kind === 'dca') {
       if (it.amount != null) parts.push(moneyText(it.amount, it.currency));
@@ -102,7 +102,7 @@
 
   function dayLabel(it: ReminderItem): string {
     const d = it.days_left;
-    if (it.kind === 'approval') return t('Menunggu', 'Pending');
+    if (it.kind === 'approval') return t('Menunggu persetujuan', 'Pending');
     if (d < 0) return t('Terlambat ' + (-d) + ' hari', 'Overdue ' + (-d) + 'd');
     if (d === 0) return t('Hari ini', 'Today');
     if (d === 1) return t('Besok', 'Tomorrow');
@@ -222,7 +222,7 @@
     if (support.reason === 'insecure') return t('Notifikasi push memerlukan HTTPS.', 'Push notifications require HTTPS.');
     if (support.reason === 'ios_install') {
       return t(
-        'Di iPhone/iPad, pasang aplikasi ke Layar Utama dulu (iOS 16.4+), lalu buka dari ikon aplikasi.',
+        'Di iPhone/iPad (iOS 16.4+), tambahkan aplikasi ke Layar Utama. Lalu buka dari ikon aplikasi.',
         'On iPhone/iPad, install the app to the Home Screen first (iOS 16.4+), then open it from the app icon.'
       );
     }
@@ -231,9 +231,9 @@
 
   function pushErrorText(e: unknown, fallback: string): string {
     if (e instanceof ApiError) {
-      if (e.code === 'push_not_configured') return t('Notifikasi push belum diatur admin server.', 'Push notifications are not configured by the server admin.');
-      if (e.code === 'no_subscriptions') return t('Belum ada perangkat yang berlangganan di ruang ini.', 'No device is subscribed in this space yet.');
-      if (e.code === 'rate_limited') return t('Terlalu sering. Coba lagi sebentar lagi.', 'Too often. Try again in a moment.');
+      if (e.code === 'push_not_configured') return t('Admin server belum mengatur notifikasi push.', 'Push notifications are not configured by the server admin.');
+      if (e.code === 'no_subscriptions') return t('Belum ada perangkat yang berlangganan notifikasi di ruang ini.', 'No device is subscribed in this space yet.');
+      if (e.code === 'rate_limited') return t('Terlalu banyak percobaan. Tunggu sebentar. Lalu coba lagi.', 'Too often. Try again in a moment.');
     }
     return errorText(e, fallback);
   }
@@ -291,7 +291,7 @@
     pushError = '';
     pushStatus = '';
     if (!pushConfig?.push_enabled || !pushConfig.public_key) {
-      pushError = t('Notifikasi push belum diatur admin server.', 'Push notifications are not configured by the server admin.');
+      pushError = t('Admin server belum mengatur notifikasi push.', 'Push notifications are not configured by the server admin.');
       return;
     }
     if (!support.supported) {
@@ -304,14 +304,14 @@
       readPushEnv();
       if (perm !== 'granted') {
         pushError = t(
-          'Izin notifikasi ditolak. Izinkan lewat pengaturan peramban atau perangkat, lalu coba lagi.',
+          'Izin notifikasi ditolak. Izinkan notifikasi di pengaturan peramban atau perangkat. Lalu coba lagi.',
           'Notification permission was denied. Allow it in browser or device settings, then try again.'
         );
         return;
       }
       const reg = await getRegistration();
       if (!reg) {
-        throw new Error(t('Pekerja layanan belum siap. Muat ulang halaman lalu coba lagi.', 'The service worker is not ready yet. Reload the page and try again.'));
+        throw new Error(t('Service worker belum siap. Muat ulang halaman. Lalu coba lagi.', 'The service worker is not ready yet. Reload the page and try again.'));
       }
       let sub = await reg.pushManager.getSubscription();
       if (!sub) {
@@ -323,7 +323,7 @@
       const json = sub.toJSON() as { keys?: { p256dh?: string; auth?: string } };
       const keys = json.keys;
       if (!sub.endpoint || !keys?.p256dh || !keys?.auth) {
-        throw new Error(t('Data langganan perangkat tidak lengkap.', 'Incomplete device subscription data.'));
+        throw new Error(t('Data langganan notifikasi perangkat tidak lengkap.', 'Incomplete device subscription data.'));
       }
       await subscribePush({ endpoint: sub.endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } });
       subscribed = true;
@@ -384,7 +384,7 @@
       } else if (res.pruned > 0) {
         subscribed = false;
         pushError = t(
-          'Langganan perangkat kedaluwarsa dan sudah dihapus. Aktifkan ulang notifikasi.',
+          'Langganan notifikasi perangkat kedaluwarsa dan sudah dihapus. Aktifkan kembali notifikasi.',
           'This device subscription expired and was removed. Enable notifications again.'
         );
       } else {
@@ -418,8 +418,8 @@
   </div>
 
   {#if stale}
-    <Alert tone="warning" title={t('Data tersimpan (offline)', 'Saved data (offline)')}>
-      {t('Menampilkan pengingat terakhir yang tersimpan di perangkat ini', 'Showing the last reminders saved on this device')}{updatedAt ? ' · ' + formatDateTimeShort(updatedAt) : ''}. {t('Sambungkan internet untuk memperbarui.', 'Connect to the internet to refresh.')}
+    <Alert tone="warning" title={t('Data tersimpan di perangkat ini', 'Saved data (offline)')}>
+      {t('Pengingat terakhir yang tersimpan di perangkat ini', 'Showing the last reminders saved on this device')}{updatedAt ? ' · ' + formatDateTimeShort(updatedAt) : ''}. {t('Sambungkan ke server untuk memperbarui pengingat.', 'Connect to the internet to refresh.')}
     </Alert>
   {/if}
 
@@ -473,19 +473,19 @@
       <h2 class="v3-sectitle">{t('Notifikasi di perangkat ini', 'Notifications on this device')}</h2>
       {#if pushLoaded}
         <Badge tone={pushConfig?.push_enabled ? 'success' : 'neutral'}>
-          {pushConfig?.push_enabled ? t('Push aktif di server', 'Push on at server') : t('Push nonaktif di server', 'Push off at server')}
+          {pushConfig?.push_enabled ? t('Notifikasi push aktif di server', 'Push on at server') : t('Notifikasi push nonaktif di server', 'Push off at server')}
         </Badge>
       {/if}
     </div>
-    <p class="v3-hint">{t('Terima pengingat tagihan, jadwal, DCA, dan persetujuan lewat notifikasi peramban meskipun aplikasi tidak sedang terbuka.', 'Receive bill, schedule, DCA, and approval reminders as browser notifications even when the app is closed.')}</p>
+    <p class="v3-hint">{t('Terima notifikasi peramban untuk tagihan, jadwal, DCA, dan persetujuan meski aplikasi tidak terbuka.', 'Receive bill, schedule, DCA, and approval reminders as browser notifications even when the app is closed.')}</p>
 
     <div class="rm-status">
       <Badge tone={support.supported ? 'success' : 'neutral'}>
-        {support.supported ? t('Peramban mendukung', 'Browser supported') : t('Peramban tidak mendukung', 'Browser not supported')}
+        {support.supported ? t('Peramban mendukung notifikasi push', 'Browser supported') : t('Peramban tidak mendukung notifikasi push', 'Browser not supported')}
       </Badge>
       <Badge tone={permissionTone()}>{permissionLabel()}</Badge>
       <Badge tone={subscribed ? 'success' : 'neutral'}>
-        {subscribed ? t('Perangkat ini berlangganan', 'This device is subscribed') : t('Perangkat ini belum berlangganan', 'This device is not subscribed')}
+        {subscribed ? t('Perangkat ini berlangganan notifikasi', 'This device is subscribed') : t('Perangkat ini belum berlangganan notifikasi', 'This device is not subscribed')}
       </Badge>
     </div>
 
@@ -493,13 +493,13 @@
       <Alert tone="error" title={t('Pengaturan notifikasi tidak dapat dimuat', 'Notification settings could not be loaded')}>{pushConfigError}</Alert>
     {:else if pushConfig && !pushConfig.push_enabled}
       <Alert tone="info" title={t('Notifikasi push belum diatur', 'Push notifications are not configured')}>
-        {t('Admin server perlu mengisi VAPID_PUBLIC_KEY dan VAPID_PRIVATE_KEY. Pengingat di halaman ini tetap berfungsi.', 'The server admin needs to set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY. Reminders on this page still work.')}
+        {t('Admin server perlu menetapkan VAPID_PUBLIC_KEY dan VAPID_PRIVATE_KEY. Pengingat di halaman ini tetap berfungsi.', 'The server admin needs to set VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY. Reminders on this page still work.')}
       </Alert>
     {:else if !support.supported}
       <Alert tone="info" title={t('Notifikasi perangkat tidak tersedia di sini', 'Device notifications are not available here')}>{unsupportedText()}</Alert>
     {:else if permission === 'denied'}
       <Alert tone="warning" title={t('Izin notifikasi ditolak', 'Notification permission denied')}>
-        {t('Izinkan notifikasi untuk situs ini lewat pengaturan peramban atau perangkat, lalu muat ulang halaman ini.', 'Allow notifications for this site in browser or device settings, then reload this page.')}
+        {t('Izinkan notifikasi untuk situs ini di pengaturan peramban atau perangkat. Lalu muat ulang halaman ini.', 'Allow notifications for this site in browser or device settings, then reload this page.')}
       </Alert>
     {/if}
 
@@ -527,7 +527,7 @@
       </div>
     {/if}
 
-    <p class="rm-note">{t('iPhone/iPad: notifikasi hanya berjalan setelah aplikasi dipasang ke Layar Utama (iOS 16.4+) dan dibuka lewat HTTPS.', 'iPhone/iPad: notifications only work after installing the app to the Home Screen (iOS 16.4+) and opening it over HTTPS.')}</p>
-    <p class="rm-note">{t('Kunci VAPID diatur admin server lewat variabel lingkungan. Notifikasi di perangkat ini berlaku untuk ruang yang sedang aktif.', 'VAPID keys are configured by the server admin via environment variables. Notifications on this device apply to the currently active space.')}</p>
+    <p class="rm-note">{t('Di iPhone/iPad (iOS 16.4+), notifikasi hanya berfungsi jika aplikasi terpasang di Layar Utama dan dibuka lewat HTTPS.', 'iPhone/iPad: notifications only work after installing the app to the Home Screen (iOS 16.4+) and opening it over HTTPS.')}</p>
+    <p class="rm-note">{t('Admin server mengatur kunci VAPID lewat variabel lingkungan. Notifikasi di perangkat ini berlaku untuk ruang aktif.', 'VAPID keys are configured by the server admin via environment variables. Notifications on this device apply to the currently active space.')}</p>
   </section>
 </div>

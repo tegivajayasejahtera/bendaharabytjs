@@ -17,8 +17,13 @@
   const title = $derived(mode === 'org' ? t('Ruang bisnis terkunci', 'Business space locked') : t('Bendahara terkunci', 'Bendahara is locked'));
   const body = $derived(
     mode === 'org'
-      ? t('Masukkan PIN organisasi', 'Enter the organization PIN') + (spaceName ? ' ' + t('untuk', 'for') + ' ' + spaceName : '') + ' ' + t('untuk membuka data.', 'to unlock the data.')
-      : t('Masukkan PIN aplikasi kamu untuk melanjutkan.', 'Enter your app PIN to continue.')
+      ? spaceName
+        ? t(
+            `Masukkan PIN organisasi untuk membuka data di ${spaceName}.`,
+            `Enter the organization PIN for ${spaceName} to unlock the data.`
+          )
+        : t('Masukkan PIN organisasi untuk membuka data.', 'Enter the organization PIN to unlock the data.')
+      : t('Masukkan PIN aplikasi untuk melanjutkan.', 'Enter your app PIN to continue.')
   );
 
   function oninput(e: Event) {
@@ -32,7 +37,7 @@
     e.preventDefault();
     if (busy) return;
     if (pin.length < 4) {
-      error = t('PIN minimal 4 digit.', 'PIN must be at least 4 digits.');
+      error = t('PIN harus berisi minimal 4 digit.', 'PIN must be at least 4 digits.');
       input?.focus();
       return;
     }
@@ -83,10 +88,10 @@
       {#if error}<p class="lock__error" role="alert">{error}</p>{/if}
       <button type="submit" class="bd-btn bd-btn--primary bd-btn--lg bd-btn--block" disabled={busy || pin.length < 4}>
         {#if busy}<span class="bd-spinner" aria-hidden="true"></span>{/if}
-        {busy ? t('Membuka…', 'Unlocking…') : t('Buka', 'Unlock')}
+        {busy ? t('Membuka kunci…', 'Unlocking…') : t('Buka kunci', 'Unlock')}
       </button>
     </form>
-    <p class="lock__hint">{t('Data di perangkat ini tetap tersimpan dan tidak bisa dibuka tanpa PIN.', 'Data on this device stays stored and cannot be opened without the PIN.')}</p>
+    <p class="lock__hint">{t('Data tetap tersimpan di perangkat ini. Masukkan PIN untuk membukanya.', 'Data on this device stays stored and cannot be opened without the PIN.')}</p>
   </div>
 </div>
 

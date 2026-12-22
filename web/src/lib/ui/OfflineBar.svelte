@@ -127,19 +127,19 @@
         <Icon name={online ? (failed > 0 ? 'error' : 'refresh') : 'cloud-off'} size="sm" />
         <span class="bd-offline__state">
           {#if !online}
-            {t('Offline', 'Offline')}
+            {t('Tidak terhubung', 'Offline')}
           {:else if authPaused}
             {t('Sesi berakhir', 'Session expired')}
           {:else if pending > 0 && snap.syncing}
-            {t('Mengirim antrean…', 'Sending queue…')}
+            {t('Mengirim perubahan…', 'Sending queue…')}
           {:else if pending > 0}
-            {t('Antrean offline', 'Offline queue')}
+            {t('Perubahan belum dikirim', 'Offline queue')}
           {:else}
-            {t('Antrean gagal', 'Failed queue')}
+            {t('Gagal mengirim perubahan', 'Failed queue')}
           {/if}
         </span>
         {#if pending > 0}
-          <span class="bd-offline__count" data-testid="offline-pending">{t(pending + ' antre', pending + ' queued')}</span>
+          <span class="bd-offline__count" data-testid="offline-pending">{t(pending + ' menunggu dikirim', pending + ' queued')}</span>
         {/if}
       </span>
       {#if failed > 0}
@@ -154,7 +154,7 @@
           onclick={() => (open = !open)}
         >
           <Icon name="error" size="sm" />
-          <span>{t(failed + ' gagal', failed + ' failed')}</span>
+          <span>{t(failed + ' gagal dikirim', failed + ' failed')}</span>
           <Icon name="chevron-down" size="sm" class={open ? 'bd-offline__chev--open' : ''} />
         </button>
       {/if}
@@ -178,9 +178,9 @@
     </div>
 
     {#if open && failedOps.length > 0}
-      <div class="bd-offline__panel" id={panelId} role="region" aria-label={t('Antrean gagal dikirim', 'Failed send queue')}>
+      <div class="bd-offline__panel" id={panelId} role="region" aria-label={t('Perubahan yang gagal dikirim', 'Failed send queue')}>
         <p class="bd-offline__panel-title">{t('Perubahan yang gagal dikirim', 'Changes that failed to send')}</p>
-        <p class="bd-offline__panel-hint">{t('Coba lagi atau buang. Data yang dibuang tidak bisa dikembalikan.', 'Retry or discard. Discarded changes cannot be restored.')}</p>
+        <p class="bd-offline__panel-hint">{t('Kirim ulang atau buang perubahan. Perubahan yang dibuang tidak bisa dipulihkan.', 'Retry or discard. Discarded changes cannot be restored.')}</p>
         <ul class="bd-offline__list">
           {#each failedOps as op (op.seq)}
             <li class="bd-offline__item">
@@ -194,15 +194,15 @@
                   class="bd-offline__btn"
                   onclick={() => retryOne(op.seq)}
                   disabled={busySeq !== null || retrying}
-                  aria-label={t('Coba lagi ' + opTitle(op.kind), 'Retry ' + opTitle(op.kind))}
-                >{t('Coba lagi', 'Retry')}</button>
+                  aria-label={t('Kirim ulang: ' + opTitle(op.kind), 'Retry ' + opTitle(op.kind))}
+                >{t('Kirim ulang', 'Retry')}</button>
                 <button
                   type="button"
                   class="bd-offline__btn bd-offline__btn--discard"
                   onclick={() => discardOne(op.seq)}
                   disabled={busySeq !== null || retrying}
-                  aria-label={t('Buang ' + opTitle(op.kind), 'Discard ' + opTitle(op.kind))}
-                >{t('Buang', 'Discard')}</button>
+                  aria-label={t('Buang perubahan: ' + opTitle(op.kind), 'Discard ' + opTitle(op.kind))}
+                >{t('Buang perubahan', 'Discard')}</button>
               </div>
             </li>
           {/each}

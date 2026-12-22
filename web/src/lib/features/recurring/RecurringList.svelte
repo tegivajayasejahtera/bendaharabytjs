@@ -33,7 +33,7 @@
 </script>
 
 {#if rules.length === 0}
-  <EmptyState icon="calendar" title={t('Belum ada tagihan rutin', 'No recurring bills yet')} body={t('Listrik, internet, cicilan: catat sekali, muncul tiap jatuh tempo.', 'Electricity, internet, instalments: record once and they appear each due date.')} actionLabel={t('Tambah tagihan', 'Add bill')} onaction={() => add()} />
+  <EmptyState icon="calendar" title={t('Belum ada tagihan rutin', 'No recurring bills yet')} body={t('Jadwalkan tagihan seperti listrik, internet, atau cicilan sekali saja. Tagihan akan muncul setiap jatuh tempo.', 'Electricity, internet, instalments: record once and they appear each due date.')} actionLabel={t('Tambah tagihan', 'Add bill')} onaction={() => add()} />
   <div class="rl__quick" aria-label={t('Pilihan cepat', 'Quick options')}>
     {#each QUICK as q (q.name)}<button type="button" class="bd-chip" onclick={() => add({ name: q.name, kind: q.kind })}>{q.name}</button>{/each}
   </div>
@@ -60,14 +60,14 @@
             <span class="bd-item__body">
               <span class="bd-item__title">{r.name}</span>
               <span class="bd-item__sub">{describeRule(r)}</span>
-              <span class="bd-item__sub">{nx ? t('Berikutnya ', 'Next ') + formatDate(nx) : t('Tidak ada jadwal berikutnya', 'No upcoming schedule')}</span>
+              <span class="bd-item__sub">{nx ? t('Jadwal berikutnya: ', 'Next ') + formatDate(nx) : t('Tidak ada jadwal berikutnya', 'No upcoming schedule')}</span>
             </span>
             <span class="rl__right">
               <span class="bd-item__value bd-num">{formatMoney(r.amount, ledger.account(r.account_id)?.currency ?? 'IDR')}</span>
               {#if !r.active}<Badge>{t('Nonaktif', 'Inactive')}</Badge>
-              {:else if st === 'telat'}<Badge tone="error">{t('Telat', 'Overdue')}</Badge>
-              {:else if st === 'belum'}<Badge tone="warning">{t('Belum', 'Unpaid')}</Badge>
-              {:else if st === 'lunas'}<Badge tone="success">{t('Lunas', 'Paid')}</Badge>{/if}
+              {:else if st === 'telat'}<Badge tone="error">{t('Lewat jatuh tempo', 'Overdue')}</Badge>
+              {:else if st === 'belum'}<Badge tone="warning">{t('Belum selesai', 'Unpaid')}</Badge>
+              {:else if st === 'lunas'}<Badge tone="success">{t('Selesai', 'Paid')}</Badge>{/if}
             </span>
           </button>
         {/each}

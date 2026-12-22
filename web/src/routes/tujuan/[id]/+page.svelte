@@ -8,7 +8,7 @@
   const id = $derived(page.params.id ?? '');
 </script>
 
-<svelte:head><title>{pageTitle(t('Detail tujuan', 'Goal details'))}</title></svelte:head>
+<svelte:head><title>{pageTitle(t('Detail target', 'Goal details'))}</title></svelte:head>
 
-<BackHeader title={ledger.get('goals', id)?.name ?? t('Detail tujuan', 'Goal details')} back="/tujuan" />
+<BackHeader title={ledger.get('goals', id)?.name ?? t('Detail target', 'Goal details')} back="/tujuan" />
 <GoalDetail goalId={id} />

@@ -141,7 +141,7 @@
 
   async function copyCode(code: string) {
     const ok = await copyText(code);
-    toast(ok ? t('Kode undangan disalin.', 'Invite code copied.') : t('Tidak dapat menyalin otomatis. Salin manual ya.', 'Could not copy automatically. Please copy it manually.'), { tone: ok ? 'success' : 'warning' });
+    toast(ok ? t('Kode undangan disalin.', 'Invite code copied.') : t('Tidak bisa menyalin otomatis. Salin secara manual.', 'Could not copy automatically. Please copy it manually.'), { tone: ok ? 'success' : 'warning' });
   }
 </script>
 
@@ -169,7 +169,7 @@
       </div>
       {#if !owner}
         <Alert tone="info" title={t('Hanya Owner yang dapat mengelola tim', 'Only the Owner can manage the team')}>
-          {t('Kamu bisa melihat daftar anggota dan perannya. Mengubah peran, mengeluarkan anggota, dan membuat kode undangan hanya bisa dilakukan Owner.', 'You can view the member list and their roles. Only the Owner can change roles, remove members, and create invite codes.')}
+          {t('Kamu bisa melihat daftar anggota dan perannya. Hanya Owner yang bisa mengubah peran, mengeluarkan anggota, dan membuat kode undangan.', 'You can view the member list and their roles. Only the Owner can change roles, remove members, and create invite codes.')}
         </Alert>
       {/if}
     </section>
@@ -224,7 +224,7 @@
         <div class="v3-split">
           <div class="v3-card">
             <h3 class="v3-sectitle v3-sectitle--sm">{t('Buat kode undangan', 'Create invite code')}</h3>
-            <p class="v3-hint">{t('Kode berupa 6 digit, sekali pakai, dan berlaku 24 jam. Bagikan kode ke orang yang ingin kamu undang.', 'The code is 6 digits, single-use, and valid for 24 hours. Share it with the person you want to invite.')}</p>
+            <p class="v3-hint">{t('Kode terdiri dari 6 digit. Kode berlaku 24 jam dan hanya bisa dipakai sekali. Bagikan kode kepada orang yang diundang.', 'The code is 6 digits, single-use, and valid for 24 hours. Share it with the person you want to invite.')}</p>
             {#if inviteError}
               <div class="bd-alert bd-alert--error" role="alert">
                 <Icon name="error" class="bd-alert__icon" />
@@ -247,9 +247,9 @@
           </div>
 
           <div class="v3-card">
-            <h3 class="v3-sectitle v3-sectitle--sm">{t('Kode undangan tertunda', 'Pending invite codes')}</h3>
+            <h3 class="v3-sectitle v3-sectitle--sm">{t('Kode undangan belum dipakai', 'Pending invite codes')}</h3>
             {#if activeInvites.length === 0}
-              <p class="v3-quiet">{t('Belum ada kode undangan yang menunggu dipakai.', 'No invite codes are waiting to be used.')}</p>
+              <p class="v3-quiet">{t('Belum ada kode undangan untuk dipakai.', 'No invite codes are waiting to be used.')}</p>
             {:else}
               <ul class="v3-list">
                 {#each activeInvites as v (v.id)}
@@ -282,18 +282,18 @@
       <div class="v3-grid--3">
         <article class="v3-card">
           <Badge tone="accent"><Icon name="shield" size="sm" /> {t('Owner', 'Owner')}</Badge>
-          <p class="v3-hint">{t('Akses penuh: mengelola ruang, anggota, undangan, aturan persetujuan, PIN organisasi, dan Prive. Menyetujui atau menolak transaksi serta menghapus transaksi.', 'Full access: manage the space, members, invitations, approval rules, organization PIN, and Prive. Approve or reject transactions and delete transactions.')}</p>
+          <p class="v3-hint">{t('Akses penuh. Owner bisa mengelola ruang, anggota, undangan, aturan persetujuan, PIN organisasi, dan Prive. Owner juga bisa menyetujui, menolak, atau menghapus transaksi.', 'Full access: manage the space, members, invitations, approval rules, organization PIN, and Prive. Approve or reject transactions and delete transactions.')}</p>
         </article>
         <article class="v3-card">
           <Badge tone="accent">{t('Manager', 'Manager')}</Badge>
-          <p class="v3-hint">{t('Mencatat dan mengubah transaksi, mengelola dompet dan kategori, melihat serta mengekspor laporan. Tidak bisa menyetujui transaksi atau mengelola anggota.', 'Record and edit transactions, manage wallets and categories, view and export reports. Cannot approve transactions or manage members.')}</p>
+          <p class="v3-hint">{t('Manager bisa mencatat dan mengubah transaksi, mengelola dompet dan kategori, serta melihat dan mengekspor laporan. Manager tidak bisa menyetujui transaksi atau mengelola anggota.', 'Record and edit transactions, manage wallets and categories, view and export reports. Cannot approve transactions or manage members.')}</p>
         </article>
         <article class="v3-card">
           <Badge tone="neutral">{t('Admin', 'Admin')}</Badge>
-          <p class="v3-hint">{t('Hanya mencatat transaksi dan melihat data. Tidak bisa mengubah dompet, kategori, atau pengaturan ruang.', 'Only record transactions and view data. Cannot change wallets, categories, or space settings.')}</p>
+          <p class="v3-hint">{t('Admin hanya bisa mencatat transaksi dan melihat data. Admin tidak bisa mengubah dompet, kategori, atau pengaturan ruang.', 'Only record transactions and view data. Cannot change wallets, categories, or space settings.')}</p>
         </article>
       </div>
-      <Alert tone="info" class="v3-alert-gap">{t('Persetujuan transaksi, penghapusan transaksi, dan pengaturan ruang hanya bisa dilakukan Owner.', 'Transaction approval, transaction deletion, and space settings can only be done by the Owner.')}</Alert>
+      <Alert tone="info" class="v3-alert-gap">{t('Hanya Owner yang bisa menyetujui atau menghapus transaksi, serta mengubah pengaturan ruang.', 'Transaction approval, transaction deletion, and space settings can only be done by the Owner.')}</Alert>
     </section>
 
     <div class="v3-actions">
@@ -306,8 +306,8 @@
 <ConfirmDialog
   bind:open={confirmOpen}
   title={t('Keluarkan anggota?', 'Remove member?')}
-  message={removing ? t(removing.display_name + ' akan dikeluarkan dari ruang ini dan tidak bisa mengakses datanya lagi.', removing.display_name + ' will be removed from this space and lose access to its data.') : ''}
-  confirmLabel={t('Keluarkan', 'Remove')}
+  message={removing ? t(removing.display_name + ' akan dikeluarkan dari ruang ini. Setelah itu, anggota ini tidak bisa mengakses data ruang.', removing.display_name + ' will be removed from this space and lose access to its data.') : ''}
+  confirmLabel={t('Keluarkan anggota', 'Remove')}
   danger
   onconfirm={doRemove}
   oncancel={() => (removing = null)}

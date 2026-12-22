@@ -11,7 +11,7 @@ export const MESSAGES = {
   too_large: "Berkas terlalu besar (maks. 300 KB).",
   unsupported_type: "Format harus JPEG, PNG, atau WebP.",
   too_many: "Maksimal 3 foto struk per transaksi.",
-  tx_missing: "Transaksi belum tersinkron.",
+  tx_missing: "Transaksi belum disinkronkan.",
   resync_required: "Perlu sinkron ulang penuh.",
   rate_limited: "Coba lagi sebentar lagi.",
   method_not_allowed: "Metode tidak didukung.",

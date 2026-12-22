@@ -156,21 +156,21 @@
 
   function validate(): boolean {
     const e: Record<string, string> = {};
-    if (!name.trim()) e.name = t('Nama akun wajib diisi.', 'Account name is required.');
+    if (!name.trim()) e.name = t('Isi nama dompet.', 'Account name is required.');
     else if (name.trim().length > 60) e.name = t('Nama maksimal 60 karakter.', 'Name can be at most 60 characters.');
-    else if (ledger.accounts.some((a) => a.id !== existing?.id && a.name.trim().toLowerCase() === name.trim().toLowerCase() && !a.archived)) e.name = t('Nama akun sudah dipakai.', 'Account name is already taken.');
+    else if (ledger.accounts.some((a) => a.id !== existing?.id && a.name.trim().toLowerCase() === name.trim().toLowerCase() && !a.archived)) e.name = t('Nama dompet sudah dipakai.', 'Account name is already taken.');
     if (!isLoan) {
       const b = balanceText.trim() ? parseMinorText(balanceText, currency) : 0;
       if (b === null) e.balance = t('Saldo tidak valid.', 'Invalid balance.');
-      else if (kind === 'credit_card' && b < 0) e.balance = t('Isi tagihan berjalan sebagai angka positif.', 'Enter the current bill as a positive number.');
+      else if (kind === 'credit_card' && b < 0) e.balance = t('Isi tagihan saat ini dengan angka positif.', 'Enter the current bill as a positive number.');
     }
     if (kind === 'credit_card') {
       const l = parseMinorText(limitText, currency);
       if (!l || l <= 0) e.limit = t('Limit harus lebih dari 0.', 'Limit must be greater than 0.');
       const sd = Number(stmtDay);
       const dd = Number(dueDay);
-      if (!(sd >= 1 && sd <= 31)) e.stmt = t('Tanggal cetak 1–31.', 'Statement date 1–31.');
-      if (!(dd >= 1 && dd <= 31)) e.due = t('Jatuh tempo 1–31.', 'Due date 1–31.');
+      if (!(sd >= 1 && sd <= 31)) e.stmt = t('Isi tanggal cetak tagihan dengan angka 1–31.', 'Statement date 1–31.');
+      if (!(dd >= 1 && dd <= 31)) e.due = t('Isi tanggal jatuh tempo dengan angka 1–31.', 'Due date 1–31.');
     }
     error = e;
     return Object.keys(e).length === 0;
@@ -198,10 +198,10 @@
       if (!existing && currency !== 'IDR') await addCurrency(currency);
       clearDraft(draftName);
       open = false;
-      toast(t('Akun tersimpan', 'Account saved'), { tone: 'success' });
+      toast(t('Dompet tersimpan', 'Account saved'), { tone: 'success' });
       onsaved?.(row.id);
     } catch (e) {
-      toast(e instanceof Error ? e.message : t('Gagal menyimpan akun.', 'Failed to save account.'), { tone: 'error' });
+      toast(e instanceof Error ? e.message : t('Gagal menyimpan dompet.', 'Failed to save account.'), { tone: 'error' });
     } finally {
       busy = false;
     }
@@ -217,26 +217,26 @@
     if (!existing) return;
     await repo.save('accounts', { id: existing.id, archived: existing.archived ? 0 : 1 });
     open = false;
-    toast(existing.archived ? t('Akun dipulihkan', 'Account restored') : t('Akun diarsipkan', 'Account archived'));
+    toast(existing.archived ? t('Dompet dipulihkan', 'Account restored') : t('Dompet diarsipkan', 'Account archived'));
   }
   async function del() {
     if (!existing) return;
     await repo.remove('accounts', existing.id);
     open = false;
-    toast(t('Akun dihapus', 'Account deleted'));
+    toast(t('Dompet dihapus', 'Account deleted'));
   }
 </script>
 
-<Sheet bind:open title={existing ? t('Ubah akun', 'Edit account') : t('Tambah akun', 'Add account')}>
+<Sheet bind:open title={existing ? t('Ubah dompet', 'Edit account') : t('Tambah dompet', 'Add account')}>
   <div class="bd-page" style="gap:var(--space-4)" data-testid="account-form">
     {#if restored}<DraftBanner onrestart={startNew} />{/if}
-    <Input label={t('Nama akun', 'Account name')} bind:value={name} error={error.name} required placeholder={t('Contoh: BCA Pribadi', 'Example: BCA Personal')} maxlength={60} />
-    <Select label={t('Jenis', 'Type')} bind:value={kind} options={kindOptions} disabled={isLoan} help={used ? t('Jenis tidak bisa diubah setelah dipakai transaksi.', 'Type cannot be changed after transactions use this account.') : undefined} />
-    <Select label={t('Mata uang', 'Currency')} bind:value={currency} options={currencyOptions} disabled={used || isLoan} help={used ? t('Mata uang terkunci karena sudah dipakai.', 'Currency is locked because it is already in use.') : undefined} />
+    <Input label={t('Nama dompet', 'Account name')} bind:value={name} error={error.name} required placeholder={t('Contoh: BCA Pribadi', 'Example: BCA Personal')} maxlength={60} />
+    <Select label={t('Jenis', 'Type')} bind:value={kind} options={kindOptions} disabled={isLoan} help={used ? t('Jenis dompet tidak bisa diubah setelah dipakai dalam transaksi.', 'Type cannot be changed after transactions use this account.') : undefined} />
+    <Select label={t('Mata uang', 'Currency')} bind:value={currency} options={currencyOptions} disabled={used || isLoan} help={used ? t('Mata uang dompet tidak bisa diubah setelah dipakai dalam transaksi.', 'Currency is locked because it is already in use.') : undefined} />
     {#if !isLoan}
       <MoneyInput
-        label={kind === 'credit_card' ? t('Tagihan berjalan saat ini', 'Current outstanding bill') : t('Saldo awal', 'Opening balance')} bind:value={balanceText} error={error.balance} currency={currency}
-        help={kind === 'credit_card' ? t('Jumlah yang sedang terutang di kartu ini.', 'Amount currently owed on this card.') : undefined}
+        label={kind === 'credit_card' ? t('Tagihan saat ini', 'Current outstanding bill') : t('Saldo awal', 'Opening balance')} bind:value={balanceText} error={error.balance} currency={currency}
+        help={kind === 'credit_card' ? t('Jumlah utang pada kartu ini.', 'Amount currently owed on this card.') : undefined}
       />
       <Input label={t('Tanggal saldo awal', 'Opening balance date')} type="date" bind:value={openingDate} />
     {/if}
@@ -247,8 +247,8 @@
         <Input label={t('Jatuh tempo', 'Due date')} bind:value={dueDay} error={error.due} inputmode="numeric" />
       </div>
       <div class="bd-grid-2">
-        <Input label={t('Minimum (%)', 'Minimum (%)')} bind:value={minPct} inputmode="decimal" />
-        <MoneyInput label={t('Minimum terendah', 'Minimum floor')} bind:value={minFloor} currency={currency} />
+        <Input label={t('Pembayaran minimum (%)', 'Minimum (%)')} bind:value={minPct} inputmode="decimal" />
+        <MoneyInput label={t('Batas bawah pembayaran minimum', 'Minimum floor')} bind:value={minFloor} currency={currency} />
       </div>
     {/if}
     <Select label={t('Atas nama', 'Owned by')} bind:value={owner} options={ownerOptions} />
@@ -266,11 +266,11 @@
       {/if}
       <ColourPicker bind:value={colour} />
     </div>
-    <Switch bind:checked={include} label={t('Masuk total saldo', 'Include in total balance')} help={t('Dihitung di Saldo kas pada Beranda.', 'Counted in Cash balance on Home.')} />
+    <Switch bind:checked={include} label={t('Sertakan dalam total saldo', 'Include in total balance')} help={t('Saldo kas di Beranda mencakup dompet ini.', 'Counted in Cash balance on Home.')} />
     {#if existing && !isLoan}
       <div class="bd-row" style="gap:var(--space-2);flex-wrap:wrap">
         <Button variant="secondary" onclick={archive} icon="archive">{existing.archived ? t('Pulihkan', 'Restore') : t('Arsipkan', 'Archive')}</Button>
-        {#if !used}<Button variant="ghost" icon="trash" class="danger-text" onclick={() => (confirmDelete = true)}>{t('Hapus', 'Delete')}</Button>{:else}<span class="bd-caption">{t('Akun yang sudah punya transaksi hanya bisa diarsipkan.', 'Accounts with transactions can only be archived.')}</span>{/if}
+        {#if !used}<Button variant="ghost" icon="trash" class="danger-text" onclick={() => (confirmDelete = true)}>{t('Hapus', 'Delete')}</Button>{:else}<span class="bd-caption">{t('Dompet yang sudah punya transaksi hanya bisa diarsipkan.', 'Accounts with transactions can only be archived.')}</span>{/if}
       </div>
     {/if}
   </div>
@@ -280,4 +280,4 @@
     <Button variant="primary" loading={busy} onclick={save} data-testid="account-save">{t('Simpan', 'Save')}</Button>
   {/snippet}
 </Sheet>
-<ConfirmDialog bind:open={confirmDelete} title={t('Hapus akun?', 'Delete account?')} message={t('Akun ini belum punya transaksi dan akan dihapus.', 'This account has no transactions and will be deleted.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+<ConfirmDialog bind:open={confirmDelete} title={t('Hapus dompet?', 'Delete account?')} message={t('Dompet ini belum punya transaksi. Dompet akan dihapus.', 'This account has no transactions and will be deleted.')} confirmLabel={t('Hapus dompet', 'Delete')} danger onconfirm={del} />

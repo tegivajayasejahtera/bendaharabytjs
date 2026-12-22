@@ -15,7 +15,7 @@ import type {
 } from './types';
 
 const OFFLINE_ONLY_MSG = 'Fitur ini membutuhkan koneksi internet.';
-const NO_CACHE_MSG = 'Offline: data ini belum dimuat di perangkat.';
+const NO_CACHE_MSG = 'Tidak ada koneksi. Data ini belum dimuat di perangkat ini.';
 
 const idMaps = new Map<string, Record<string, string>>();
 const pausedAuth = new Set<string>();

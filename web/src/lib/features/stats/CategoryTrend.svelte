@@ -25,7 +25,7 @@
   );
   const avg = $derived(values.map((_, i) => (i < 2 ? null : (values[i] + values[i - 1] + values[i - 2]) / 3)));
   const name = $derived(ledger.category(cat)?.name ?? '');
-  const aria = $derived(t('Tren ' + name + ' 12 periode: ', 'Trend for ' + name + ' over 12 periods: ') + values.map((v, i) => formatMonth(months[i], { short: true }) + ' ' + formatCompact(v)).join(', ') + '.');
+  const aria = $derived(t('Tren ' + name + ' dalam 12 periode: ', 'Trend for ' + name + ' over 12 periods: ') + values.map((v, i) => formatMonth(months[i], { short: true }) + ' ' + formatCompact(v)).join(', ') + '.');
 </script>
 
 {#if topCats.length}

@@ -24,7 +24,8 @@
     if (open) year = Number(value.slice(0, 4));
   });
   const maxM = $derived(max ?? String(Number(session.currentMonth.slice(0, 4)) + 1) + '-12');
-  const label = $derived(t('Periode ' + formatMonth(value) + ', ganti bulan', 'Period ' + formatMonth(value) + ', change month'));
+  const periodName = $derived(formatMonth(value, { short: true }));
+  const label = $derived(t(`${periodName}, ganti bulan`, `${periodName}, change month`));
   const months = $derived(monthNames(true));
   function pick(i: number) {
     const m = year + '-' + String(i + 1).padStart(2, '0');
@@ -38,12 +39,12 @@
 </script>
 
 {#if variant === 'caption'}
-  <button type="button" class="bd-period" onclick={() => (open = true)} aria-haspopup="dialog" aria-expanded={open} aria-label={formatMonth(value, { short: true }) + ', ' + label} title={label} data-testid="month-switcher">
-    <span>{formatMonth(value, { short: true })}</span><Icon name="chevron-down" size="sm" />
+  <button type="button" class="bd-period" onclick={() => (open = true)} aria-haspopup="dialog" aria-expanded={open} aria-label={label} title={label} data-testid="month-switcher">
+    <span>{periodName}</span><Icon name="chevron-down" size="sm" />
   </button>
 {:else}
-  <button type="button" class="bd-btn bd-btn--ghost bd-btn--sm" onclick={() => (open = true)} aria-haspopup="dialog" aria-expanded={open} data-testid="month-switcher">
-    {formatMonth(value, { short: true })}<Icon name="chevron-down" size="sm" />
+  <button type="button" class="bd-btn bd-btn--ghost bd-btn--sm" onclick={() => (open = true)} aria-haspopup="dialog" aria-expanded={open} aria-label={label} data-testid="month-switcher">
+    {periodName}<Icon name="chevron-down" size="sm" />
   </button>
 {/if}
 

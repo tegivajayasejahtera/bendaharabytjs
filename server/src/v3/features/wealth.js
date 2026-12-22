@@ -102,7 +102,7 @@ export function registerWealthFeatures(router, app) {
       const aid = body.liability_account_id;
       if (aid === null || aid === "") out.liability_account_id = null;
       else {
-        if (typeof aid !== "string" || !liveAccount(db, ledgerId, aid)) throw badRequest("Akun kewajiban tidak ditemukan di ruang ini.", "liability_account_id");
+        if (typeof aid !== "string" || !liveAccount(db, ledgerId, aid)) throw badRequest("Dompet kewajiban tidak ditemukan di ruang ini.", "liability_account_id");
         out.liability_account_id = aid;
       }
     }
@@ -360,7 +360,7 @@ export function registerWealthFeatures(router, app) {
     if (!inv) throw new ApiError(404, "not_found", "Investasi tidak ditemukan.");
     const body = bodyOf(await c.json());
     const kind = body.kind;
-    if (kind !== "buy" && kind !== "sell" && kind !== "dividend") throw badRequest("Jenis transaksi harus buy, sell, atau dividend.", "kind");
+    if (kind !== "buy" && kind !== "sell" && kind !== "dividend") throw badRequest("Pilih Beli (buy), Jual (sell), atau Dividen (dividend).", "kind");
     const date = dateField(body.date, "date");
     const note = has(body, "note") && body.note !== null ? text(body.note, "note", { max: 500, label: "Catatan" }) : "";
     const oldQty = Number(inv.quantity || 0);
@@ -412,7 +412,7 @@ export function registerWealthFeatures(router, app) {
     let sum = 0;
     for (const [k, v] of Object.entries(raw)) {
       if (!INV_TYPES.includes(k)) throw badRequest("Jenis investasi tidak dikenal: " + k + ".", "targets");
-      if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 100) throw badRequest("Target alokasi harus 0–100.", "targets");
+      if (typeof v !== "number" || !Number.isFinite(v) || v < 0 || v > 100) throw badRequest("Masukkan target alokasi antara 0% dan 100%.", "targets");
       targets[k] = v;
       sum += v;
     }
@@ -464,7 +464,7 @@ export function registerWealthFeatures(router, app) {
     if (has(body, "name")) out.name = text(body.name, "name", { min: 1, max: 120, label: "Nama rencana" });
     if (has(body, "amount")) out.amount = int(body.amount, "amount", { min: 1, label: "Nominal" });
     if (has(body, "frequency")) {
-      if (body.frequency !== "weekly" && body.frequency !== "monthly") throw badRequest("Frekuensi harus weekly atau monthly.", "frequency");
+      if (body.frequency !== "weekly" && body.frequency !== "monthly") throw badRequest("Pilih Mingguan (weekly) atau Bulanan (monthly).", "frequency");
       out.frequency = body.frequency;
     }
     if (has(body, "day_of_month")) {

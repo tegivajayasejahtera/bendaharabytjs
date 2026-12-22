@@ -45,7 +45,7 @@
       confirm = '';
       fieldErrors = {};
       serverErrors = {};
-      toast(t('Kata sandi diperbarui. Perangkat lain telah dikeluarkan.', 'Password updated. Other devices have been signed out.'), { tone: 'success' });
+      toast(t('Kata sandi sudah diperbarui. Sesi di perangkat lain sudah berakhir.', 'Password updated. Other devices have been signed out.'), { tone: 'success' });
       await onchanged?.();
     } catch (e) {
       if (e instanceof ApiError && e.code === 'invalid_credentials') {
@@ -53,13 +53,13 @@
       } else if (e instanceof ApiError && e.code === 'weak_password') {
         serverErrors = { next: t('Kata sandi baru minimal 8 karakter.', 'New password must be at least 8 characters.') };
       } else if (e instanceof ApiError && e.code === 'same_password') {
-        serverErrors = { next: t('Kata sandi baru tidak boleh sama dengan yang sekarang.', 'New password must differ from the current one.') };
+        serverErrors = { next: t('Gunakan kata sandi yang berbeda dari kata sandi saat ini.', 'New password must differ from the current one.') };
       } else if (e instanceof ApiError && e.code === 'unauthorized') {
-        formError = t('Sesi berakhir. Silakan masuk lagi.', 'Session expired. Please sign in again.');
+        formError = t('Sesi berakhir. Masuk lagi.', 'Session expired. Please sign in again.');
       } else if (e instanceof ApiError && e.status === 429) {
-        formError = t('Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.', 'Too many attempts. Wait a moment and try again.');
+        formError = t('Terlalu banyak percobaan. Tunggu sebentar. Lalu coba lagi.', 'Too many attempts. Wait a moment and try again.');
       } else {
-        formError = errorText(e, t('Kata sandi gagal diubah.', 'Password could not be changed.'));
+        formError = errorText(e, t('Gagal mengubah kata sandi.', 'Password could not be changed.'));
       }
     } finally {
       saving = false;
@@ -72,13 +72,13 @@
     <h2 class="v3-sectitle" id="acc-pass-title">{t('Ubah kata sandi', 'Change password')}</h2>
     <p class="v3-hint">
       {t(
-        'Gunakan minimal 8 karakter. Setelah disimpan, semua perangkat lain otomatis keluar; perangkat ini tetap masuk.',
+        'Gunakan minimal 8 karakter. Setelah kata sandi disimpan, semua sesi di perangkat lain otomatis berakhir. Sesi di perangkat ini tetap aktif.',
         'Use at least 8 characters. After saving, all other devices are signed out; this device stays signed in.'
       )}
     </p>
   </div>
 
-  {#if offline}<Alert tone="info">{t('Perlu koneksi untuk mengubah kata sandi.', 'Connection required to change your password.')}</Alert>{/if}
+  {#if offline}<Alert tone="info">{t('Sambungkan ke server untuk mengubah kata sandi.', 'Connection required to change your password.')}</Alert>{/if}
   {#if formError}<Alert tone="error" onclose={() => (formError = '')}>{formError}</Alert>{/if}
 
   <form class="v3-fields" onsubmit={(e) => { e.preventDefault(); void submit(); }}>

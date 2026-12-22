@@ -130,9 +130,9 @@
   async function savePin() {
     if (pinSaving) return;
     const errs: Record<string, string> = {};
-    if (!/^\d{4,6}$/.test(newPin)) errs.newPin = t('PIN harus 4–6 digit angka.', 'PIN must be 4–6 digits.');
-    if (confirmPin !== newPin) errs.confirmPin = t('Ulangi PIN baru harus sama.', 'Repeated new PIN must match.');
-    if (!pinPassword) errs.password = t('Kata sandi akun wajib diisi.', 'Account password is required.');
+    if (!/^\d{4,6}$/.test(newPin)) errs.newPin = t('Gunakan PIN 4–6 digit.', 'PIN must be 4–6 digits.');
+    if (confirmPin !== newPin) errs.confirmPin = t('Masukkan PIN baru yang sama.', 'Repeated new PIN must match.');
+    if (!pinPassword) errs.password = t('Masukkan kata sandi akun.', 'Account password is required.');
     pinErrors = errs;
     if (Object.keys(errs).length) return;
     const wasEnabled = pinEnabled;
@@ -200,11 +200,11 @@
       <div class="vw-settingrow" style="border-top:0;padding-top:0">
         <div class="vw-settingrow__body">
           <span class="vw-settingrow__title">{t('Tema', 'Theme')}</span>
-          <span class="v3-hint">{t('Pilih tema terang, gelap, atau ikuti pengaturan perangkat ini.', 'Choose a light or dark theme, or follow this device\'s setting.')}</span>
+          <span class="v3-hint">{t('Pilih tema Terang atau Gelap, atau gunakan pengaturan perangkat ini.', 'Choose a light or dark theme, or follow this device\'s setting.')}</span>
         </div>
         <div class="vw-settingrow__control">
           <div class="vw-choicecard" role="radiogroup" aria-label={t('Tema tampilan', 'Display theme')}>
-            <Choice type="radio" name="vw-theme" value="system" bind:group={theme} label={t('Ikuti sistem', 'Follow system')} help={t('Menyesuaikan perangkat.', 'Matches the device.')} onchange={onThemeChange} />
+            <Choice type="radio" name="vw-theme" value="system" bind:group={theme} label={t('Ikuti sistem', 'Follow system')} help={t('Mengikuti tema perangkat.', 'Matches the device.')} onchange={onThemeChange} />
             <Choice type="radio" name="vw-theme" value="light" bind:group={theme} label={t('Terang', 'Light')} onchange={onThemeChange} />
             <Choice type="radio" name="vw-theme" value="dark" bind:group={theme} label={t('Gelap', 'Dark')} onchange={onThemeChange} />
           </div>
@@ -213,11 +213,11 @@
       <div class="vw-settingrow">
         <div class="vw-settingrow__body">
           <span class="vw-settingrow__title">{t('Bahasa antarmuka', 'Interface language')}</span>
-          <span class="v3-hint">{t('Pilih bahasa tampilan aplikasi. Pilihan ini tersimpan di ledger dan tersinkron ke semua perangkatmu.', 'Choose the app display language. This choice is saved to the ledger and synced to all your devices.')}</span>
+          <span class="v3-hint">{t('Pilih bahasa tampilan aplikasi. Aplikasi menyimpan pilihan ini di ruang dan menyinkronkannya ke semua perangkatmu.', 'Choose the app display language. This choice is saved to the ledger and synced to all your devices.')}</span>
         </div>
         <div class="vw-settingrow__control">
           <div class="vw-seg" role="group" aria-label={t('Bahasa antarmuka', 'Interface language')}>
-            <button type="button" class="vw-seg__btn" aria-pressed={currentLang() === 'id'} disabled={!canEdit || langSaving} onclick={() => void setLanguage('id')}>{t('Indonesia', 'Indonesia')}</button>
+            <button type="button" class="vw-seg__btn" aria-pressed={currentLang() === 'id'} disabled={!canEdit || langSaving} onclick={() => void setLanguage('id')} lang="id">Bahasa Indonesia</button>
             <button type="button" class="vw-seg__btn" aria-pressed={currentLang() === 'en'} disabled={!canEdit || langSaving} onclick={() => void setLanguage('en')}>English</button>
           </div>
         </div>
@@ -241,7 +241,7 @@
       <div class="vw-settingrow" style="border-top:0;padding-top:0">
         <div class="vw-settingrow__body">
           <span class="vw-settingrow__title">{t('Siklus anggaran', 'Budget cycle')}</span>
-          <span class="v3-hint">{t('Periode anggaran dan gaji dimulai pada tanggal ini setiap bulan (1–28). Contoh: jika gajian tanggal 25, pengeluaran dihitung untuk periode 25 sampai tanggal 24 bulan berikutnya.', 'The budget and pay period starts on this day each month (1–28). Example: if payday is the 25th, expenses are counted for the period from the 25th to the 24th of the next month.')}</span>
+          <span class="v3-hint">{t('Periode anggaran dan gaji dimulai pada tanggal ini tiap bulan (1–28). Jika gajian tanggal 25, pengeluaran dihitung dari tanggal 25 sampai tanggal 24 bulan berikutnya.', 'The budget and pay period starts on this day each month (1–28). Example: if payday is the 25th, expenses are counted for the period from the 25th to the 24th of the next month.')}</span>
         </div>
         <div class="vw-settingrow__control">
           <Select
@@ -260,7 +260,7 @@
       <div class="vw-settingrow">
         <div class="vw-settingrow__body">
           <span class="vw-settingrow__title">{t('Metode anggaran', 'Budget method')}</span>
-          <span class="v3-hint">{t('Kustom membebaskan batas per kategori. Seimbang memakai panduan 50/30/20 untuk kebutuhan, keinginan, dan tabungan.', 'Custom gives you free limits per category. Balanced uses the 50/30/20 guide for needs, wants, and savings.')}</span>
+          <span class="v3-hint">{t('Pilih Kustom untuk menetapkan batas sendiri per kategori. Pilih Seimbang 50/30/20 untuk memakai panduan kebutuhan, keinginan, dan tabungan.', 'Custom gives you free limits per category. Balanced uses the 50/30/20 guide for needs, wants, and savings.')}</span>
         </div>
         <div class="vw-settingrow__control">
           <div class="vw-seg" role="group" aria-label={t('Metode anggaran', 'Budget method')}>
@@ -283,7 +283,7 @@
       <div class="vw-settingrow">
         <div class="vw-settingrow__body">
           <span class="vw-settingrow__title">{t('Kelompok anggaran', 'Budget groups')}</span>
-          <span class="v3-hint">{t('Tampilkan pengelompokan Kebutuhan, Keinginan, dan Tabungan di halaman Anggaran.', 'Show the Needs, Wants, and Savings grouping on the Budget page.')}</span>
+          <span class="v3-hint">{t('Tampilkan kelompok Kebutuhan, Keinginan, dan Tabungan di halaman Anggaran.', 'Show the Needs, Wants, and Savings grouping on the Budget page.')}</span>
         </div>
         <div class="vw-settingrow__control">
           <Switch
@@ -331,13 +331,13 @@
       <div class="vw-settingrow">
         <div class="vw-settingrow__body">
           <span class="vw-settingrow__title">{t('Target dana darurat', 'Emergency fund target')}</span>
-          <span class="v3-hint">{t('Berapa bulan pengeluaran yang ingin dicadangkan. Dipakai di halaman Aset & Investasi bagian Dana Darurat.', 'How many months of expenses to reserve. Used on the Assets & Investments page in the Emergency Fund tab.')}</span>
+          <span class="v3-hint">{t('Tentukan berapa bulan pengeluaran yang perlu disisihkan. Bagian Dana darurat di halaman Aset & investasi memakai jumlah ini.', 'How many months of expenses to reserve. Used on the Assets & Investments page in the Emergency Fund tab.')}</span>
         </div>
         <div class="vw-settingrow__control">
           <div class="vw-monthpick" role="group" aria-label={t('Target dana darurat (bulan)', 'Emergency fund target (months)')}>
             {#each EMERGENCY_OPTIONS as m (m)}
               <button type="button" class="vw-monthpick__btn" aria-pressed={emergencyMonths === m} disabled={!canEdit || !!savingKey} onclick={() => saveSetting('emergency_months', m)}>
-                {t(m + ' bln', m + ' mo')}
+                {t(m + ' bulan', m + ' mo')}
               </button>
             {/each}
           </div>
@@ -367,7 +367,7 @@
           <span class="vw-settingrow__title">{t('PIN aplikasi', 'App PIN')}</span>
           <span class="v3-hint">
             {#if pinEnabled}
-              {t('PIN aktif. Layar kunci muncul setelah aplikasi dimuat ulang atau sesi terkunci otomatis setelah ' + pinTimeout + ' menit tanpa aktivitas.', 'PIN is active. The lock screen appears after the app reloads or the session locks automatically after ' + pinTimeout + ' minutes of inactivity.')}
+              {t('PIN aktif. Layar kunci muncul saat aplikasi dimuat ulang. Layar ini juga muncul setelah ' + pinTimeout + ' menit tanpa aktivitas.', 'PIN is active. The lock screen appears after the app reloads or the session locks automatically after ' + pinTimeout + ' minutes of inactivity.')}
             {:else}
               {t('PIN belum aktif. Pasang PIN 4–6 digit untuk mengunci aplikasi di perangkat ini.', 'PIN is not active. Set a 4–6 digit PIN to lock the app on this device.')}
             {/if}
@@ -420,7 +420,7 @@
     <div class="bd-card">
       <a class="bd-item" href={base + '/ruang'}>
         <Icon name="users" size="sm" />
-        <span class="bd-item__body"><span class="bd-item__title">{t('Kelola ruang & anggota', 'Manage spaces & members')}</span><span class="bd-item__sub">{t('Undang anggota, atur peran, dan PIN ruang Bisnis.', 'Invite members, set roles, and manage the Business space PIN.')}</span></span>
+        <span class="bd-item__body"><span class="bd-item__title">{t('Kelola ruang & anggota', 'Manage spaces & members')}</span><span class="bd-item__sub">{t('Undang anggota, atur peran, dan kelola PIN ruang Bisnis.', 'Invite members, set roles, and manage the Business space PIN.')}</span></span>
         <Icon name="chevron-right" size="sm" class="bd-item__chev" />
       </a>
       <a class="bd-item" href={base + '/impor'}>
@@ -440,18 +440,18 @@
       </a>
       <a class="bd-item" href={base + '/cadangan'}>
         <Icon name="archive" size="sm" />
-        <span class="bd-item__body"><span class="bd-item__title">{t('Cadangan & admin', 'Backup & admin')}</span><span class="bd-item__sub">{t('Backup database, restore, dan migrasi dari Bendahara v2.', 'Database backup, restore, and migration from Bendahara v2.')}</span></span>
+        <span class="bd-item__body"><span class="bd-item__title">{t('Cadangan & admin', 'Backup & admin')}</span><span class="bd-item__sub">{t('Buat dan pulihkan cadangan basis data, atau migrasikan data dari Bendahara v2.', 'Database backup, restore, and migration from Bendahara v2.')}</span></span>
         <Icon name="chevron-right" size="sm" class="bd-item__chev" />
       </a>
       <a class="bd-item" href={base + '/profil'}>
         <Icon name="user" size="sm" />
-        <span class="bd-item__body"><span class="bd-item__title">{t('Profil & pencapaian', 'Profile & achievements')}</span><span class="bd-item__sub">{t('Streak, level, dan lencana.', 'Streak, level, and badges.')}</span></span>
+        <span class="bd-item__body"><span class="bd-item__title">{t('Profil & pencapaian', 'Profile & achievements')}</span><span class="bd-item__sub">{t('Hari aktif berturut-turut, level, dan lencana.', 'Streak, level, and badges.')}</span></span>
         <Icon name="chevron-right" size="sm" class="bd-item__chev" />
       </a>
     </div>
     {#if isBusiness}
       <Alert tone="info" title={t('PIN ruang Bisnis', 'Business space PIN')}>
-        {t('PIN organisasi dikelola di halaman ', 'The organization PIN is managed on the ')}<a class="bd-link" href={base + '/ruang'}>{t('Ruang & anggota', 'Space & members')}</a>{session.publicRole === 'owner' ? t(' — sebagai Owner kamu dapat memasang atau menghapusnya di sana.', ' page — as the Owner you can set or remove it there.') : t('. Hanya Owner yang dapat mengubahnya.', ' page. Only the Owner can change it.')}
+        {t(session.publicRole === 'owner' ? 'Kelola PIN organisasi di ' : 'Pengaturan PIN organisasi ada di ', 'The organization PIN is managed on the ')}<a class="bd-link" href={base + '/ruang'}>{t('Ruang & anggota', 'Space & members')}</a>{session.publicRole === 'owner' ? t('. Sebagai Owner, kamu bisa memasang atau menghapus PIN di sana.', ' page — as the Owner you can set or remove it there.') : t('. Hanya Owner yang bisa mengubah PIN.', ' page. Only the Owner can change it.')}
       </Alert>
     {/if}
   </section>
@@ -460,7 +460,7 @@
 <ConfirmDialog
   bind:open={removeConfirmOpen}
   title={t('Hapus PIN aplikasi?', 'Remove app PIN?')}
-  message={t('Layar kunci PIN tidak akan muncul lagi saat aplikasi dibuka. Kamu tetap bisa memproteksi akun dengan kata sandi.', 'The PIN lock screen will no longer appear when the app is opened. You can still protect your account with a password.')}
+  message={t('Layar kunci PIN tidak akan muncul lagi saat aplikasi dibuka. Kamu tetap bisa melindungi akun dengan kata sandi.', 'The PIN lock screen will no longer appear when the app is opened. You can still protect your account with a password.')}
   confirmLabel={t('Hapus PIN', 'Remove PIN')}
   cancelLabel={t('Batal', 'Cancel')}
   danger

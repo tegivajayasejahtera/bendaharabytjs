@@ -12,7 +12,7 @@ export interface StepApi {
 }
 
 export const STEP_TITLES = [
-  'Mode', 'Anggota', 'Akun & saldo awal', 'Kartu kredit', 'Hutang & piutang', 'Kategori', 'Anggaran bulanan', 'Tagihan & pemasukan rutin', 'Tujuan tabungan', 'Selesai'
+  'Mode', 'Anggota', 'Dompet dan saldo awal', 'Kartu kredit', 'Utang dan piutang', 'Kategori', 'Anggaran bulanan', 'Tagihan dan pemasukan rutin', 'Target tabungan', 'Selesai'
 ];
 export const STEP_TITLES_EN = [
   'Mode', 'Members', 'Accounts & opening balances', 'Credit cards', 'Loans & receivables', 'Categories', 'Monthly budgets', 'Recurring bills & income', 'Savings goals', 'Done'

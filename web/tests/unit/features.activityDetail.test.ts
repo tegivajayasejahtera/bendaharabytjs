@@ -104,7 +104,7 @@ describe('activityDetail resolver', () => {
     expect(line('budgets', 1)).toBe('Makan & Minum \u00b7 Rp 500.000 \u00b7 Des 2026');
     expect(line('recurring')).toBe('Sewa villa \u00b7 Rp 4.200.000 \u00b7 Bulanan');
     expect(line('goals')).toBe('Dana darurat \u00b7 target Rp 10.000.000');
-    expect(line('loans')).toBe('BRI \u00b7 Hutang \u00b7 Rp 24.000.000 \u00b7 Anuitas');
+    expect(line('loans')).toBe('BRI \u00b7 Utang \u00b7 Rp 24.000.000 \u00b7 Anuitas');
     expect(line('settings')).toBe('Zona waktu');
     expect(model.action).toBe('Campuran');
   });
@@ -129,7 +129,7 @@ describe('activityDetail resolver', () => {
     const stamp = formatActivityStamp('2026-12-12T06:05:00.000Z', 'Asia/Makassar');
     expect(stamp).toContain('12 Des 2026');
     expect(stamp).toMatch(/14[.:]05/);
-    expect(mixedEntityNames({ accounts: { count: 1, ids: [] }, budgets: { count: 1, ids: [] } })).toBe(' \u00b7 akun, anggaran');
+    expect(mixedEntityNames({ accounts: { count: 1, ids: [] }, budgets: { count: 1, ids: [] } })).toBe(' \u00b7 dompet, anggaran');
     expect(mixedEntityNames({ transactions: { count: 1, ids: [] } })).toBe('');
   });
 });

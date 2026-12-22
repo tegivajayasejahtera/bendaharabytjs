@@ -58,8 +58,8 @@
     fieldErrors = {};
     formError = '';
     parseMessage = res.amount != null
-      ? t('Nominal dikenali: ' + formatMoney(res.amount, cur) + '. Periksa dan sesuaikan bila perlu.', 'Amount recognized: ' + formatMoney(res.amount, cur) + '. Check and adjust if needed.')
-      : t('Nominal tidak ditemukan. Isi manual di bawah.', 'No amount found. Fill it in manually below.');
+      ? t('Nominal dari teks: ' + formatMoney(res.amount, cur) + '. Periksa nominal. Jika perlu, ubah nilainya.', 'Amount recognized: ' + formatMoney(res.amount, cur) + '. Check and adjust if needed.')
+      : t('Nominal tidak ditemukan. Isi kolom Nominal secara manual.', 'No amount found. Fill it in manually below.');
   }
 
   $effect(() => {
@@ -83,14 +83,14 @@
       amountText = '';
       description = (sharedTitle || sharedUrl).slice(0, 500);
       parsed = true;
-      parseMessage = t('Teks tidak berisi nominal. Isi manual di bawah.', 'The text has no amount. Fill it in manually below.');
+      parseMessage = t('Teks tidak berisi nominal. Isi kolom Nominal secara manual.', 'The text has no amount. Fill it in manually below.');
     }
   });
 
   function parseFromInput() {
     const text = rawInput.trim();
     if (!text) {
-      parseMessage = t('Tulis teks transaksi terlebih dahulu.', 'Write the transaction text first.');
+      parseMessage = t('Isi kolom Teks transaksi.', 'Write the transaction text first.');
       return;
     }
     sourceText = text;
@@ -140,7 +140,7 @@
     if (saving) return;
     const errs: Record<string, string> = {};
     const amount = parseMoneyField(amountText, cur);
-    if (amount === null || amount <= 0) errs.amount = t('Nominal wajib diisi dan harus lebih dari 0.', 'Amount is required and must be greater than 0.');
+    if (amount === null || amount <= 0) errs.amount = t('Masukkan nominal lebih dari 0.', 'Amount is required and must be greater than 0.');
     if (!accountId) errs.account = t('Pilih dompet.', 'Choose a wallet.');
     if (!categoryId) errs.category = t('Pilih kategori.', 'Choose a category.');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errs.date = t('Tanggal wajib diisi.', 'Date is required.');
@@ -192,20 +192,20 @@
   }
 </script>
 
-<svelte:head><title>{pageTitle(t('Catat dari Bagikan', 'Record from Share'))}</title></svelte:head>
+<svelte:head><title>{pageTitle(t('Catat transaksi dari teks yang dibagikan', 'Record from Share'))}</title></svelte:head>
 
 <div class="bd-page vw-page">
   <div class="vw-share">
     {#if !showForm}
-      <section class="v3-card v3-card--pad vw-stack" aria-label={t('Uraikan teks transaksi', 'Parse transaction text')}>
+      <section class="v3-card v3-card--pad vw-stack" aria-label={t('Baca isi teks transaksi', 'Parse transaction text')}>
         <div class="v3-stack" style="gap:var(--space-1)">
           <h1 class="v3-sectitle">{t('Catat dari teks yang dibagikan', 'Record from shared text')}</h1>
-          <p class="v3-hint">{t('Tempel teks seperti "Makan siang 25rb" atau "Rp 25.000 kopi". Nominal dan catatan akan diuraikan otomatis.', 'Paste text like "Lunch 25k" or "Rp 25.000 coffee". The amount and note are parsed automatically.')}</p>
+          <p class="v3-hint">{t('Tempel teks seperti "Makan siang 25rb" atau "Rp 25.000 kopi". Aplikasi mengambil nominal dan catatan dari teks secara otomatis.', 'Paste text like "Lunch 25k" or "Rp 25.000 coffee". The amount and note are parsed automatically.')}</p>
         </div>
         <Textarea label={t('Teks transaksi', 'Transaction text')} bind:value={rawInput} rows={3} placeholder={t('Contoh: Makan siang 25rb', 'Example: Lunch 25k')} />
         {#if parseMessage}<p class="v3-note" role="status">{parseMessage}</p>{/if}
         <div class="v3-actions">
-          <Button variant="primary" icon="sparkles" onclick={parseFromInput}>{t('Uraikan', 'Parse')}</Button>
+          <Button variant="primary" icon="sparkles" onclick={parseFromInput}>{t('Baca teks transaksi', 'Parse')}</Button>
         </div>
       </section>
     {:else if !saved}
@@ -217,7 +217,7 @@
         </section>
       {/if}
 
-      <section class="v3-card v3-card--pad vw-stack" aria-label={t('Form transaksi', 'Transaction form')}>
+      <section class="v3-card v3-card--pad vw-stack" aria-label={t('Formulir transaksi', 'Transaction form')}>
         <div class="v3-stack" style="gap:2px">
           <h1 class="v3-sectitle">{t('Catat transaksi', 'Record transaction')}</h1>
           <p class="v3-hint">{t('Periksa nominal, jenis, dompet, dan kategori sebelum menyimpan.', 'Check the amount, type, wallet, and category before saving.')}</p>

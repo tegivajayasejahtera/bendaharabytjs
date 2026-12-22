@@ -95,7 +95,7 @@
     if (savingReject || !rejecting) return;
     const clean = reason.trim();
     if (!clean) {
-      rejectError = t('Alasan penolakan wajib diisi.', 'Rejection reason is required.');
+      rejectError = t('Tulis alasan penolakan.', 'Rejection reason is required.');
       return;
     }
     if (clean.length > 300) {
@@ -130,12 +130,12 @@
       <div class="v3-row" style="flex-wrap:nowrap;align-items:flex-start">
         <Icon name={approvalOn ? 'shield' : 'info'} />
         <div class="v3-li__body">
-          <span class="v3-li__title">{approvalOn ? t('Persetujuan Owner aktif', 'Owner approval is active') : t('Persetujuan otomatis nonaktif', 'Automatic approval is off')}</span>
+          <span class="v3-li__title">{approvalOn ? t('Persetujuan Owner aktif', 'Owner approval is active') : t('Persetujuan Owner tidak diperlukan', 'Automatic approval is off')}</span>
           <p class="v3-hint">
             {#if approvalOn}
-              {t('Transaksi anggota dengan nominal ', 'Member transactions with amounts ')}{approvalThreshold > 0 ? t('mulai ' + money(approvalThreshold, cur), 'from ' + money(approvalThreshold, cur)) : t('berapa pun', 'of any amount')}{t(' menunggu persetujuan Owner sebelum dihitung di saldo dan laporan.', ' wait for Owner approval before counting toward balances and reports.')}
+              {t(approvalThreshold > 0 ? 'Transaksi anggota senilai ' : 'Semua transaksi anggota', 'Member transactions with amounts ')}{approvalThreshold > 0 ? t(money(approvalThreshold, cur) + ' atau lebih', 'from ' + money(approvalThreshold, cur)) : t('', 'of any amount')}{t(' menunggu persetujuan Owner. Saldo dan laporan menghitungnya setelah disetujui.', ' wait for Owner approval before counting toward balances and reports.')}
             {:else}
-              {t('Semua transaksi yang dicatat anggota langsung tercatat tanpa menunggu persetujuan Owner.', 'All transactions recorded by members count immediately without waiting for Owner approval.')}
+              {t('Semua transaksi anggota langsung tercatat tanpa persetujuan Owner.', 'All transactions recorded by members count immediately without waiting for Owner approval.')}
             {/if}
           </p>
           <div class="v3-actions">
@@ -147,10 +147,10 @@
 
     {#if !owner}
       <Alert tone="info" title={t('Hanya Owner yang dapat menyetujui', 'Only the Owner can approve')}>
-        {t('Kamu tetap bisa memantau transaksi yang menunggu persetujuan atau ditolak di halaman ini.', 'You can still monitor transactions waiting for approval or rejected on this page.')}
+        {t('Di halaman ini, kamu tetap bisa melihat transaksi yang menunggu persetujuan atau sudah ditolak.', 'You can still monitor transactions waiting for approval or rejected on this page.')}
       </Alert>
     {:else}
-      <p class="v3-hint">{t('Setujui transaksi anggota atau tolak dengan alasan yang jelas. Transaksi milikmu sendiri tidak bisa kamu setujui.', 'Approve member transactions or reject them with a clear reason. You cannot approve your own transactions.')}</p>
+      <p class="v3-hint">{t('Setujui atau tolak transaksi anggota. Jika menolak, tulis alasan yang jelas. Kamu tidak bisa menyetujui transaksi sendiri.', 'Approve member transactions or reject them with a clear reason. You cannot approve your own transactions.')}</p>
     {/if}
 
     {#if items.length === 0}
@@ -250,7 +250,7 @@
                   </div>
                 {/if}
                 {#if it.approved_at}
-                  <span class="v3-note">{t('Diputuskan', 'Decided')} {formatDateTimeShort(it.approved_at)}</span>
+                  <span class="v3-note">{t('Waktu keputusan:', 'Decided')} {formatDateTimeShort(it.approved_at)}</span>
                 {/if}
               </article>
             {/each}
@@ -283,7 +283,7 @@
       placeholder={t('Contoh: kategori salah, nominal tidak sesuai, atau belum ada bukti', 'Example: wrong category, incorrect amount, or no receipt yet')}
       error={rejectError && !reason.trim() ? rejectError : undefined}
     />
-    <p class="v3-note">{t('Alasan akan terlihat oleh anggota yang mencatat transaksi. Maksimal 300 karakter.', 'The reason will be visible to the member who recorded the transaction. At most 300 characters.')}</p>  </form>
+    <p class="v3-note">{t('Anggota yang mencatat transaksi bisa melihat alasannya. Gunakan maksimal 300 karakter.', 'The reason will be visible to the member who recorded the transaction. At most 300 characters.')}</p>  </form>
 
     {#snippet footer()}
       <Button variant="ghost" onclick={() => (rejectOpen = false)} disabled={savingReject}>{t('Batal', 'Cancel')}</Button>

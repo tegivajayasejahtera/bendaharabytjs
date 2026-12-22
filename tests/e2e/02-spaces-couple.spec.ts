@@ -38,7 +38,7 @@ async function addJournalUi(page: Page, title: string, body: string, visibility:
   await expect(page.getByRole('dialog', { name: 'Catatan jurnal baru' })).toBeVisible();
   await sheet.getByLabel('Judul').fill(title);
   await sheet.getByLabel('Isi catatan').fill(body);
-  await sheet.getByLabel('Visibilitas').selectOption(visibility);
+  await sheet.getByLabel('Siapa yang bisa melihat').selectOption(visibility);
   await sheet.getByRole('button', { name: 'Simpan catatan' }).click();
   await expect(page.locator('.bd-sheet')).toHaveCount(0, { timeout: 15_000 });
   await expect(page.getByText(title, { exact: true }).first()).toBeVisible({ timeout: 10_000 });
@@ -51,7 +51,7 @@ async function addInfoUi(page: Page, title: string, content: string, visibility:
   await expect(page.getByRole('dialog', { name: 'Tambah info penting' })).toBeVisible();
   await sheet.getByLabel('Judul').fill(title);
   await sheet.getByRole('textbox', { name: 'Isi', exact: true }).fill(content);
-  await sheet.getByLabel('Visibilitas').selectOption(visibility);
+  await sheet.getByLabel('Siapa yang bisa melihat').selectOption(visibility);
   await sheet.getByRole('button', { name: 'Simpan info' }).click();
   await expect(page.locator('.bd-sheet')).toHaveCount(0, { timeout: 15_000 });
   await expect(page.getByText(title, { exact: true }).first()).toBeVisible({ timeout: 10_000 });

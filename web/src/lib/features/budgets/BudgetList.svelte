@@ -40,14 +40,14 @@
   const periodIsActive = $derived(session.today >= period.start && session.today <= period.end);
   const perDay = $derived.by(() => {
     if (!periodIsActive) return session.today > period.end ? t('Periode sudah selesai', 'Period is over') : t('Periode belum dimulai', 'Period has not started');
-    if (totals.remaining < 0) return t('Anggaran periode ini sudah terlewati', 'This period’s budget is already exceeded');
+    if (totals.remaining < 0) return t('Pengeluaran periode ini sudah melebihi anggaran', 'This period’s budget is already exceeded');
     const daysLeft = Math.max(1, period.daysAfterToday + 1);
     return formatCompact(Math.floor(totals.remaining / daysLeft)) + t(' per hari sampai ', ' per day until ') + formatDate(period.end, { short: true });
   });
-  const heroLabel = $derived(showRemaining ? (totals.remaining < 0 ? t('Lewat anggaran', 'Over budget') : t('Sisa anggaran', 'Budget left')) : t('Terpakai', 'Used'));
+  const heroLabel = $derived(showRemaining ? (totals.remaining < 0 ? t('Melebihi anggaran', 'Over budget') : t('Sisa anggaran', 'Budget left')) : t('Terpakai', 'Used'));
   const heroValue = $derived(showRemaining ? Math.abs(totals.remaining) : totals.spent);
   function remainText(v: number): string {
-    return v < 0 ? t('Lewat ', 'Over ') + formatCompact(Math.abs(v)) : t('Sisa ', 'Left ') + formatCompact(v);
+    return v < 0 ? t('Melebihi batas sebesar ', 'Over ') + formatCompact(Math.abs(v)) : t('Sisa ', 'Left ') + formatCompact(v);
   }
   const name = (id: string) => ledger.category(id)?.name ?? t('Kategori', 'Category');
   // Subcategory caps ride along on their parent row (feedback 10, 2026-12-12).
@@ -69,7 +69,7 @@
         <span class="bl__child-name">{name(ch.category_id)}</span>
         <span class="bd-num bl__child-pct">{Math.round(ch.pct === Infinity ? 999 : ch.pct * 100)}%</span>
       </span>
-      <Meter value={ch.spent} max={Math.max(1, ch.effective)} status={warnOn ? statusOf(ch.status) : 'accent'} label={t('Terpakai ' + name(ch.category_id), 'Spent ' + name(ch.category_id))} />
+      <Meter value={ch.spent} max={Math.max(1, ch.effective)} status={warnOn ? statusOf(ch.status) : 'accent'} label={t('Pengeluaran untuk ' + name(ch.category_id), 'Spent ' + name(ch.category_id))} />
       <span class="bl__bottom">
         <span class="bd-item__sub bd-num">
           {#if showRemaining}{remainText(ch.remaining)} · {t('terpakai', 'spent')} {formatCompact(ch.spent)} {t('dari', 'of')} {formatCompact(ch.effective)}{:else}{formatCompact(ch.spent)} {t('dari', 'of')} {formatCompact(ch.effective)} · {remainText(ch.remaining)}{/if}
@@ -81,7 +81,7 @@
 {/snippet}
 
 {#if rows.length === 0 && loose.length === 0 && ledger.budgets.length === 0}
-  <EmptyState icon="target" title={t('Belum ada batas belanja', 'No spending caps yet')} body={t('Tentukan batas per kategori, Bendahara memberi tahu saat mendekati.', 'Set a cap per category and Bendahara will warn you as you approach it.')} actionLabel={t('Atur batas pertama', 'Set the first cap')} onaction={() => edit(null)} />
+  <EmptyState icon="target" title={t('Belum ada batas belanja', 'No spending caps yet')} body={t('Atur batas belanja per kategori. Bendahara memberi tahu saat belanja mendekati batas.', 'Set a cap per category and Bendahara will warn you as you approach it.')} actionLabel={t('Atur batas pertama', 'Set the first cap')} onaction={() => edit(null)} />
 {:else}
   <div class="bd-page">
     <section
@@ -113,7 +113,7 @@
                 <span class="bd-item__title">{name(it.category_id)}</span>
                 <span class="bd-num bl__pct">{Math.round(it.pct === Infinity ? 999 : it.pct * 100)}%</span>
               </span>
-              <Meter value={it.spent} max={Math.max(1, it.available ?? 0)} status={warnOn ? statusOf(it.status) : 'accent'} label={t('Terpakai ' + name(it.category_id), 'Spent ' + name(it.category_id))} />
+              <Meter value={it.spent} max={Math.max(1, it.available ?? 0)} status={warnOn ? statusOf(it.status) : 'accent'} label={t('Pengeluaran untuk ' + name(it.category_id), 'Spent ' + name(it.category_id))} />
               <span class="bl__bottom">
                 <span class="bd-item__sub bd-num">
                   {#if showRemaining}{remainText(it.remaining ?? 0)} · {t('terpakai', 'spent')} {formatCompact(it.spent)} {t('dari', 'of')} {formatCompact(it.available ?? 0)}{:else}{formatCompact(it.spent)} {t('dari', 'of')} {formatCompact(it.available ?? 0)} · {remainText(it.remaining ?? 0)}{/if}
@@ -121,7 +121,7 @@
                 {#if warnOn && it.status === 'warn'}<Badge tone="warning">{t('Hampir habis', 'Almost used up')}</Badge>{:else if warnOn && it.status === 'over'}<Badge tone="error">{t('Lewat batas', 'Over cap')}</Badge>{/if}
               </span>
               {#if it.carry !== 0}<span class="bd-caption bd-num">{t('termasuk sisa bulan lalu', 'including last month\'s remainder')} {formatMoney(it.carry, 'IDR')}</span>{/if}
-              {#if it.children_effective > 0}<span class="bd-caption bd-num">{t('termasuk subkategori', 'including subcategories')} {formatMoney(it.children_effective, 'IDR')}</span>{/if}
+              {#if it.children_effective > 0}<span class="bd-caption bd-num">{t('termasuk batas subkategori', 'including subcategories')} {formatMoney(it.children_effective, 'IDR')}</span>{/if}
             </span>
           </button>
           {@render childRows(childrenOf(it))}

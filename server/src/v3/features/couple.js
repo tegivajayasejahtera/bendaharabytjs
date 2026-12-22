@@ -18,7 +18,7 @@ const VISIBILITIES = ["shared", "private"];
 function visibilityField(v, fallback = "shared") {
   if (v === undefined) return fallback;
   const s = String(v ?? "").trim().toLowerCase();
-  if (!VISIBILITIES.includes(s)) throw badRequest("Visibilitas harus shared atau private.", "visibility");
+  if (!VISIBILITIES.includes(s)) throw badRequest("Pilih akses Bersama (shared) atau Pribadi (private).", "visibility");
   return s;
 }
 

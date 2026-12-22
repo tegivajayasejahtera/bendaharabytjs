@@ -18,7 +18,7 @@ export function describeRule(r: RuleLike): string {
   const endMonth = r.day_of_month === 31;
   const monthId = MONTHS[(r.month_of_year ?? 1) - 1];
   const monthEn = MONTHS_EN[(r.month_of_year ?? 1) - 1];
-  const idDay = endMonth ? 'akhir bulan' : 'tgl ' + r.day_of_month;
+  const idDay = endMonth ? 'akhir bulan' : 'tanggal ' + r.day_of_month;
   const enDay = endMonth ? 'last day of the month' : 'day ' + r.day_of_month;
   const idYearDay = endMonth ? 'akhir ' + monthId : r.day_of_month + ' ' + monthId;
   const enYear = endMonth ? 'end of ' + monthEn : 'day ' + r.day_of_month + ' of ' + monthEn;

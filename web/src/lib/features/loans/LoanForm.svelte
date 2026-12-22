@@ -142,11 +142,11 @@
   });
 
   const errors = $derived({
-    party: submitted && !party.trim() ? t('Nama pihak wajib diisi.', 'Counterparty name is required.') : '',
+    party: submitted && !party.trim() ? t('Isi nama pihak pemberi atau penerima pinjaman.', 'Counterparty name is required.') : '',
     principal: submitted && principal <= 0 ? t('Pokok harus lebih dari 0.', 'Principal must be greater than 0.') : '',
-    remaining: submitted && !loan && (remaining <= 0 || remaining > principal) ? t('Sisa harus di antara 1 dan pokok.', 'Remaining must be between 1 and the principal.') : '',
-    rate: submitted && (rateN < 0 || rateN > 100) ? t('Bunga harus 0–100.', 'Interest must be 0–100.') : '',
-    term: submitted && !termN && !instalment ? t('Isi tenor atau cicilan per bulan.', 'Enter a term or monthly instalment.') : '',
+    remaining: submitted && !loan && (remaining <= 0 || remaining > principal) ? t('Isi sisa pokok antara 1 dan jumlah pokok awal.', 'Remaining must be between 1 and the principal.') : '',
+    rate: submitted && (rateN < 0 || rateN > 100) ? t('Isi bunga tahunan dengan angka 0–100%.', 'Interest must be 0–100.') : '',
+    term: submitted && !termN && !instalment ? t('Isi jangka waktu atau cicilan per bulan.', 'Enter a term or monthly instalment.') : '',
     start: submitted && !start ? t('Tanggal mulai wajib diisi.', 'Start date is required.') : ''
   });
 
@@ -175,7 +175,7 @@
   async function del() {
     if (!loan) return;
     const ok = await deleteLoan(loan);
-    if (!ok) toast(t('Pinjaman yang sudah punya catatan tidak bisa dihapus. Tandai lunas saja.', 'Loans with existing records cannot be deleted. Mark them paid off instead.'), { tone: 'warning' });
+    if (!ok) toast(t('Pinjaman yang sudah punya catatan tidak bisa dihapus. Tandai pinjaman sebagai lunas.', 'Loans with existing records cannot be deleted. Mark them paid off instead.'), { tone: 'warning' });
     else {
       toast(t('Pinjaman dihapus', 'Loan deleted'));
       open = false;
@@ -188,25 +188,25 @@
   <div class="lf">
     {#if restored}<DraftBanner onrestart={startNew} />{/if}
     {#if !loan}
-      <div class="lf__chips" role="group" aria-label={t('Arah', 'Direction')}>
-        <button type="button" class="bd-chip" aria-pressed={direction === 'payable'} onclick={() => (direction = 'payable')}>{t('Hutang (kita berutang)', 'Payable (we owe)')}</button>
+      <div class="lf__chips" role="group" aria-label={t('Jenis pinjaman', 'Direction')}>
+        <button type="button" class="bd-chip" aria-pressed={direction === 'payable'} onclick={() => (direction = 'payable')}>{t('Utang (kita berutang)', 'Payable (we owe)')}</button>
         <button type="button" class="bd-chip" aria-pressed={direction === 'receivable'} onclick={() => (direction = 'receivable')}>{t('Piutang', 'Receivable')}</button>
       </div>
     {/if}
     <Input bind:value={party} label={t('Pihak', 'Counterparty')} placeholder={direction === 'payable' ? 'Bank BRI' : t('Mas Andi', 'John Doe')} maxlength={80} error={errors.party} />
     {#if !loan}
       <AmountField bind:value={principal} label={t('Pokok awal', 'Opening principal')} error={errors.principal} />
-      <AmountField bind:value={remaining} label={t('Sisa sekarang', 'Current remaining')} error={errors.remaining} help={direction === 'payable' ? t('Berapa yang masih harus dibayar hari ini.', 'How much is still owed today.') : t('Berapa yang masih belum dikembalikan hari ini.', 'How much is still outstanding today.')} />
+      <AmountField bind:value={remaining} label={t('Sisa pokok saat ini', 'Current remaining')} error={errors.remaining} help={direction === 'payable' ? t('Jumlah yang masih harus dibayar per hari ini.', 'How much is still owed today.') : t('Jumlah yang belum dikembalikan per hari ini.', 'How much is still outstanding today.')} />
     {/if}
     <Select bind:value={method} label={t('Metode', 'Method')} options={(Object.keys(LOAN_METHOD_LABEL) as LoanMethod[]).map((m) => ({ value: m, label: methodLabel(m) }))} />
     {#if method !== 'none'}
       <Input type="number" inputmode="decimal" step="0.01" min={0} max={100} bind:value={rate} label={t('Bunga per tahun (%)', 'Annual interest (%)')} error={errors.rate} />
     {/if}
-    <Input type="number" inputmode="numeric" min={1} max={600} bind:value={term} label={t('Tenor (bulan)', 'Term (months)')} error={errors.term} help={t('Atau isi cicilan per bulan di bawah.', 'Or enter a monthly instalment below.')} />
+    <Input type="number" inputmode="numeric" min={1} max={600} bind:value={term} label={t('Jangka waktu (bulan)', 'Term (months)')} error={errors.term} help={t('Atau isi kolom Cicilan per bulan.', 'Or enter a monthly instalment below.')} />
     <AmountField bind:value={instalment} label={t('Cicilan per bulan (opsional)', 'Monthly instalment (optional)')} />
     <Select bind:value={dueDay} label={t('Jatuh tempo tiap tanggal', 'Due day each month')} options={Array.from({ length: 31 }, (_, i) => ({ value: i + 1, label: i === 30 ? t('31 (akhir bulan)', '31 (end of month)') : String(i + 1) }))} />
     {#if !loan}<Input type="date" bind:value={start} label={t('Tanggal mulai', 'Start date')} max={session.today} error={errors.start} />{/if}
-    <Select bind:value={payAcc} label={direction === 'payable' ? t('Bayar dari akun', 'Pay from account') : t('Terima ke akun', 'Receive into account')} options={[{ value: '', label: t('Pilih saat membayar', 'Choose when paying') }, ...accounts.map((a) => ({ value: a.id, label: a.name }))]} />
+    <Select bind:value={payAcc} label={direction === 'payable' ? t('Bayar dari dompet', 'Pay from account') : t('Dompet penerima cicilan', 'Receive into account')} options={[{ value: '', label: t('Pilih saat membayar', 'Choose when paying') }, ...accounts.map((a) => ({ value: a.id, label: a.name }))]} />
     <Input bind:value={note} label={t('Catatan', 'Note')} maxlength={200} />
     {#if preview}<p class="bd-caption bd-num" style="margin:0">{t('Perkiraan cicilan pertama', 'Estimated first instalment')} {formatMoney(preview, 'IDR')}</p>{/if}
   </div>
@@ -216,7 +216,7 @@
     <Button variant="primary" loading={busy} onclick={save}>{t('Simpan', 'Save')}</Button>
   {/snippet}
 </Sheet>
-<ConfirmDialog bind:open={confirmDel} title={t('Hapus pinjaman?', 'Delete loan?')} message={t('Pinjaman dan akunnya dihapus. Ini hanya mungkin bila belum ada catatan.', 'The loan and its account will be deleted. This is only possible when no records exist.')} confirmLabel={t('Hapus', 'Delete')} danger onconfirm={del} />
+<ConfirmDialog bind:open={confirmDel} title={t('Hapus pinjaman?', 'Delete loan?')} message={t('Pinjaman dan dompetnya akan dihapus. Penghapusan hanya bisa dilakukan jika belum ada catatan.', 'The loan and its account will be deleted. This is only possible when no records exist.')} confirmLabel={t('Hapus pinjaman', 'Delete')} danger onconfirm={del} />
 
 <style>
   .lf {

@@ -117,7 +117,7 @@ async function requeueInflight(): Promise<void> {
         await db.put('conflicts', {
           op_id: o.op_id, kind: 'failed', entity: o.entity, id: o.id, op: o.op,
           mine: o.op === 'delete' ? null : (o.data ?? null), server: null,
-          error: 'Gagal dikirim berulang kali. Coba lagi dari halaman Konflik.', at: new Date().toISOString()
+          error: 'Perubahan gagal dikirim beberapa kali. Buka halaman Konflik untuk mengirim ulang.', at: new Date().toISOString()
         });
         await db.delete('outbox', o.seq!);
         continue;

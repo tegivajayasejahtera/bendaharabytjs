@@ -44,7 +44,7 @@
         {txSubtitle(tx)}{#if hasReceipt}&nbsp;<Icon name="paperclip" size="sm" />{/if}
       </span>
     </span>
-    {#if dup}<Badge tone="warning">{t('Ganda?', 'Duplicate?')}</Badge>{/if}
+    {#if dup}<Badge tone="warning">{t('Kemungkinan ganda', 'Duplicate?')}</Badge>{/if}
     <span class="bd-item__value bd-amount bd-amount--{tone}" data-testid="tx-amount">{amountText}</span>
   </a>
 {/snippet}

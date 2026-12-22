@@ -64,7 +64,7 @@
     );
   });
   const tone = (s: string) => (s === 'lunas' ? 'success' : s === 'telat' ? 'error' : 'warning');
-  const label = (s: string) => (s === 'lunas' ? t('Lunas', 'Paid') : s === 'telat' ? t('Telat', 'Overdue') : s === 'belum' ? t('Belum', 'Unpaid') : s === 'belum_lunas' ? t('Belum lunas', 'Outstanding') : t('Belum ada tagihan', 'No bill yet'));
+  const label = (s: string) => (s === 'lunas' ? t('Lunas', 'Paid') : s === 'telat' ? t('Telat', 'Overdue') : s === 'belum' ? t('Belum lunas', 'Unpaid') : s === 'belum_lunas' ? t('Belum lunas', 'Outstanding') : t('Belum ada tagihan', 'No bill yet'));
   const shownStatus = $derived(grouped ? (gbill?.status ?? 'tanpa_tagihan') : (bill?.status ?? 'tanpa_tagihan'));
   const shownAmount = $derived(grouped ? (gbill?.statementAmount ?? 0) : (bill?.statementAmount ?? 0));
   const shownOutstanding = $derived(grouped ? (gbill?.outstanding ?? 0) : (bill?.outstanding ?? 0));
@@ -78,7 +78,7 @@
 </script>
 
 {#if !card || card.kind !== 'credit_card' || !bill}
-  <EmptyState icon="credit-card" title={t('Bukan kartu kredit', 'Not a credit card')} body={t('Tagihan hanya tersedia untuk akun kartu kredit.', 'Bills are only available for credit card accounts.')} actionLabel={t('Ke daftar akun', 'Go to account list')} href="{base}/akun" />
+  <EmptyState icon="credit-card" title={t('Bukan kartu kredit', 'Not a credit card')} body={t('Tagihan hanya tersedia untuk kartu kredit.', 'Bills are only available for credit card accounts.')} actionLabel={t('Ke daftar dompet', 'Go to account list')} href="{base}/akun" />
 {:else}
   <div class="bd-page">
     {#if grouped && gbill}
@@ -98,7 +98,7 @@
         </div>
         {#if gbill.carried > 0}
           <p class="cb__carried bd-num" data-testid="group-carried">
-            {t('Sisa belum lunas', 'Unpaid remainder')} {formatMoney(gbill.carried, cur)} {t('dibawa ke tagihan berikutnya.', 'carried to the next bill.')}
+            {t('Tagihan berikutnya mencakup sisa tagihan sebesar', 'Unpaid remainder')} {formatMoney(gbill.carried, cur)}{t('.', ' carried to the next bill.')}
           </p>
         {/if}
       </section>
@@ -119,7 +119,7 @@
         <CountUp class="bd-hero-num" value={bill.statementAmount} format={(n) => formatMoney(n, cur)} />
         {#if dueText}<span class="bd-muted" style="font-size:var(--text-sm-size)">{dueText}</span>{/if}
         <div class="cb__grid">
-          <div><span class="bd-caption">{t('Minimum', 'Minimum')}</span><strong class="bd-num">{formatMoney(bill.minPayment, cur)}</strong></div>
+          <div><span class="bd-caption">{t('Pembayaran minimum', 'Minimum')}</span><strong class="bd-num">{formatMoney(bill.minPayment, cur)}</strong></div>
           <div><span class="bd-caption">{t('Sudah dibayar', 'Paid')}</span><strong class="bd-num">{formatMoney(bill.paid, cur)}</strong></div>
           <div><span class="bd-caption">{t('Sisa tagihan', 'Outstanding')}</span><strong class="bd-num">{formatMoney(bill.outstanding, cur)}</strong></div>
         </div>
@@ -152,12 +152,12 @@
                 <span class="bd-item__sub bd-num">{t('Tagihan', 'Bill')} {formatMoney(p.statementAmount, cur)} · {t('dipakai', 'used')} {formatMoney(p.used, cur)}</span>
                 <span class="bd-item__sub bd-num">{t('Dibayar', 'Paid')} {formatMoney(p.paid, cur)}</span>
               </span>
-              <Button size="sm" variant="ghost" onclick={() => openOverride(p.account_id)}>{t('Catat', 'Record')}</Button>
+              <Button size="sm" variant="ghost" onclick={() => openOverride(p.account_id)}>{t('Catat tagihan', 'Record')}</Button>
             </div>
           {/each}
         </div>
         <p class="bd-muted" style="margin:var(--space-2) 0 0;font-size:var(--text-sm-size)">
-          {t('Satu pembayaran gabungan dicatat sebagai satu transfer per kartu yang masih punya sisa tagihan.', 'One combined payment is recorded as one transfer per card that still has an outstanding bill.')}
+          {t('Saat mencatat pembayaran gabungan, Bendahara mencatat 1 transfer untuk tiap kartu yang masih punya sisa tagihan.', 'One combined payment is recorded as one transfer per card that still has an outstanding bill.')}
         </p>
       </section>
     {/if}
@@ -168,7 +168,7 @@
         <div class="bd-card">{#each unbilled as tx (tx.id)}<TxRow tx={tx} swipe={false} />{/each}</div>
         <p class="bd-muted bd-num" style="margin:var(--space-2) 0 0;font-size:var(--text-sm-size)">{t('Total berjalan', 'Running total')} {formatMoney(unbilledTotal, cur)}</p>
       {:else}
-        <p class="bd-muted" style="margin:0">{t('Belum ada pemakaian setelah tanggal cetak terakhir.', 'No spending since the last statement date.')}</p>
+        <p class="bd-muted" style="margin:0">{t('Belum ada pemakaian kartu setelah tanggal cetak tagihan terakhir.', 'No spending since the last statement date.')}</p>
       {/if}
     </section>
 
@@ -179,7 +179,7 @@
           {#each hist as h (h.periodEnd)}
             <div class="cb__hrow">
               <span class="cb__hbody">
-                <span class="bd-item__title">{t('Cetak', 'Statement')} {formatDate(h.periodEnd)}</span>
+                <span class="bd-item__title">{t('Tagihan dicetak', 'Statement')} {formatDate(h.periodEnd)}</span>
                 <span class="bd-item__sub bd-num">{t('Dibayar', 'Paid')} {formatMoney(h.paid, cur)}</span>
               </span>
               <span class="cb__hside">

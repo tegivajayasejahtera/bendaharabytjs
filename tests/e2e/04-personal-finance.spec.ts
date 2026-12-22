@@ -158,13 +158,13 @@ test.describe('Personal finance', () => {
     if (!(await onlyCycle.isChecked())) await onlyCycle.click();
     await sheet.getByRole('button', { name: 'Simpan', exact: true }).click();
     await expect(page.locator('.bd-sheet')).toHaveCount(0, { timeout: 15_000 });
-    await expect(page.getByText(/1 batas manual tidak ditimpa/)).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/tidak mengubah 1 batas yang diatur manual/)).toBeVisible({ timeout: 15_000 });
 
     // The watcher re-runs on reload but preserves the manual month override.
     await page.reload();
     await expect(page.locator('.bl__row').first()).toBeVisible({ timeout: 20_000 });
     await page.waitForTimeout(2200);
-    await expect(page.getByText(/1 batas manual tidak ditimpa/)).toBeVisible();
+    await expect(page.getByText(/tidak mengubah 1 batas yang diatur manual/)).toBeVisible();
     const { categories } = await user.api.refs(user.personalId);
     const savingsCat = categories.find((c) => c.name === 'Tabungan & Investasi');
     expect(savingsCat).toBeTruthy();
@@ -178,7 +178,7 @@ test.describe('Personal finance', () => {
     // Monthly and Statistics reports follow the same 25th–24th payday cycle.
     await open(page, '/riwayat?tab=statistik');
     await expect(page.locator('main')).toContainText(periodLabel, { timeout: 20_000 });
-    await expect(page.locator('main')).toContainText('Butuh minimal 5 transaksi di periode ini.');
+    await expect(page.locator('main')).toContainText('Statistik muncul setelah ada minimal 5 transaksi pada periode ini.');
     await open(page, '/riwayat?tab=bulanan');
     await expect(page.locator('main')).toContainText(periodLabel, { timeout: 20_000 });
     guard.assertClean();
@@ -214,7 +214,7 @@ test.describe('Personal finance', () => {
     // Switch back to Indonesian: everything returns and persists.
     await open(page, '/preferensi');
     await expect(page.getByRole('heading', { name: 'Preferences', exact: true }).first()).toBeVisible();
-    await page.getByRole('button', { name: 'Indonesia', exact: true }).click();
+    await page.getByRole('button', { name: 'Bahasa Indonesia', exact: true }).click();
     await expect(page.locator('aside.bd-sidebar').getByRole('link', { name: 'Beranda', exact: true })).toBeVisible({ timeout: 10_000 });
     await expect.poll(() => user.api.setting(user.personalId, 'language')).toBe('id');
     await open(page, '/');

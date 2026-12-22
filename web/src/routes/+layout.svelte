@@ -112,14 +112,14 @@
   const memberName = $derived(session.me?.member.display_name || session.me?.user.display_name || t('Pengguna', 'User'));
   const memberInitial = $derived(memberName.trim().slice(0, 1).toUpperCase() || 'B');
   const SYNC_LABEL: Record<string, [string, string]> = {
-    idle: ['Tersinkron', 'Synced'],
+    idle: ['Sudah disinkronkan', 'Synced'],
     syncing: ['Menyinkronkan…', 'Syncing…'],
-    offline: ['Offline', 'Offline'],
-    error: ['Sinkron bermasalah', 'Sync problem'],
+    offline: ['Tidak terhubung', 'Offline'],
+    error: ['Sinkronisasi gagal', 'Sync problem'],
     auth: ['Sesi berakhir', 'Session expired']
   };
   const syncLabel = $derived.by(() => {
-    const [id, en] = SYNC_LABEL[syncStatus.state] ?? ['Tersinkron', 'Synced'];
+    const [id, en] = SYNC_LABEL[syncStatus.state] ?? ['Sudah disinkronkan', 'Synced'];
     return t(id, en);
   });
 
@@ -134,7 +134,7 @@
     { href: '/aset', label: t('Aset', 'Assets'), icon: 'landmark' },
     { href: '/tagihan', label: t('Rutin', 'Recurring'), icon: 'repeat' },
     { href: '/tujuan', label: t('Target', 'Goals'), icon: 'target' },
-    { href: '/pinjaman', label: t('Hutang & Piutang', 'Debts & Loans'), icon: 'hand-coins' }
+    { href: '/pinjaman', label: t('Utang dan piutang', 'Debts & Loans'), icon: 'hand-coins' }
   ]);
   const coupleNav = $derived([
     { href: '/jadwal', label: t('Jadwal', 'Schedule'), icon: 'calendar' },
@@ -201,7 +201,7 @@
     '/share': ['Bagikan ke Bendahara', 'Share to Bendahara'],
     '/tagihan': ['Rutin', 'Recurring'],
     '/tujuan': ['Target', 'Goals'],
-    '/pinjaman': ['Hutang & Piutang', 'Debts & Loans'],
+    '/pinjaman': ['Utang dan piutang', 'Debts & Loans'],
     '/ekspor': ['Ekspor', 'Export'],
     '/pengaturan': ['Pengaturan', 'Settings'],
     '/kategori': ['Kategori', 'Categories'],
@@ -431,7 +431,7 @@
 
 <svelte:head><title>{isLogin ? t('Masuk — Bendahara', 'Sign in — Bendahara') : currentTitle + ' — Bendahara'}</title></svelte:head>
 
-<a class="bd-skip-link" href="#main">{t('Lewati ke konten', 'Skip to content')}</a>
+<a class="bd-skip-link" href="#main">{t('Ke konten utama', 'Skip to content')}</a>
 
 {#if isLogin}
   {@render children()}
@@ -583,8 +583,8 @@
           {#if bootStatus === 'need-online'}
             <EmptyState
               icon="cloud-off"
-              title={t('Butuh koneksi untuk pertama kali', 'Connection needed for first use')}
-              body={t('Nyalakan Tailscale dan pastikan internet aktif, lalu coba lagi.', 'Turn on Tailscale and make sure the internet is active, then try again.')}
+              title={t('Koneksi diperlukan saat pertama kali membuka aplikasi', 'Connection needed for first use')}
+              body={t('Periksa koneksi internet. Jika Bendahara memerlukan Tailscale, aktifkan Tailscale. Lalu pilih “Coba lagi”.', 'Check your internet connection. If Bendahara requires Tailscale, turn it on. Then select “Try again”.')}
               actionLabel={t('Coba lagi', 'Try again')}
               onaction={() => retryBoot()}
             />
@@ -604,7 +604,7 @@
           {#snippet failed(_error, _reset)}
             <div class="bd-crash" data-testid="app-error" role="alert">
               <h2 class="bd-crash__title">{t('Terjadi kesalahan tak terduga', 'An unexpected error occurred')}</h2>
-              <p class="bd-crash__body">{t('Isian yang tadi kamu kerjakan tersimpan sebagai draf. Muat ulang untuk melanjutkan.', 'Your recent input was saved as a draft. Reload to continue.')}</p>
+              <p class="bd-crash__body">{t('Isian terakhir tersimpan sebagai draf. Muat ulang halaman untuk melanjutkan.', 'Your recent input was saved as a draft. Reload to continue.')}</p>
               <div class="bd-row" style="gap:var(--space-2);flex-wrap:wrap">
                 <Button variant="primary" onclick={() => location.reload()}>{t('Muat ulang', 'Reload')}</Button>
                 <Button variant="ghost" onclick={() => void goto(base + '/')}>{t('Kembali ke Beranda', 'Back to Home')}</Button>

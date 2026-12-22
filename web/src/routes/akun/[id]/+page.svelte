@@ -7,7 +7,7 @@
   import { t } from '$lib/i18n/lang.svelte';
 </script>
 
-<svelte:head><title>{pageTitle(t('Detail akun', 'Account details'))}</title></svelte:head>
+<svelte:head><title>{pageTitle(t('Detail dompet', 'Account details'))}</title></svelte:head>
 
 <!-- The period control belongs to the page, not the top bar (2026-12-12). -->
 <div class="ak-page">

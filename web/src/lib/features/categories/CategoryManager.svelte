@@ -46,7 +46,7 @@
   <Tabs items={[{ id: 'expense', label: t('Pengeluaran', 'Expenses') }, { id: 'income', label: t('Pemasukan', 'Income') }]} bind:value={kind as string} fill label={t('Jenis kategori', 'Category type')} />
   <div class="bd-row"><Button variant="primary" icon="plus" onclick={() => add(null)} data-testid="add-category">{t('Tambah kategori', 'Add category')}</Button></div>
   {#if !tops.length}
-    <EmptyState icon="tag" title={t('Belum ada kategori', 'No categories yet')} body={t('Tambahkan kategori supaya transaksi bisa dikelompokkan.', 'Add categories so transactions can be grouped.')} actionLabel={t('Tambah kategori', 'Add category')} onaction={() => add(null)} />
+    <EmptyState icon="tag" title={t('Belum ada kategori', 'No categories yet')} body={t('Tambahkan kategori untuk mengelompokkan transaksi.', 'Add categories so transactions can be grouped.')} actionLabel={t('Tambah kategori', 'Add category')} onaction={() => add(null)} />
   {:else}
     <div class="bd-card" data-testid="category-list">
       {#each tops as c, i (c.id)}

@@ -255,11 +255,11 @@ export function getSpace(id: string): Promise<SpaceDetail> {
 }
 
 export function createSpace(mode: 'couple' | 'business', name: string): Promise<{ space: Space }> {
-  return onlineOnly<{ space: Space }>('/spaces', { method: 'POST', body: { mode, name } }, 'Membuat ruang baru membutuhkan koneksi internet.');
+  return onlineOnly<{ space: Space }>('/spaces', { method: 'POST', body: { mode, name } }, 'Sambungkan perangkat ke internet untuk membuat ruang baru.');
 }
 
 export function joinSpace(code: string): Promise<{ space: Space; already_member?: boolean }> {
-  return onlineOnly<{ space: Space; already_member?: boolean }>('/spaces/join', { method: 'POST', body: { code } }, 'Bergabung ke ruang membutuhkan koneksi internet.');
+  return onlineOnly<{ space: Space; already_member?: boolean }>('/spaces/join', { method: 'POST', body: { code } }, 'Sambungkan perangkat ke internet untuk bergabung ke ruang.');
 }
 
 export async function updateSpace(id: string, patch: Record<string, unknown>): Promise<{ space: Space }> {
@@ -283,7 +283,7 @@ export async function updateSpace(id: string, patch: Record<string, unknown>): P
 }
 
 export function createInvite(spaceId: string, role?: string): Promise<InviteCreated> {
-  return onlineOnly<InviteCreated>('/spaces/' + enc(spaceId) + '/invites', { method: 'POST', body: role ? { role } : {} }, 'Membuat kode undangan membutuhkan koneksi internet.');
+  return onlineOnly<InviteCreated>('/spaces/' + enc(spaceId) + '/invites', { method: 'POST', body: role ? { role } : {} }, 'Sambungkan perangkat ke internet untuk membuat kode undangan.');
 }
 
 export async function revokeInvite(spaceId: string, inviteId: string): Promise<{ ok: boolean }> {
@@ -330,15 +330,15 @@ export async function removeMember(spaceId: string, memberId: string): Promise<{
 }
 
 export function setOrgPin(spaceId: string, pin: string): Promise<{ ok: boolean; enabled: boolean }> {
-  return onlineOnly<{ ok: boolean; enabled: boolean }>('/spaces/' + enc(spaceId) + '/pin', { method: 'PUT', body: { pin } }, 'Mengatur PIN organisasi membutuhkan koneksi internet.');
+  return onlineOnly<{ ok: boolean; enabled: boolean }>('/spaces/' + enc(spaceId) + '/pin', { method: 'PUT', body: { pin } }, 'Sambungkan perangkat ke internet untuk mengatur PIN organisasi.');
 }
 
 export function removeOrgPin(spaceId: string): Promise<{ ok: boolean; enabled: boolean }> {
-  return onlineOnly<{ ok: boolean; enabled: boolean }>('/spaces/' + enc(spaceId) + '/pin', { method: 'DELETE' }, 'Menghapus PIN organisasi membutuhkan koneksi internet.');
+  return onlineOnly<{ ok: boolean; enabled: boolean }>('/spaces/' + enc(spaceId) + '/pin', { method: 'DELETE' }, 'Sambungkan perangkat ke internet untuk menghapus PIN organisasi.');
 }
 
 export function unlockOrg(spaceId: string, pin: string): Promise<{ unlocked: boolean }> {
-  return onlineOnly<{ unlocked: boolean }>('/spaces/' + enc(spaceId) + '/unlock', { method: 'POST', body: { pin } }, 'Membuka kunci ruang membutuhkan koneksi internet.');
+  return onlineOnly<{ unlocked: boolean }>('/spaces/' + enc(spaceId) + '/unlock', { method: 'POST', body: { pin } }, 'Sambungkan perangkat ke internet untuk membuka kunci ruang.');
 }
 
 // ---------------------------------------------------------------- couple

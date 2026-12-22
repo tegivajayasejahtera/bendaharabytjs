@@ -87,7 +87,7 @@
 {/snippet}
 
 {#if wealthEmpty}
-  <EmptyState icon="landmark" title={t('Belum ada akun', 'No accounts yet')} body={t('Tambahkan akun atau aset agar kekayaan bersih bisa dihitung.', 'Add an account or asset so net worth can be calculated.')} actionLabel={t('Tambah akun', 'Add account')} href="/akun" />
+  <EmptyState icon="landmark" title={t('Belum ada dompet', 'No accounts yet')} body={t('Tambahkan dompet atau aset agar Bendahara bisa menghitung kekayaan bersih.', 'Add an account or asset so net worth can be calculated.')} actionLabel={t('Tambah dompet', 'Add account')} href="/akun" />
 {:else}
   <div class="bd-page">
     <section class="nw__hero">
@@ -107,11 +107,11 @@
         <div><span class="bd-caption">{t('Utang', 'Debts')}</span><strong class="bd-num">{formatMoney(now.liabilities, 'IDR')}</strong></div>
       </div>
       {#if wealthPending}
-        <span class="nw__note" role="status">{t('Memuat aset tetap & investasi…', 'Loading fixed assets & investments…')}</span>
+        <span class="nw__note" role="status">{t('Memuat aset tetap dan investasi…', 'Loading fixed assets & investments…')}</span>
       {:else if partial}
-        <Alert tone="warning">{t('Sebagian aset tetap atau investasi belum termuat, jadi total kekayaan bisa belum lengkap.', 'Some fixed assets or investments could not load, so the net worth total may be incomplete.')}</Alert>
+        <Alert tone="warning">{t('Sebagian aset tetap atau investasi belum dimuat. Total kekayaan bersih mungkin belum lengkap.', 'Some fixed assets or investments could not load, so the net worth total may be incomplete.')}</Alert>
       {:else if estimated}
-        <span class="nw__note">{t('Bulan sebelumnya memakai perkiraan: aset tetap disusutkan per akhir bulan dan investasi memakai nilai pasar saat ini.', 'Earlier months are estimates: fixed assets use month-end depreciation and investments use current market value.')}</span>
+        <span class="nw__note">{t('Angka untuk bulan sebelumnya adalah perkiraan. Aset tetap memakai nilai setelah penyusutan pada akhir bulan. Investasi memakai nilai pasar saat ini.', 'Earlier months are estimates: fixed assets use month-end depreciation and investments use current market value.')}</span>
       {/if}
     </section>
 
@@ -122,7 +122,7 @@
         series={[{ id: 'nw', name: t('Kekayaan bersih', 'Net worth'), values: series.map((p) => p.net), colour: 'var(--color-accent)', area: true }]}
       />
       {#if estimated}
-        <p class="nw__footnote">{t('Grafik memakai perkiraan untuk bulan sebelumnya: aset tetap disusutkan per akhir bulan, investasi memakai nilai pasar saat ini.', 'The chart estimates earlier months: fixed assets are depreciated at each month-end and investments use current market value.')}</p>
+        <p class="nw__footnote">{t('Grafik memakai perkiraan untuk bulan sebelumnya. Aset tetap memakai nilai setelah penyusutan pada akhir bulan. Investasi memakai nilai pasar saat ini.', 'The chart estimates earlier months: fixed assets are depreciated at each month-end and investments use current market value.')}</p>
       {/if}
     </section>
 
@@ -153,13 +153,13 @@
         </div>
       </section>
     {/snippet}
-    {#if assets.groups.length}{@render block(t('Akun & dompet', 'Accounts & wallets'), assets.total, assets.groups)}{/if}
+    {#if assets.groups.length}{@render block(t('Rincian dompet', 'Accounts & wallets'), assets.total, assets.groups)}{/if}
     {#if debts.groups.length}{@render block(t('Rincian utang', 'Debt details'), debts.total, debts.groups)}{/if}
 
     {#if noRate > 0}
-      <Alert tone="warning">{t(noRate + ' akun belum punya kurs sehingga tidak dihitung. Perbarui kurs di Pengaturan.', noRate + (noRate === 1 ? ' account has' : ' accounts have') + ' no exchange rate and ' + (noRate === 1 ? 'is' : 'are') + ' not counted. Update rates in Settings.')}</Alert>
+      <Alert tone="warning">{t('Bendahara tidak menghitung ' + noRate + ' dompet karena kursnya belum tersedia. Perbarui kurs di Pengaturan.', noRate + (noRate === 1 ? ' account has' : ' accounts have') + ' no exchange rate and ' + (noRate === 1 ? 'is' : 'are') + ' not counted. Update rates in Settings.')}</Alert>
     {/if}
-    <p class="bd-caption" style="margin:0">{t('Kekayaan bersih = kas, dompet, piutang, aset tetap, dan investasi dikurangi utang, termasuk akun yang diarsipkan. Mata uang asing memakai kurs terakhir.', 'Net worth = cash, wallets, receivables, fixed assets, and investments minus debts, including archived accounts. Foreign currencies use the latest rate.')}</p>
+    <p class="bd-caption" style="margin:0">{t('Kekayaan bersih adalah kas, dompet, piutang, aset tetap, dan investasi dikurangi utang. Perhitungan mencakup dompet yang diarsipkan. Untuk mata uang asing, Bendahara memakai kurs terakhir.', 'Net worth = cash, wallets, receivables, fixed assets, and investments minus debts, including archived accounts. Foreign currencies use the latest rate.')}</p>
   </div>
 {/if}
 

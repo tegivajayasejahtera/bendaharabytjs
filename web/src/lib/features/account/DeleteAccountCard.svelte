@@ -36,11 +36,11 @@
       if (e instanceof ApiError && e.code === 'invalid_credentials') {
         fieldErrors = { password: t('Kata sandi salah.', 'Incorrect password.') };
       } else if (e instanceof ApiError && e.code === 'bad_request' && (e.details as { field?: string } | undefined)?.field === 'confirm') {
-        fieldErrors = { confirm: t('Ketik DELETE (huruf besar) untuk konfirmasi.', 'Type DELETE (uppercase) to confirm.') };
+        fieldErrors = { confirm: t('Ketik DELETE dengan huruf kapital untuk mengonfirmasi.', 'Type DELETE (uppercase) to confirm.') };
       } else if (e instanceof ApiError && e.code === 'unauthorized') {
-        formError = t('Sesi berakhir. Silakan masuk lagi.', 'Session expired. Please sign in again.');
+        formError = t('Sesi berakhir. Masuk lagi.', 'Session expired. Please sign in again.');
       } else if (e instanceof ApiError && e.status === 429) {
-        formError = t('Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.', 'Too many attempts. Wait a moment and try again.');
+        formError = t('Terlalu banyak percobaan. Tunggu sebentar. Lalu coba lagi.', 'Too many attempts. Wait a moment and try again.');
       } else {
         formError = errorText(e, t('Akun gagal dihapus. Coba lagi.', 'The account could not be deleted. Try again.'));
       }
@@ -80,38 +80,38 @@
     <h2 class="v3-sectitle" id="acc-delete-title">{t('Hapus akun', 'Delete account')}</h2>
     <p class="v3-hint">
       {t(
-        'Penghapusan akun bersifat permanen dan langsung berlaku di server. Baca dulu akibatnya sebelum melanjutkan.',
+        'Server langsung menghapus akun secara permanen. Baca dampaknya sebelum melanjutkan.',
         'Account deletion is permanent and applies on the server immediately. Read the effects carefully before continuing.'
       )}
     </p>
   </div>
 
   <Alert tone="warning" title={t('Tindakan ini tidak bisa dibatalkan.', 'This action cannot be undone.')}>
-    {t('Data yang dihapus tidak dapat dikembalikan. Ekspor data pentingmu dulu bila perlu.', 'Deleted data cannot be restored. Export important data first if needed.')}
+    {t('Data yang dihapus tidak bisa dipulihkan. Jika perlu, ekspor data penting sebelum menghapus akun.', 'Deleted data cannot be restored. Export important data first if needed.')}
   </Alert>
 
   <ul class="acc-danger__list">
-    <li>{t('Data pribadi dan ruang Pribadi milikmu dihapus permanen.', 'Your personal data and Personal space are permanently deleted.')}</li>
+    <li>{t('Bendahara menghapus data pribadi dan ruang Pribadi milikmu secara permanen.', 'Your personal data and Personal space are permanently deleted.')}</li>
     <li>
       {t(
-        'Ruang bersama (Pasangan/Bisnis) milikmu dialihkan ke anggota lain yang paling awal bergabung. Jika tidak ada anggota lain, ruang itu ikut dihapus.',
+        'Bendahara mengalihkan ruang Pasangan atau Bisnis milikmu ke anggota lain yang paling awal bergabung. Jika tidak ada anggota lain, Bendahara menghapus ruang itu.',
         'Shared spaces (Couple/Business) you own are transferred to the earliest other member. If no other member remains, the space is deleted too.'
       )}
     </li>
     <li>
       {t(
-        'Di ruang bersama milik anggota lain, riwayatmu tetap tersimpan dengan nama tampilanmu tanpa akun.',
+        'Di ruang bersama milik anggota lain, Bendahara menyimpan riwayatmu dengan nama tampilanmu. Riwayat itu tidak lagi terhubung ke akunmu.',
         'In shared spaces owned by other members, your history stays under your display name without an account.'
       )}
     </li>
-    <li>{t('Semua sesimu dikeluarkan dan kamu tidak bisa masuk lagi dengan akun ini.', 'All your sessions are revoked and you can no longer sign in with this account.')}</li>
+    <li>{t('Bendahara mengakhiri semua sesi akun ini. Kamu tidak bisa masuk lagi dengan akun ini.', 'All your sessions are revoked and you can no longer sign in with this account.')}</li>
   </ul>
 
   <p class="v3-note">
     <a class="bd-link" href={base + '/ekspor'}>{t('Buka Ekspor untuk menyimpan data', 'Open Export to save your data')}</a>
   </p>
 
-  {#if offline}<Alert tone="info">{t('Perlu koneksi untuk menghapus akun.', 'Connection required to delete your account.')}</Alert>{/if}
+  {#if offline}<Alert tone="info">{t('Sambungkan ke server untuk menghapus akun.', 'Connection required to delete your account.')}</Alert>{/if}
   {#if formError}<Alert tone="error" onclose={() => (formError = '')}>{formError}</Alert>{/if}
 
   <form class="v3-fields" onsubmit={(e) => { e.preventDefault(); void submit(); }}>
@@ -131,13 +131,13 @@
       maxlength={20}
       bind:value={confirm}
       error={fieldErrors.confirm}
-      help={t('Huruf besar semua. Tombol hapus aktif setelah kata sandi diisi dan DELETE diketik.', 'All uppercase. The delete button enables once the password is filled in and DELETE is typed.')}
+      help={t('Gunakan huruf kapital. Tombol hapus aktif setelah kamu memasukkan kata sandi dan mengetik DELETE.', 'All uppercase. The delete button enables once the password is filled in and DELETE is typed.')}
       placeholder={ACCOUNT_DELETE_CONFIRM}
       oninput={() => clearField('confirm')}
     />
     <div class="v3-actions">
       <Button type="submit" variant="danger" icon="trash" loading={busy} disabled={!valid || busy || offline}>
-        {deleting ? t('Menghapus akun…', 'Deleting account…') : t('Hapus akun permanen', 'Permanently delete account')}
+        {deleting ? t('Menghapus akun…', 'Deleting account…') : t('Hapus akun secara permanen', 'Permanently delete account')}
       </Button>
     </div>
   </form>

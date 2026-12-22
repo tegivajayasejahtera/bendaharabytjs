@@ -56,22 +56,22 @@
   const sourceLine = $derived.by(() => {
     const a = active;
     if (!a) return t('Sumber kurs belum diketahui.', 'Exchange rate source is not known yet.');
-    if (!a.auto) return t('Sumber kurs: manual — tidak ada pengambilan otomatis, kurs diisi sendiri.', 'Exchange rate source: manual — no automatic fetch, rates are entered by hand.');
+    if (!a.auto) return t('Sumber kurs: manual. Isi sendiri kurs yang ingin digunakan. Bendahara tidak mengambil kurs secara otomatis.', 'Exchange rate source: manual — no automatic fetch, rates are entered by hand.');
     const where = a.host ?? a.name;
     const when = a.last_fetch?.at ? relativeTime(a.last_fetch.at) : t('belum pernah', 'never');
     if (a.provider === 'bi') {
       const jisdor = a.last_fetch?.bi_date ? 'JISDOR ' + formatDate(a.last_fetch.bi_date) : 'JISDOR';
       if (a.last_fetch?.fallback) {
         const fallbackHost = a.last_fetch?.supplement_host ?? where;
-        return t('Bank Indonesia tidak bisa dihubungi · kurs dari ', 'Bank Indonesia is unreachable · rates from ') + fallbackHost + t(' (cadangan) · diambil ', ' (fallback) · fetched ') + when;
+        return t('Bank Indonesia tidak bisa dihubungi. Sumber kurs cadangan: ', 'Bank Indonesia is unreachable · rates from ') + fallbackHost + t('. Pengambilan terakhir: ', ' (fallback) · fetched ') + when + t('.', '');
       }
       return t('Kurs USD/IDR: Bank Indonesia (', 'USD/IDR rate: Bank Indonesia (') + jisdor + ')' +
         (a.last_fetch?.supplement === false
-          ? t(' · cadangan mata uang lain gagal', ' · other-currency fallback failed')
-          : t(' · mata uang lain: ', ' · other currencies: ') + (a.last_fetch?.supplement_host ?? where)) +
-        t(' · diambil ', ' · fetched ') + when;
+          ? t('. Gagal mengambil kurs cadangan untuk mata uang lain', ' · other-currency fallback failed')
+          : t('. Sumber kurs mata uang lain: ', ' · other currencies: ') + (a.last_fetch?.supplement_host ?? where)) +
+        t('. Pengambilan terakhir: ', ' · fetched ') + when + t('.', '');
     }
-    return t('Kurs dari ', 'Rates from ') + where + t(' · diambil ', ' · fetched ') + when;
+    return t('Sumber kurs: ', 'Rates from ') + where + t('. Pengambilan terakhir: ', ' · fetched ') + when + t('.', '');
   });
 
   onMount(() => {
@@ -98,7 +98,7 @@
     try {
       provider = await setRatesProvider(next);
       providerId = provider.provider;
-      toast(provider.auto ? t('Sumber kurs: ', 'Rate source: ') + provider.name : t('Sumber kurs disetel manual', 'Rate source set to manual'), { tone: 'success' });
+      toast(provider.auto ? t('Sumber kurs: ', 'Rate source: ') + provider.name : t('Sumber kurs diatur ke Manual', 'Rate source set to manual'), { tone: 'success' });
     } catch (e2) {
       providerId = prev; // put the select back where it was
       toast(e2 instanceof ApiError ? e2.message : t('Gagal mengubah sumber kurs.', 'Could not change the rate source.'), { tone: 'error' });
@@ -152,7 +152,7 @@
       {/if}
     </div>
   {/each}
-  {#if !latest.length}<p class="bd-muted" style="padding:var(--space-4)">{t('Belum ada akun atau transaksi bermata uang asing.', 'No accounts or transactions in foreign currency yet.')}</p>{/if}
+  {#if !latest.length}<p class="bd-muted" style="padding:var(--space-4)">{t('Belum ada dompet atau transaksi dalam mata uang asing.', 'No accounts or transactions in foreign currency yet.')}</p>{/if}
   <div class="bd-item" style="cursor:default;gap:var(--space-2);flex-wrap:wrap">
     <Button variant="secondary" size="sm" disabled={!ui.online} onclick={() => { rateText = ''; open = true; }}>{t('Ubah kurs hari ini', "Change today's rate")}</Button>
     <Button variant="ghost" size="sm" disabled={!ui.online || !isAuto} loading={refreshing} onclick={refresh}>{t('Perbarui kurs', 'Refresh rates')}</Button>
@@ -161,20 +161,20 @@
 
 <p class="bd-caption" data-testid="rate-source" style="margin-top:var(--space-2)">
   {sourceLine}
-  {#if active?.last_fetch && active.last_fetch.ok === false}<Badge tone="warning">{t('ambil terakhir gagal', 'last fetch failed')}</Badge>{/if}
-  {#if active?.provider === 'bi' && active.last_fetch?.fallback}<Badge tone="warning">{t('memakai cadangan', 'using fallback')}</Badge>{/if}
-  {#if active?.provider === 'bi' && active.last_fetch?.supplement === false}<Badge tone="warning">{t('mata uang lain tidak diperbarui', 'other currencies not updated')}</Badge>{/if}
-  {#if !ui.online} {t('Perlu koneksi untuk mengubah sumber kurs.', 'A connection is needed to change the rate source.')}{/if}
+  {#if active?.last_fetch && active.last_fetch.ok === false}<Badge tone="warning">{t('Pengambilan kurs terakhir gagal', 'last fetch failed')}</Badge>{/if}
+  {#if active?.provider === 'bi' && active.last_fetch?.fallback}<Badge tone="warning">{t('Menggunakan sumber kurs cadangan', 'using fallback')}</Badge>{/if}
+  {#if active?.provider === 'bi' && active.last_fetch?.supplement === false}<Badge tone="warning">{t('Kurs mata uang lain tidak diperbarui', 'other currencies not updated')}</Badge>{/if}
+  {#if !ui.online} {t('Sambungkan ke server untuk mengubah sumber kurs.', 'A connection is needed to change the rate source.')}{/if}
 </p>
 
 <div class="bd-card bd-card--pad bd-page" style="gap:var(--space-2);margin-top:var(--space-3)">
   <Select
-    label={t('Sumber kurs otomatis', 'Automatic rate source')}
+    label={t('Sumber kurs', 'Automatic rate source')}
     bind:value={providerId}
     options={providerOptions}
     disabled={!ui.online || savingProvider}
     onchange={onProviderChange}
-    help={t('Kurs otomatis diambil sekali sehari dari sumber terpilih. Pilih Manual untuk mengisi kurs sendiri tanpa pengambilan otomatis.', 'Automatic rates are fetched once a day from the selected source. Choose Manual to enter rates yourself without automatic fetching.')}
+    help={t('Bendahara mengambil kurs otomatis dari sumber yang dipilih 1 kali sehari. Pilih Manual untuk mengisi kurs sendiri tanpa pengambilan otomatis.', 'Automatic rates are fetched once a day from the selected source. Choose Manual to enter rates yourself without automatic fetching.')}
   />
 </div>
 

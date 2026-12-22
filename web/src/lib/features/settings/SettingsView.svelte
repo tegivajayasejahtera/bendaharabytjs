@@ -77,7 +77,7 @@
   }
   async function saveMember() {
     const n = mName.trim();
-    if (!n || n.length > 30) return void (mError = t('Nama 1–30 karakter.', 'Name must be 1–30 characters.'));
+    if (!n || n.length > 30) return void (mError = t('Masukkan nama dengan 1–30 karakter.', 'Name must be 1–30 characters.'));
     if (ledger.members.some((m) => m.id !== memberId && m.colour === mColour)) return void (mError = t('Warna sudah dipakai anggota lain.', 'That colour is already used by another member.'));
     const ops: RepoOp[] = [{ entity: 'members', id: memberId, data: { display_name: n, colour: mColour } }];
     if (isSelf && mPhoto !== mPhotoSaved) ops.push(avatarOp(memberId, mPhoto));
@@ -104,7 +104,7 @@
     syncing = true;
     await sync.runNow();
     syncing = false;
-    toast(syncStatus.state === 'idle' ? t('Tersinkron', 'Synced') : t('Sinkron belum berhasil', 'Sync failed'), { tone: syncStatus.state === 'idle' ? 'success' : 'warning' });
+    toast(syncStatus.state === 'idle' ? t('Sudah disinkronkan', 'Synced') : t('Sinkronisasi belum berhasil', 'Sync failed'), { tone: syncStatus.state === 'idle' ? 'success' : 'warning' });
   }
 </script>
 
@@ -115,7 +115,7 @@
       <Choice type="radio" name="theme" value="system" bind:group={theme} label={t('Ikuti sistem', 'System')} />
       <Choice type="radio" name="theme" value="light" bind:group={theme} label={t('Terang', 'Light')} />
       <Choice type="radio" name="theme" value="dark" bind:group={theme} label={t('Gelap', 'Dark')} />
-      {#if hapticsSupported()}<Switch bind:checked={haptics} label={t('Getaran', 'Haptics')} help={t('Getaran halus saat mengetik dan menyimpan.', 'Subtle vibration on tap and save.')} />{/if}
+      {#if hapticsSupported()}<Switch bind:checked={haptics} label={t('Getaran', 'Haptics')} help={t('Rasakan getaran ringan saat mengetuk dan saat menyimpan.', 'Subtle vibration on tap and save.')} />{/if}
     </div>
   </section>
 
@@ -144,11 +144,11 @@
       <div class="bd-item" style="cursor:default"><span class="bd-item__body"><span class="bd-item__title">{t('Transaksi', 'Transactions')}</span></span><span class="bd-item__value">{ledger.transactions.length.toLocaleString('id-ID')}</span></div>
       {#if storage}<div class="bd-item" style="cursor:default"><span class="bd-item__body"><span class="bd-item__title">{t('Data di perangkat ini', 'Data on this device')}</span></span><span class="bd-item__value">{storage}</span></div>{/if}
       <div class="bd-item" style="cursor:default">
-        <span class="bd-item__body"><span class="bd-item__title">{t('Status sinkron', 'Sync status')}</span><span class="bd-item__sub" data-testid="sync-line">{t('Terakhir sinkron ', 'Last synced ')}{relativeTime(syncStatus.lastOkAt)} · {syncStatus.queued} {t('antre', 'queued')}</span></span>
+        <span class="bd-item__body"><span class="bd-item__title">{t('Status sinkronisasi', 'Sync status')}</span><span class="bd-item__sub" data-testid="sync-line">{t('Sinkronisasi terakhir: ', 'Last synced ')}{relativeTime(syncStatus.lastOkAt)} · {syncStatus.queued} {t('perubahan tertunda', 'queued')}</span></span>
         <Button size="sm" variant="secondary" loading={syncing} onclick={syncNow} data-testid="sync-now">{t('Sinkronkan sekarang', 'Sync now')}</Button>
       </div>
       <a class="bd-item" href={base + '/ekspor'}><span class="bd-item__body"><span class="bd-item__title">{t('Ekspor & cadangan', 'Export & backup')}</span></span><Icon name="chevron-right" size="sm" class="bd-item__chev" /></a>
-      <a class="bd-item" href={base + '/setup?step=3&ulang=1'}><span class="bd-item__body"><span class="bd-item__title">{t('Ulangi panduan', 'Rerun setup')}</span><span class="bd-item__sub">{t('Ubah akun, kartu, kategori, anggaran, dan tujuan', 'Change accounts, cards, categories, budgets, and goals')}</span></span><Icon name="chevron-right" size="sm" class="bd-item__chev" /></a>
+      <a class="bd-item" href={base + '/setup?step=3&ulang=1'}><span class="bd-item__body"><span class="bd-item__title">{t('Ulangi panduan', 'Rerun setup')}</span><span class="bd-item__sub">{t('Ubah dompet, kartu, kategori, anggaran, dan target', 'Change accounts, cards, categories, budgets, and goals')}</span></span><Icon name="chevron-right" size="sm" class="bd-item__chev" /></a>
       <a class="bd-item" href={base + '/setup?sambutan=1&ulang=1'} data-testid="onboarding-review"><span class="bd-item__body"><span class="bd-item__title">{t('Panduan sambutan', 'Welcome guide')}</span><span class="bd-item__sub">{t('Tinjau data rumah tangga untuk anggota yang baru bergabung', 'Review the household data for a newly joined member')}</span></span><Icon name="chevron-right" size="sm" class="bd-item__chev" /></a>
     </div>
   </section>
@@ -165,7 +165,7 @@
   </section>
 </div>
 
-<Sheet bind:open={memberOpen} title={t('Ubah anggota', 'Edit member')}>
+<Sheet bind:open={memberOpen} title={t('Ubah profil anggota', 'Edit member')}>
   <div class="bd-page" style="gap:var(--space-4)">
     {#if isSelf}
       <div class="bd-row" style="gap:var(--space-3);align-items:center">

@@ -47,7 +47,7 @@
   <div class="pr">
     <p class="bd-muted">{t('Jatuh tempo', 'Due')} {formatDate(date)}</p>
     <AmountField bind:value={amount} label={t('Nominal', 'Amount')} currency={acc?.currency ?? 'IDR'} error={amount <= 0 ? t('Nominal harus lebih dari 0.', 'Amount must be greater than 0.') : ''} />
-    <Select bind:value={account} label={rule?.kind === 'income' ? t('Masuk ke akun', 'Into account') : t('Dari akun', 'From account')} options={accounts.map((a) => ({ value: a.id, label: a.name }))} />
+    <Select bind:value={account} label={rule?.kind === 'income' ? t('Dompet penerima', 'Into account') : t('Dompet sumber', 'From account')} options={accounts.map((a) => ({ value: a.id, label: a.name }))} />
     <Input type="date" bind:value={paidOn} label={t('Tanggal', 'Date')} />
   </div>
   {#snippet footer()}

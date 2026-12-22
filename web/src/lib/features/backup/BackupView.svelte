@@ -22,20 +22,20 @@
 
   function backupErrorText(e: unknown): string {
     if (e instanceof ApiError) {
-      if (e.status === 401) return t('Sesi berakhir. Silakan masuk lagi.', 'Session expired. Please sign in again.');
-      if (e.status === 403) return t('Backup database hanya untuk admin instance.', 'Database backup is limited to the instance admin.');
+      if (e.status === 401) return t('Sesi berakhir. Masuk lagi.', 'Session expired. Please sign in again.');
+      if (e.status === 403) return t('Hanya admin server yang bisa mengunduh cadangan basis data.', 'Database backup is limited to the instance admin.');
       if (e.status === 429) {
         const secs = Number((e.details as { retry_after_s?: unknown } | undefined)?.retry_after_s);
         if (Number.isFinite(secs) && secs > 0) {
           return t('Tunggu ' + Math.ceil(secs) + ' detik sebelum mengunduh lagi.', 'Wait ' + Math.ceil(secs) + ' seconds before downloading again.');
         }
-        return t('Terlalu sering mengunduh. Coba lagi sebentar lagi.', 'Too many downloads. Try again shortly.');
+        return t('Batas unduhan tercapai. Coba lagi sebentar lagi.', 'Too many downloads. Try again shortly.');
       }
-      if (e.code === 'empty_backup') return t('Berkas backup dari server kosong. Coba lagi atau periksa server.', 'The backup file from the server is empty. Try again or check the server.');
-      if (e.status >= 500) return t('Server gagal membuat backup. Coba lagi nanti.', 'The server could not create the backup. Try again later.');
+      if (e.code === 'empty_backup') return t('Berkas cadangan dari server kosong. Coba unduh lagi atau periksa server.', 'The backup file from the server is empty. Try again or check the server.');
+      if (e.status >= 500) return t('Server gagal membuat cadangan. Coba lagi nanti.', 'The server could not create the backup. Try again later.');
       if (e.message) return e.message;
     }
-    return errorText(e, t('Backup gagal diunduh. Coba lagi.', 'Backup could not be downloaded. Try again.'));
+    return errorText(e, t('Gagal mengunduh cadangan. Coba lagi.', 'Backup could not be downloaded. Try again.'));
   }
 
   async function downloadBackup() {
@@ -82,7 +82,7 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      downloadNotice = t('Backup diunduh sebagai ' + filename + '.', 'Backup downloaded as ' + filename + '.');
+      downloadNotice = t('Cadangan diunduh sebagai ' + filename + '.', 'Backup downloaded as ' + filename + '.');
       toast(downloadNotice, { tone: 'success' });
     } catch (e) {
       if (e instanceof ApiError && e.status === 401) {
@@ -106,7 +106,7 @@
         if (copied === which) copied = '';
       }, 2000);
     } catch {
-      toast(t('Gagal menyalin. Pilih teks perintah lalu salin manual.', 'Copy failed. Select the command text and copy manually.'), { tone: 'error' });
+      toast(t('Gagal menyalin perintah. Pilih teks perintah. Lalu salin secara manual.', 'Copy failed. Select the command text and copy manually.'), { tone: 'error' });
     }
   }
 </script>
@@ -115,17 +115,17 @@
   {#if !isAdmin}
     <section class="v3-card v3-card--pad vw-stack" aria-labelledby="bk-admin-title" data-testid="backup-admin-only">
       <div class="v3-sechead">
-        <h2 class="v3-sectitle" id="bk-admin-title">{t('Cadangan database khusus admin instance', 'Database backup is limited to the instance admin')}</h2>
+        <h2 class="v3-sectitle" id="bk-admin-title">{t('Cadangan basis data khusus admin server', 'Database backup is limited to the instance admin')}</h2>
         <Badge tone="neutral">{t('Khusus admin', 'Admin only')}</Badge>
       </div>
       <p class="v3-hint">
         {t(
-          'Hanya pengguna pertama yang mendaftar di instance ini (admin instance) yang dapat mengunduh backup database. Akunmu tetap bisa mengekspor data ruang aktif ke XLSX atau CSV.',
+          'Admin server adalah pengguna pertama yang mendaftar di pemasangan ini. Hanya admin tersebut yang bisa mengunduh cadangan basis data. Kamu tetap bisa mengekspor data ruang aktif ke XLSX atau CSV.',
           'Only the first registered user of this instance (instance admin) can download the database backup. Your account can still export the active space data to XLSX or CSV.'
         )}
       </p>
       <Alert tone="info">
-        {t('Butuh data untuk cadangan atau laporan? Ekspor data ruang aktif dari halaman Ekspor.', 'Need data for backup or reporting? Export the active space data from the Export page.')}
+        {t('Untuk cadangan atau laporan, ekspor data ruang aktif dari halaman Ekspor.', 'Need data for backup or reporting? Export the active space data from the Export page.')}
       </Alert>
       <div class="v3-actions">
         <Button variant="primary" icon="download" href={base + '/ekspor'}>{t('Ekspor data ruang', 'Export space data')}</Button>
@@ -135,60 +135,60 @@
   {:else}
     <section class="v3-card v3-card--pad vw-stack" aria-labelledby="bk-db-title" data-testid="backup-admin">
       <div class="v3-sechead">
-        <h2 class="v3-sectitle" id="bk-db-title">{t('Backup database', 'Database backup')}</h2>
-        <Badge tone="success">{t('Admin instance', 'Instance admin')}</Badge>
+        <h2 class="v3-sectitle" id="bk-db-title">{t('Cadangan basis data', 'Database backup')}</h2>
+        <Badge tone="success">{t('Admin server', 'Instance admin')}</Badge>
       </div>
       <p class="v3-hint">
         {t(
-          'Unduh snapshot SQLite yang konsisten dari seluruh database instance: semua akun dan semua ruang. Simpan berkas ini di tempat yang aman karena isinya tidak terenkripsi.',
+          'Unduh salinan SQLite yang konsisten dari seluruh basis data Bendahara. Salinan ini mencakup semua akun dan ruang. Simpan berkas ini di tempat aman karena isinya tidak terenkripsi.',
           'Download a consistent SQLite snapshot of the entire instance database: all accounts and all spaces. Keep this file somewhere safe because its contents are not encrypted.'
         )}
       </p>
-      {#if offline}<Alert tone="info">{t('Perlu koneksi untuk mengunduh backup.', 'Connection required to download the backup.')}</Alert>{/if}
+      {#if offline}<Alert tone="info">{t('Sambungkan ke server untuk mengunduh cadangan.', 'Connection required to download the backup.')}</Alert>{/if}
       {#if downloadError}
-        <Alert tone="error" title={t('Backup gagal diunduh', 'Backup could not be downloaded')} onclose={() => (downloadError = '')}>{downloadError}</Alert>
+        <Alert tone="error" title={t('Gagal mengunduh cadangan', 'Backup could not be downloaded')} onclose={() => (downloadError = '')}>{downloadError}</Alert>
       {/if}
       {#if downloadNotice}
         <Alert tone="success" onclose={() => (downloadNotice = '')}>{downloadNotice}</Alert>
       {/if}
       <div class="v3-actions">
         <Button variant="primary" icon="download" loading={downloading} disabled={downloading || offline} onclick={() => void downloadBackup()} data-testid="backup-db">
-          {t('Unduh backup database', 'Download database backup')}
+          {t('Unduh cadangan basis data', 'Download database backup')}
         </Button>
         <Button variant="secondary" icon="download" href={base + '/ekspor'}>{t('Ekspor data ruang', 'Export space data')}</Button>
       </div>
       <p class="v3-note">
         {t(
-          'Berkas .db berisi seluruh database instance. Server membatasi satu unduhan per menit. Untuk backup terjadwal, jalankan perintah CLI backup dari cron atau systemd.',
+          'Berkas .db berisi seluruh basis data Bendahara. Server membatasi unduhan hingga 1 kali per menit. Untuk membuat cadangan terjadwal, jalankan perintah CLI backup dari cron atau systemd.',
           'The .db file contains the whole instance database. The server limits downloads to one per minute. For scheduled backups, run the backup CLI command from cron or systemd.'
         )}
       </p>
     </section>
 
     <section class="v3-card v3-card--pad vw-stack" aria-labelledby="bk-restore-title">
-      <h2 class="v3-sectitle" id="bk-restore-title">{t('Pulihkan dari backup (restore)', 'Restore from a backup')}</h2>
+      <h2 class="v3-sectitle" id="bk-restore-title">{t('Pulihkan dari cadangan', 'Restore from a backup')}</h2>
       <p class="v3-hint">
         {t(
-          'Pemulihan dijalankan dari terminal server, bukan dari browser. Hentikan layanan Bendahara dulu agar database tidak dipakai saat ditukar.',
+          'Pulihkan basis data dari terminal server, bukan dari browser. Hentikan layanan Bendahara sebelum mengganti basis data agar tidak sedang digunakan.',
           'Restore runs from the server terminal, not from the browser. Stop the Bendahara service first so the database is not in use while it is swapped.'
         )}
       </p>
       <ol class="bk-steps">
         <li>{t('Hentikan layanan Bendahara (systemd atau proses server).', 'Stop the Bendahara service (systemd or the server process).')}</li>
         <li>
-          {t('Jalankan perintah restore dari root repositori:', 'Run the restore command from the repository root:')}
+          {t('Jalankan perintah pemulihan dari folder utama repositori:', 'Run the restore command from the repository root:')}
           <div class="bk-codewrap">
-            <pre class="bk-code" aria-label={t('Perintah restore database', 'Database restore command')}><code>{RESTORE_COMMAND}</code></pre>
+            <pre class="bk-code" aria-label={t('Perintah pemulihan basis data', 'Database restore command')}><code>{RESTORE_COMMAND}</code></pre>
             <Button variant="secondary" size="sm" icon="copy" onclick={() => void copyCommand(RESTORE_COMMAND, 'restore')}>
               {copied === 'restore' ? t('Disalin', 'Copied') : t('Salin', 'Copy')}
             </Button>
           </div>
         </li>
-        <li>{t('Nyalakan layanan Bendahara kembali.', 'Start the Bendahara service again.')}</li>
+        <li>{t('Jalankan kembali layanan Bendahara.', 'Start the Bendahara service again.')}</li>
       </ol>
       <p class="v3-note">
         {t(
-          'Berkas backup divalidasi sebelum dipakai. Database lama dipindahkan ke berkas .bak bertimestamp di folder backup, jadi kamu masih bisa kembali.',
+          'Bendahara memeriksa berkas cadangan sebelum memakainya. Bendahara memindahkan basis data lama ke berkas .bak bertanda waktu di folder cadangan. Berkas .bak itu bisa dipakai untuk kembali ke basis data lama.',
           'The backup file is validated before use. The old database is moved to a timestamped .bak file in the backup folder, so you can still roll back.'
         )}
       </p>
@@ -198,7 +198,7 @@
       <h2 class="v3-sectitle" id="bk-v2-title">{t('Migrasi dari Bendahara v2', 'Migrate from Bendahara v2')}</h2>
       <p class="v3-hint">
         {t(
-          'Impor seluruh data Bendahara v2 ke ruang BARU di akun yang sudah terdaftar lewat CLI. Foto struk tidak ikut diimpor.',
+          'Gunakan CLI untuk mengimpor seluruh data Bendahara v2 ke ruang baru di akun yang sudah terdaftar. Impor ini tidak menyertakan foto struk.',
           'Import all Bendahara v2 data into a NEW space under an existing account via the CLI. Receipt photos are not imported.'
         )}
       </p>
@@ -210,7 +210,7 @@
       </div>
       <p class="v3-note">
         {t(
-          'Jalankan dari root repositori. Setiap eksekusi membuat ruang baru; menjalankan ulang akan menggandakan data. Opsi: --mode couple|personal|business (default couple), --name "Nama Ruang", --dry-run untuk uji coba tanpa menulis.',
+          'Jalankan perintah dari folder utama repositori. Setiap kali perintah berjalan, Bendahara membuat ruang baru. Menjalankan perintah lagi akan menggandakan data. Opsi: --mode couple|personal|business (bawaan: couple), --name "Nama Ruang", dan --dry-run untuk uji coba tanpa menyimpan data.',
           'Run from the repository root. Every run creates a new space; running it again duplicates data. Options: --mode couple|personal|business (default couple), --name "Space name", --dry-run to test without writing.'
         )}
       </p>

@@ -79,7 +79,7 @@ const rule = (p: Partial<RuleLike>): RuleLike => ({
 
 describe('recurring helpers', () => {
   it('describes rules in Indonesian', () => {
-    expect(describeRule(rule({}))).toBe('Tiap bulan tgl 20');
+    expect(describeRule(rule({}))).toBe('Tiap bulan tanggal 20');
     expect(describeRule(rule({ day_of_month: 31 }))).toBe('Tiap bulan akhir bulan');
     expect(describeRule(rule({ freq: 'weekly', weekday: 1, day_of_month: null }))).toBe('Tiap Senin');
     expect(describeRule(rule({ freq: 'daily', interval: 2 }))).toBe('Tiap 2 hari');

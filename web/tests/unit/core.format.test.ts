@@ -33,6 +33,6 @@ describe('format id-ID', () => {
     expect(formatDateRel('2026-12-09', '2026-12-10')).toBe('Kemarin');
     expect(formatDateRel('2026-12-01', '2026-12-10')).toBe('1 Des');
     expect(dueLabel('2026-12-15', '2026-12-10')).toBe('dalam 5 hari');
-    expect(dueLabel('2026-12-08', '2026-12-10')).toBe('Telat 2 hari');
+    expect(dueLabel('2026-12-08', '2026-12-10')).toBe('Terlambat 2 hari');
   });
 });

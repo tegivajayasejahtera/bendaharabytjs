@@ -12,8 +12,8 @@
 </script>
 
 {#if segs.length}
-  <section class="bd-card bd-card--pad" aria-label={t('Siapa yang mengeluarkan', 'Who spent what')}>
-    <h2 class="bd-section-title" style="margin-bottom:var(--space-3)">{t('Siapa yang mengeluarkan', 'Who spent what')}</h2>
+  <section class="bd-card bd-card--pad" aria-label={t('Pengeluaran per orang', 'Who spent what')}>
+    <h2 class="bd-section-title" style="margin-bottom:var(--space-3)">{t('Pengeluaran per orang', 'Who spent what')}</h2>
     <SplitBar segments={segs} format={formatCompact} ariaLabel={aria} />
   </section>
 {/if}

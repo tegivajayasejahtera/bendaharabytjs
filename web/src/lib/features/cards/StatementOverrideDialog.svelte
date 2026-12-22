@@ -88,7 +88,7 @@
   });
 
   const errAmount = $derived(submitted && amount <= 0 ? t('Nominal harus lebih dari 0.', 'Amount must be greater than 0.') : '');
-  const errDue = $derived(submitted && !due ? t('Jatuh tempo wajib diisi.', 'Due date is required.') : '');
+  const errDue = $derived(submitted && !due ? t('Isi tanggal jatuh tempo.', 'Due date is required.') : '');
 
   async function save() {
     submitted = true;
@@ -105,7 +105,7 @@
   }
   async function reset() {
     if (bill?.lastClose) await removeStatement(accountId, bill.lastClose);
-    toast(t('Kembali memakai hitungan otomatis', 'Back to automatic calculation'));
+    toast(t('Bendahara kembali memakai hasil hitung otomatis', 'Back to automatic calculation'));
     open = false;
   }
 </script>
@@ -114,16 +114,16 @@
   <div class="so">
     {#if restored}<DraftBanner onrestart={startNew} />{/if}
     {#if bill?.lastClose}
-      <p class="bd-muted" style="margin:0">{t('Tagihan', 'Bill for')} {card?.name} {t('dicetak', 'printed')} {formatDate(bill.lastClose)}. {t('Hitungan otomatis:', 'Automatic amount:')} {formatMoney(override ? 0 : bill.statementAmount, card?.currency ?? 'IDR')}.</p>
+      <p class="bd-muted" style="margin:0">{t('Tagihan', 'Bill for')} {card?.name} {t('dicetak pada', 'printed')} {formatDate(bill.lastClose)}. {t('Hasil hitung otomatis:', 'Automatic amount:')} {formatMoney(override ? 0 : bill.statementAmount, card?.currency ?? 'IDR')}.</p>
       <AmountField bind:value={amount} label={t('Total tagihan', 'Total bill')} currency={card?.currency ?? 'IDR'} error={errAmount} autofocus />
-      <AmountField bind:value={min} label={t('Pembayaran minimum', 'Minimum payment')} currency={card?.currency ?? 'IDR'} help={t('Kosongkan untuk memakai hitungan otomatis.', 'Leave empty to use the automatic amount.')} />
+      <AmountField bind:value={min} label={t('Pembayaran minimum', 'Minimum payment')} currency={card?.currency ?? 'IDR'} help={t('Kosongkan kolom ini untuk memakai hasil hitung otomatis.', 'Leave empty to use the automatic amount.')} />
       <Input type="date" bind:value={due} label={t('Jatuh tempo', 'Due date')} error={errDue} />
     {:else}
-      <p class="bd-muted">{t('Belum ada tanggal cetak tagihan yang terlewati.', 'No statement date has passed yet.')}</p>
+      <p class="bd-muted">{t('Belum ada tanggal cetak tagihan yang sudah lewat.', 'No statement date has passed yet.')}</p>
     {/if}
   </div>
   {#snippet footer()}
-    {#if override}<Button variant="ghost" onclick={reset}>{t('Pakai hitungan otomatis', 'Use automatic amount')}</Button>{/if}
+    {#if override}<Button variant="ghost" onclick={reset}>{t('Pakai hasil hitung otomatis', 'Use automatic amount')}</Button>{/if}
     <span class="bd-spacer"></span>
     <Button variant="primary" loading={busy} disabled={!bill?.lastClose} onclick={save}>{t('Simpan', 'Save')}</Button>
   {/snippet}

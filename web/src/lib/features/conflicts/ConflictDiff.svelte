@@ -7,11 +7,11 @@
   let { entry }: { entry: ConflictEntry } = $props();
 
   const LABELS: Record<string, string> = {
-    amount: 'Nominal', date: 'Tanggal', note: 'Catatan', category_id: 'Kategori', account_id: 'Akun', to_account_id: 'Ke akun', member_id: 'Oleh', kind: 'Jenis',
+    amount: 'Nominal', date: 'Tanggal', note: 'Catatan', category_id: 'Kategori', account_id: 'Dompet', to_account_id: 'Dompet tujuan', member_id: 'Oleh', kind: 'Jenis',
     name: 'Nama', tag_ids: 'Tag', rate_to_base: 'Kurs', to_amount: 'Nominal diterima', opening_balance: 'Saldo awal', archived: 'Diarsipkan', icon: 'Ikon', colour: 'Warna',
     target_amount: 'Target', target_date: 'Tanggal target', active: 'Aktif', value: 'Nilai', sort: 'Urutan', display_name: 'Nama tampilan', credit_limit: 'Limit',
-    statement_day: 'Tanggal cetak', due_day: 'Jatuh tempo', freq: 'Frekuensi', interval: 'Setiap', start_date: 'Mulai', end_date: 'Berakhir', counterparty: 'Pihak',
-    principal: 'Pokok', annual_rate: 'Bunga (%/th)', instalment: 'Cicilan', carry_over: 'Bawa sisa', owner_member_id: 'Pemilik', include_in_total: 'Masuk total'
+    statement_day: 'Tanggal cetak tagihan', due_day: 'Jatuh tempo', freq: 'Frekuensi', interval: 'Setiap', start_date: 'Mulai', end_date: 'Berakhir', counterparty: 'Pihak',
+    principal: 'Pokok', annual_rate: 'Bunga (% per tahun)', instalment: 'Cicilan', carry_over: 'Bawa sisa', owner_member_id: 'Pemilik', include_in_total: 'Sertakan dalam total saldo'
   };
   const LABELS_EN: Record<string, string> = {
     amount: 'Amount', date: 'Date', note: 'Note', category_id: 'Category', account_id: 'Account', to_account_id: 'To account', member_id: 'By', kind: 'Type',
@@ -54,11 +54,11 @@
 </script>
 
 {#if entry.op === 'delete'}
-  <p class="bd-muted">{t('Kamu menghapus data ini, tetapi sudah diubah di perangkat lain.', 'You deleted this record, but it was changed on another device.')}</p>
+  <p class="bd-muted">{t('Kamu menghapus data ini. Data yang sama sudah berubah di perangkat lain.', 'You deleted this record, but it was changed on another device.')}</p>
 {:else if diffs.length}
   <div class="bd-table-wrap">
     <table class="bd-table bd-table--compact" data-testid="conflict-diff">
-      <thead><tr><th>{t('Kolom', 'Field')}</th><th>{t('Milik saya', 'Mine')}</th><th>{t('Server', 'Server')}</th></tr></thead>
+      <thead><tr><th>{t('Isian', 'Field')}</th><th>{t('Versi saya', 'Mine')}</th><th>{t('Versi server', 'Server')}</th></tr></thead>
       <tbody>
         {#each diffs as d (d.key)}<tr><td>{d.label}</td><td>{d.mine}</td><td>{d.server}</td></tr>{/each}
       </tbody>

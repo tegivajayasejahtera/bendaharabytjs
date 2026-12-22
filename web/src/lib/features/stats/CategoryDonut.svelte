@@ -20,7 +20,7 @@
   const entries = $derived.by<Entry[]>(() => {
     if (drill) {
       const top = tops.find((x) => x.category_id === drill);
-      return (top?.children ?? []).map((c) => ({ id: c.category_id, label: c.category_id === drill ? t('Langsung di ', 'Directly in ') + name(drill) : name(c.category_id), value: c.amount }));
+      return (top?.children ?? []).map((c) => ({ id: c.category_id, label: c.category_id === drill ? t(name(drill) + ' (tanpa subkategori)', 'Directly in ' + name(drill)) : name(c.category_id), value: c.amount }));
     }
     const base = tops.map((t) => ({ id: t.category_id as string | null, label: name(t.category_id), value: t.amount }));
     return topWithOther(base, 6, (_r, value) => ({ id: null, label: t('Lainnya', 'Other'), value }));
@@ -47,11 +47,11 @@
   const aria = $derived(t('Pengeluaran per kategori: ', 'Spending by category: ') + entries.map((e) => e.label + ' ' + formatMoney(e.value, 'IDR')).join(', ') + '.');
 </script>
 
-<section class="bd-card bd-card--pad" aria-label={t('Kategori', 'Category')}>
+<section class="bd-card bd-card--pad" aria-label={t('Pengeluaran per kategori', 'Category')}>
   <div class="cd__head">
-    <h2 class="bd-section-title">{t('Kategori', 'Category')}</h2>
+    <h2 class="bd-section-title">{t('Pengeluaran per kategori', 'Category')}</h2>
     {#if drill}
-      <button type="button" class="bd-chip" onclick={() => { drill = null; selected = null; }}><Icon name="chevron-left" size="sm" />{t('Semua kategori', 'All categories')}</button>
+      <button type="button" class="bd-chip" onclick={() => { drill = null; selected = null; }}><Icon name="chevron-left" size="sm" />{t('Kembali ke semua kategori', 'All categories')}</button>
     {/if}
   </div>
   {#if drill}<p class="bd-caption" style="margin:0 0 var(--space-2)">{t('Subkategori', 'Subcategories of')} {name(drill)}</p>{/if}

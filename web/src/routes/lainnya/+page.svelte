@@ -13,7 +13,7 @@
     { href: '/anggaran', icon: 'checklist', title: t('Anggaran', 'Budgets'), colour: 'cat-3' },
     { href: '/tagihan', icon: 'calendar', title: t('Tagihan rutin', 'Recurring bills'), colour: 'cat-4' },
     { href: '/pinjaman', icon: 'hand-coins', title: t('Pinjaman', 'Loans'), colour: 'cat-6' },
-    { href: '/tujuan', icon: 'target', title: t('Tujuan tabungan', 'Savings goals'), colour: 'cat-2' },
+    { href: '/tujuan', icon: 'target', title: t('Target tabungan', 'Savings goals'), colour: 'cat-2' },
     { href: '/kekayaan', icon: 'trending-up', title: t('Kekayaan bersih', 'Net worth'), colour: 'cat-7' },
     { href: '/kategori', icon: 'tag', title: t('Kategori', 'Categories'), colour: 'cat-1' },
     { href: '/tag', icon: 'tag', title: t('Tag', 'Tags'), colour: 'cat-5' },
@@ -38,7 +38,7 @@
       <ListItem href={base + '/pengaturan'} icon="settings" colour="cat-0" title={t('Pengaturan', 'Settings')} />
     </div>
     <p class="bd-caption" style="text-align:center" data-testid="sync-footer">
-      {syncStatus.state === 'offline' ? t('Offline', 'Offline') : syncStatus.lastOkAt ? t('Tersinkron ', 'Synced ') + relativeTime(syncStatus.lastOkAt) : t('Belum sinkron', 'Not synced')} · {syncStatus.queued} {t('antre', 'queued')}
+      {syncStatus.state === 'offline' ? t('Tidak terhubung', 'Offline') : syncStatus.lastOkAt ? t('Terakhir disinkronkan ', 'Synced ') + relativeTime(syncStatus.lastOkAt) : t('Belum disinkronkan', 'Not synced')} · {syncStatus.queued} {t('tertunda', 'queued')}
     </p>
   </div>
 </PullToRefresh>

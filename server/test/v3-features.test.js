@@ -1078,11 +1078,11 @@ test("import template + preview and receipt scan gating", async () => {
   assert.equal(rows[0].note, "Makan, siang");
   assert.deepEqual(rows[0].tags, ["a", "b"]);
   assert.equal(rows[1].valid, false);
-  assert.match(rows[1].error, /Tanggal/);
+  assert.match(rows[1].error, /tanggal.*YYYY-MM-DD/i);
   assert.equal(rows[2].valid, false);
-  assert.match(rows[2].error, /Jenis/);
+  assert.match(rows[2].error, /jenis.*expense.*income/i);
   assert.equal(rows[3].valid, false);
-  assert.match(rows[3].error, /Nominal/);
+  assert.match(rows[3].error, /nominal.*bilangan bulat/i);
   assert.equal(rows[4].valid, false);
   assert.match(rows[4].error, /Dompet/);
   assert.equal(rows[5].valid, false);

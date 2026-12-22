@@ -55,7 +55,7 @@
   <div class="bd-page" style="gap:var(--space-4)">
     <button type="button" class="rt-search" onclick={() => (searchOpen = true)} data-testid="riwayat-search">
       <Icon name="search" size="sm" />
-      <span>{t('Cari transaksi, kategori, akun, tag…', 'Search transactions, categories, accounts, tags…')}</span>
+      <span>{t('Cari transaksi, kategori, dompet, atau tag…', 'Search transactions, categories, accounts, tags…')}</span>
     </button>
     {#if tab !== 'statistik'}
       <!-- The period is page content now, not a header control (2026-12-12). Statistik has its own picker. -->

@@ -36,11 +36,11 @@ describe('buildBudgetGroups', () => {
 
 describe('groupSummary', () => {
   it('shows "Belum diisi" for empty or non-positive amounts', () => {
-    expect(groupSummary(null, 2)).toBe('Belum diisi - 2 sub diatur');
+    expect(groupSummary(null, 2)).toBe('Belum diisi - 2 subkategori sudah punya batas');
     expect(groupSummary(0, 0)).toBe('Belum diisi');
   });
   it('shows a compact amount with the configured-subcategory count', () => {
-    expect(groupSummary(2500000, 2)).toBe('Rp 2,5 jt - 2 sub diatur');
+    expect(groupSummary(2500000, 2)).toBe('Rp 2,5 jt - 2 subkategori sudah punya batas');
     expect(groupSummary(2500000, 0)).toBe('Rp 2,5 jt');
   });
 });

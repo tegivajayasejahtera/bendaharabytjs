@@ -130,7 +130,7 @@
 
 <div class="bd-page">
   <div class="bd-row">
-    <Button variant="primary" icon="plus" onclick={openNew} data-testid="add-account">{t('Tambah akun', 'Add account')}</Button>
+    <Button variant="primary" icon="plus" onclick={openNew} data-testid="add-account">{t('Tambah dompet', 'Add account')}</Button>
     <span class="bd-spacer"></span>
     {#if ledger.accounts.length > 1}
       {#if sorting}<Button variant="secondary" onclick={finishSort}>{t('Selesai', 'Done')}</Button>{:else}<Button variant="ghost" onclick={startSort}>{t('Urutkan', 'Reorder')}</Button>{/if}
@@ -138,7 +138,7 @@
   </div>
 
   {#if !ledger.accounts.length}
-    <EmptyState icon="wallet" title={t('Belum ada akun', 'No accounts yet')} body={t('Tambahkan dompet, rekening, atau kartu supaya saldo dan transaksi punya tempat.', 'Add a wallet, bank account, or card so balances and transactions have a home.')} actionLabel={t('Tambah akun', 'Add account')} onaction={openNew} />
+    <EmptyState icon="wallet" title={t('Belum ada dompet', 'No accounts yet')} body={t('Tambahkan dompet tunai, rekening bank, atau kartu untuk mencatat saldo dan transaksi.', 'Add a wallet, bank account, or card so balances and transactions have a home.')} actionLabel={t('Tambah dompet', 'Add account')} onaction={openNew} />
   {/if}
 
   {#each groups as g (g.key)}
@@ -152,7 +152,7 @@
           <div class="acc" animate:flip={{ duration: isReduced() ? 0 : 200 }} data-sort-id={a.id} style={dragging === a.id ? 'box-shadow:var(--shadow-md);position:relative;z-index:2;background:var(--color-surface)' : ''}>
             {#if sorting}
               <button
-                type="button" class="grip" aria-label={t('Geser ' + a.name, 'Move ' + a.name)} onpointerdown={(e) => gripDown(e, g.key, a.id)} onpointermove={(e) => gripMove(e, g.key, a.id)}
+                type="button" class="grip" aria-label={t('Geser ' + a.name + ' untuk mengurutkan', 'Move ' + a.name)} onpointerdown={(e) => gripDown(e, g.key, a.id)} onpointermove={(e) => gripMove(e, g.key, a.id)}
                 onpointerup={gripUp} onpointercancel={gripUp} onkeydown={(e) => gripKey(e, g.key, a.id, i)}
               ><Icon name="grip-vertical" /></button>
             {/if}

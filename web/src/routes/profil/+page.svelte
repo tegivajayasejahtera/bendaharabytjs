@@ -106,7 +106,7 @@
 
   {#if data}
     <div class="vw-profile-grid">
-      <section class="v3-card v3-card--pad vw-level" aria-label={t('Level dan streak', 'Level and streak')}>
+      <section class="v3-card v3-card--pad vw-level" aria-label={t('Level dan hari aktif berturut-turut', 'Level and streak')}>
         <div class="vw-level__top">
           <div>
             <span class="v3-note">{t('Level', 'Level')} {level ? level.index + 1 : 1}</span>
@@ -114,10 +114,10 @@
           </div>
           <Badge tone="accent">{t('Level', 'Level')} {level ? level.index + 1 : 1}</Badge>
         </div>
-        <Meter value={levelProgress} max={100} status={nextLevel ? 'accent' : 'ok'} label={t('Progres level ' + (level?.name ?? '') + ' ' + levelProgress + ' persen', 'Level progress ' + (level?.name ?? '') + ' ' + levelProgress + ' percent')} />
+        <Meter value={levelProgress} max={100} status={nextLevel ? 'accent' : 'ok'} label={t('Kemajuan level ' + (level?.name ?? '') + ': ' + levelProgress + ' persen', 'Level progress ' + (level?.name ?? '') + ' ' + levelProgress + ' percent')} />
         {#if nextLevel && level}
           <p class="v3-hint">
-            {level.next_days > 0 ? t(level.next_days + ' hari aktif lagi untuk naik ke ' + nextLevel + '.', level.next_days + ' more active days to reach ' + nextLevel + '.') : t('Konsisten! Lanjutkan streak untuk naik ke ' + nextLevel + '.', 'Consistent! Keep the streak going to reach ' + nextLevel + '.')}
+            {level.next_days > 0 ? t('Butuh ' + level.next_days + ' hari aktif lagi untuk naik ke ' + nextLevel + '.', level.next_days + ' more active days to reach ' + nextLevel + '.') : t('Terus catat setiap hari untuk naik ke ' + nextLevel + '.', 'Consistent! Keep the streak going to reach ' + nextLevel + '.')}
           </p>
         {:else}
           <p class="v3-hint">{t('Kamu sudah mencapai level tertinggi. Pertahankan kebiasaan mencatat!', 'You have reached the highest level. Keep up the recording habit!')}</p>
@@ -125,11 +125,11 @@
         <div class="vw-stats">
           <div class="vw-stat">
             <span class="vw-stat__icon"><Icon name="zap" size="sm" /></span>
-            <span class="vw-stat__body"><span class="vw-stat__label">{t('Streak saat ini', 'Current streak')}</span><span class="vw-stat__value">{streak} {t('hari', 'days')}</span></span>
+            <span class="vw-stat__body"><span class="vw-stat__label">{t('Hari aktif berturut-turut saat ini', 'Current streak')}</span><span class="vw-stat__value">{streak} {t('hari', 'days')}</span></span>
           </div>
           <div class="vw-stat">
             <span class="vw-stat__icon"><Icon name="calendar" size="sm" /></span>
-            <span class="vw-stat__body"><span class="vw-stat__label">{t('Streak terpanjang', 'Longest streak')}</span><span class="vw-stat__value">{longest} {t('hari', 'days')}</span></span>
+            <span class="vw-stat__body"><span class="vw-stat__label">{t('Hari aktif berturut-turut terpanjang', 'Longest streak')}</span><span class="vw-stat__value">{longest} {t('hari', 'days')}</span></span>
           </div>
           <div class="vw-stat">
             <span class="vw-stat__icon"><Icon name="receipt" size="sm" /></span>
@@ -177,9 +177,9 @@
       <div class="vw-sechead">
         <div>
           <h2 class="bd-section-title">{t('Lencana', 'Badges')}</h2>
-          <p class="v3-hint">{t(earnedBadges.length + ' dari ' + badges.length + ' lencana didapat.', earnedBadges.length + ' of ' + badges.length + ' badges earned.')}</p>
+          <p class="v3-hint">{t(earnedBadges.length + ' dari ' + badges.length + ' lencana diraih.', earnedBadges.length + ' of ' + badges.length + ' badges earned.')}</p>
         </div>
-        <Badge tone={earnedBadges.length > 0 ? 'success' : 'neutral'}>{earnedBadges.length}/{badges.length} {t('didapat', 'earned')}</Badge>
+        <Badge tone={earnedBadges.length > 0 ? 'success' : 'neutral'}>{earnedBadges.length}/{badges.length} {t('lencana diraih', 'earned')}</Badge>
       </div>
       <div class="vw-badges">
         {#each badges as b (b.key)}

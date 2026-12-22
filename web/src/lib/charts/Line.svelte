@@ -221,7 +221,7 @@
         {#if s.values[sel] != null}<span><i style="background:{s.colour}"></i>{s.name} {format(s.values[sel] as number)}</span>{/if}
       {/each}
     {:else}
-      <span class="bd-caption">{t('Ketuk grafik atau geser jari untuk melihat nilai.', 'Tap the chart or slide your finger to see values.')}</span>
+      <span class="bd-caption">{t('Ketuk atau geser pada grafik untuk melihat nilai.', 'Tap the chart or slide your finger to see values.')}</span>
     {/if}
   </div>
 </div>

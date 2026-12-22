@@ -6,6 +6,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 
 ### Diubah
 
+- Bahasa Indonesia pada label, petunjuk, dan pesan UI diperjelas. Pembaruan ini tidak mengubah data pengguna atau alur kerja.
 - **Lisensi**: kode berganti dari MIT ke **MITNC-1.0 (MIT + No Claude)**. Semua pihak tetap mendapat hak MIT-style, kecuali Anthropic, PBC dan afiliasinya. MITNC-1.0 adalah lisensi source-available, bukan open source OSI. Commit dan salinan yang sudah dirilis di bawah MIT tetap tunduk pada MIT; versi setelah perubahan ini memakai MITNC-1.0. Teks lisensi mengikuti [the-shop/mitnc](https://github.com/the-shop/mitnc).
 
 ### Diperbaiki

@@ -141,7 +141,7 @@
     <span class="v3-hero__num">{money(totalNet, cur)}</span>
     <p class="v3-hero__sub">
       {#if nwPrev}
-        {delta > 0 ? t('Naik ' + money(delta, cur), 'Up ' + money(delta, cur)) : delta < 0 ? t('Turun ' + money(-delta, cur), 'Down ' + money(-delta, cur)) : t('Sama dengan', 'Same as')} {t('dibanding bulan lalu', 'compared with last month')}
+        {delta > 0 ? t('Naik ' + money(delta, cur), 'Up ' + money(delta, cur)) : delta < 0 ? t('Turun ' + money(-delta, cur), 'Down ' + money(-delta, cur)) : t('Sama seperti', 'Same as')} {t(delta === 0 ? 'bulan lalu' : 'dibanding bulan lalu', 'compared with last month')}
       {:else}
         {t('Posisi per', 'Position as of')} {formatDate(session.today, { short: true })}
       {/if}
@@ -164,13 +164,13 @@
       <div class="v3-card">
         <span class="v3-kpi__label"><Icon name="wallet" size="sm" /> {t('Kas & dompet', 'Cash & wallets')}</span>
         <span class="v3-kpi__value">{money(balances.liquid, cur)}</span>
-        <span class="v3-note">{t('Tunai, bank, e-wallet', 'Cash, bank, e-wallet')}</span>
+        <span class="v3-note">{t('Tunai, rekening bank, dan dompet digital', 'Cash, bank, e-wallet')}</span>
       </div>
       {#if balances.receivable > 0}
         <div class="v3-card">
           <span class="v3-kpi__label"><Icon name="hand-coins" size="sm" /> {t('Piutang', 'Receivables')}</span>
           <span class="v3-kpi__value">{money(balances.receivable, cur)}</span>
-          <span class="v3-note">{t('Uang yang dipinjam orang lain', 'Money lent to others')}</span>
+          <span class="v3-note">{t('Uang yang dipinjamkan kepada orang lain', 'Money lent to others')}</span>
         </div>
       {/if}
       <div class="v3-card">
@@ -266,7 +266,7 @@
   </section>
 
   <p class="v3-note">
-    {t('Kekayaan bersih = kas & dompet + piutang + aset tetap + investasi − utang. Angka mengikuti catatan yang sudah tersinkron di perangkat ini.', 'Net worth = cash & wallets + receivables + fixed assets + investments − debt. Figures follow the records synced on this device.')}
+    {t('Kekayaan bersih = kas & dompet + piutang + aset tetap + investasi − utang. Angka ini berasal dari catatan yang sudah disinkronkan di perangkat ini.', 'Net worth = cash & wallets + receivables + fixed assets + investments − debt. Figures follow the records synced on this device.')}
   </p>
 </div>
 
@@ -297,6 +297,6 @@
       <div class="v3-present__tile"><span>{t('Investasi', 'Investments')}</span><strong>{investAvailable ? money(investTotal, cur) : '—'}</strong></div>
       <div class="v3-present__tile"><span>{t('Selisih periode', 'Period net')}</span><strong>{money(periodNet, cur)}</strong></div>
     </div>
-    <p class="v3-present__foot">{t('Tekan Esc atau tombol Tutup untuk kembali. Data mengikuti catatan terbaru di perangkat ini.', 'Press Esc or the Close button to go back. Data follows the latest records on this device.')}</p>
+    <p class="v3-present__foot">{t('Untuk kembali, tekan Esc atau pilih Tutup. Data berasal dari catatan terbaru di perangkat ini.', 'Press Esc or the Close button to go back. Data follows the latest records on this device.')}</p>
   </div>
 {/if}

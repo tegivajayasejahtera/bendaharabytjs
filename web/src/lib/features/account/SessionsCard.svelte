@@ -56,7 +56,7 @@
       loaded = true;
     } catch (e) {
       if (seq !== loadSeq) return;
-      error = errorText(e, t('Daftar sesi tidak dapat dimuat.', 'Active sessions could not be loaded.'));
+      error = errorText(e, t('Gagal memuat daftar sesi.', 'Active sessions could not be loaded.'));
     } finally {
       if (seq === loadSeq) loading = false;
     }
@@ -82,14 +82,14 @@
     try {
       await api('/auth/sessions/' + encodeURIComponent(s.id), { method: 'DELETE' });
       items = items.filter((x) => x.id !== s.id);
-      notice = t('Sesi di perangkat itu telah dikeluarkan.', 'That device has been signed out.');
+      notice = t('Sesi di perangkat itu sudah berakhir.', 'That device has been signed out.');
       toast(notice, { tone: 'success' });
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
         actionError = t('Sesi itu sudah tidak aktif.', 'That session is no longer active.');
         await load(true);
       } else {
-        actionError = errorText(e, t('Sesi gagal dikeluarkan.', 'The session could not be revoked.'));
+        actionError = errorText(e, t('Gagal mengakhiri sesi.', 'The session could not be revoked.'));
       }
     } finally {
       revokingId = null;
@@ -107,11 +107,11 @@
       await load(true);
       notice =
         res.revoked > 0
-          ? t(res.revoked + ' sesi perangkat lain dikeluarkan.', res.revoked + ' other device ' + (res.revoked === 1 ? 'session was' : 'sessions were') + ' signed out.')
-          : t('Tidak ada sesi perangkat lain yang aktif.', 'No other active device sessions.');
+          ? t(res.revoked + ' sesi di perangkat lain sudah berakhir.', res.revoked + ' other device ' + (res.revoked === 1 ? 'session was' : 'sessions were') + ' signed out.')
+          : t('Tidak ada sesi aktif di perangkat lain.', 'No other active device sessions.');
       toast(notice, { tone: 'success' });
     } catch (e) {
-      actionError = errorText(e, t('Sesi perangkat lain gagal dikeluarkan.', 'Other device sessions could not be revoked.'));
+      actionError = errorText(e, t('Gagal mengakhiri sesi di perangkat lain.', 'Other device sessions could not be revoked.'));
     } finally {
       revokingAll = false;
     }
@@ -124,7 +124,7 @@
       <h2 class="v3-sectitle" id="acc-sessions-title">{t('Sesi aktif', 'Active sessions')}</h2>
       <p class="v3-hint">
         {t(
-          'Perangkat yang sedang masuk ke akunmu. Mengeluarkan perangkat lain tidak mengakhiri sesi di perangkat ini.',
+          'Daftar perangkat yang sedang masuk ke akunmu. Sesi di perangkat ini tetap aktif saat kamu mengakhiri sesi lain.',
           'Devices currently signed in to your account. Signing out other devices does not end the session on this device.'
         )}
       </p>
@@ -154,7 +154,7 @@
   {:else}
     {#if error}<Alert tone="error" onclose={() => (error = '')}>{error}</Alert>{/if}
     {#if items.length === 0}
-      <p class="v3-quiet">{t('Tidak ada sesi aktif yang tercatat.', 'No active sessions found.')}</p>
+      <p class="v3-quiet">{t('Tidak ada catatan sesi aktif.', 'No active sessions found.')}</p>
     {:else}
       <ul class="acc-sessions">
         {#each items as s (s.id)}
@@ -185,9 +185,9 @@
                   loading={revokingId === s.id}
                   disabled={busy && revokingId !== s.id}
                   onclick={() => void revokeOne(s)}
-                  aria-label={t('Keluarkan sesi ' + sessionDeviceLabel(s.user_agent, t), 'Sign out ' + sessionDeviceLabel(s.user_agent, t))}
+                  aria-label={t('Akhiri sesi di ' + sessionDeviceLabel(s.user_agent, t), 'Sign out ' + sessionDeviceLabel(s.user_agent, t))}
                 >
-                  {t('Keluarkan', 'Sign out')}
+                  {t('Akhiri sesi', 'Sign out')}
                 </Button>
               </div>
             {/if}
@@ -199,12 +199,12 @@
     {#if others.length > 0}
       <div class="v3-actions">
         <Button variant="secondary" icon="close" loading={revokingAll} disabled={busy && !revokingAll} onclick={() => void revokeAll()}>
-          {t('Keluarkan semua perangkat lain (' + others.length + ')', 'Sign out all other devices (' + others.length + ')')}
+          {t('Akhiri semua sesi di perangkat lain (' + others.length + ')', 'Sign out all other devices (' + others.length + ')')}
         </Button>
       </div>
     {/if}
     <p class="v3-note">
-      {t('Perangkat ini tetap masuk setelah perangkat lain dikeluarkan.', 'This device stays signed in after other devices are signed out.')}
+      {t('Sesi di perangkat ini tetap aktif setelah sesi di perangkat lain berakhir.', 'This device stays signed in after other devices are signed out.')}
     </p>
   {/if}
 </section>

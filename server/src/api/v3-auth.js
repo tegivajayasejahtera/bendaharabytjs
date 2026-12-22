@@ -125,7 +125,7 @@ export function registerV3Auth(router, app) {
     if (!user.password_hash || !verifySecret(current, user.password_hash)) throw new ApiError(401, "invalid_credentials", "Kata sandi saat ini salah.");
     app.limiter.clear(pwdKey(user.id));
     if (next.length < MIN_PASSWORD_LENGTH || next.length > MAX_PASSWORD_LENGTH) throw new ApiError(400, "weak_password", "Kata sandi baru minimal 8 karakter.");
-    if (next === current || verifySecret(next, user.password_hash)) throw new ApiError(400, "same_password", "Kata sandi baru tidak boleh sama dengan yang sekarang.");
+    if (next === current || verifySecret(next, user.password_hash)) throw new ApiError(400, "same_password", "Gunakan kata sandi yang berbeda dari kata sandi saat ini.");
     const now = nowIso();
     const revoked = withTx(db, () => {
       db.prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?").run(hashSecret(next), now, user.id);
@@ -188,12 +188,12 @@ export function registerV3Auth(router, app) {
 
   router.add("POST", "/api/auth/pin/verify", async (/** @type {any} */ c) => {
     const user = c.userRow;
-    if (!user) throw new ApiError(401, "unauthorized", "Masuk dulu.");
+    if (!user) throw new ApiError(401, "unauthorized", "Masuk untuk melanjutkan.");
     if (!user.pin_hash) throw badRequest("PIN belum diatur.", "pin");
     const sessionId = c.session.id;
     const nowMs = Date.now();
     const att = pinAttempts.get(sessionId);
-    if (att && att.resetAt > nowMs && att.count >= 5) throw new ApiError(429, "rate_limited", "Terlalu banyak percobaan. Coba lagi sebentar lagi.");
+    if (att && att.resetAt > nowMs && att.count >= 5) throw new ApiError(429, "rate_limited", "Terlalu banyak percobaan PIN. Tunggu sebentar, lalu coba lagi.");
     const body = await c.json();
     const pin = String(body.pin ?? "");
     if (!verifySecret(pin, user.pin_hash)) {
@@ -214,7 +214,7 @@ export function registerV3Auth(router, app) {
     if (!user) throw new ApiError(401, "unauthorized", "Masuk dulu.");
     const body = await c.json();
     const pin = String(body.pin ?? "");
-    if (!/^\d{4,6}$/.test(pin)) throw badRequest("PIN harus 4–6 digit angka.", "pin");
+    if (!/^\d{4,6}$/.test(pin)) throw badRequest("PIN harus berisi 4–6 digit.", "pin");
     const password = String(body.password ?? "");
     app.limiter.consume(pwdKey(user.id), 10, 10 * 60 * 1000);
     if (!user.password_hash || !verifySecret(password, user.password_hash)) throw new ApiError(401, "invalid_credentials", "Kata sandi salah.");

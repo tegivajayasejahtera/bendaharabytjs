@@ -38,7 +38,7 @@
           await addReceipt(txId, f);
           haptic('success');
         } catch (err) {
-          error = err instanceof ReceiptError ? err.message : t('Foto gagal ditambahkan.', 'Photo could not be added.');
+          error = err instanceof ReceiptError ? err.message : t('Gagal menambahkan foto.', 'Photo could not be added.');
           haptic('error');
           toast(error, { tone: 'error' });
           break;
@@ -61,7 +61,7 @@
       {#each list as r, i (r.id)}<ReceiptThumb receipt={r} onopen={() => open(i)} />{/each}
       {#if editable}
         <div class="rs__add">
-          <Button size="sm" icon="camera" disabled={full || busy} loading={busy} onclick={() => cam?.click()}>{t('Tambah foto', 'Add photo')}</Button>
+          <Button size="sm" icon="camera" disabled={full || busy} loading={busy} onclick={() => cam?.click()}>{t('Ambil foto struk', 'Add photo')}</Button>
           <Button size="sm" variant="ghost" icon="image" disabled={full || busy} onclick={() => gal?.click()}>{t('Pilih dari galeri', 'Choose from gallery')}</Button>
         </div>
       {/if}
@@ -70,7 +70,7 @@
       <input bind:this={cam} type="file" accept="image/*" capture="environment" hidden onchange={onfiles} data-testid="receipt-camera" />
       <input bind:this={gal} type="file" accept="image/*" multiple hidden onchange={onfiles} data-testid="receipt-gallery" />
       {#if full && !error}<span class="bd-help">{t('Maksimal 3 foto struk per transaksi.', 'At most 3 receipt photos per transaction.')}</span>{/if}
-      {#if busy}<span class="bd-help" role="status">{t('Mengecilkan foto…', 'Compressing photo…')}</span>{/if}
+      {#if busy}<span class="bd-help" role="status">{t('Mengurangi ukuran berkas foto…', 'Compressing photo…')}</span>{/if}
       {#if error}<span class="bd-error" role="alert">{error}</span>{/if}
     {/if}
   </div>

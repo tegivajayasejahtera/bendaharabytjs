@@ -17,7 +17,7 @@
 
 <div class="bd-page vw-page">
   <p class="v3-hint">
-    {t('Kelola kata sandi, perangkat yang sedang masuk, dan penghapusan akunmu.', 'Manage your password, signed-in devices, and account deletion.')}
+    {t('Ubah kata sandi, kelola perangkat yang sedang masuk, atau hapus akun.', 'Manage your password, signed-in devices, and account deletion.')}
   </p>
   <ChangePasswordCard
     onchanged={() => {
